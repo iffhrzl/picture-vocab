@@ -19,9 +19,11 @@ button:disabled{opacity:.5;cursor:default}
 input,textarea,select{border:1.5px solid #ccc;border-radius:8px;padding:8px;background:#fff}
 :focus-visible{outline:3px solid #ffd34d;outline-offset:1px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
-.add{background:var(--soft);border-radius:12px;padding:12px}
-.add textarea{width:100%;min-height:84px}
-#title{font:400 28px 'Lilita One',Quicksand,sans-serif;text-align:center;margin:8px 0 12px;overflow-wrap:anywhere}
+#paste{width:100%;min-height:130px;margin-top:8px}
+#addDlg{width:min(440px,92vw)}
+.actions{display:flex;gap:8px;margin-left:auto}
+#status:empty{display:none}
+#title{font:400 28px 'Lilita One',Quicksand,sans-serif;margin:0 0 4px;overflow-wrap:anywhere}
 #grid:not(.wrap){display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
 .card{border:1.5px solid var(--p);border-radius:4px;padding:8px;text-align:center;position:relative;min-width:0}
 .pic{width:100%;height:100px;border:0;padding:0;font-size:64px;font-weight:400;display:flex;align-items:center;justify-content:center}
@@ -89,6 +91,7 @@ button.main{background:var(--p);color:#fff}
   <ul id="topics"></ul>
 </aside>
 <div class="content">
+<h2 id="title"></h2>
 <nav>
   <div class="tabs" role="tablist">
     <button class="tab" id="tabCards" role="tab" aria-selected="true">My cards</button>
@@ -97,19 +100,17 @@ button.main{background:var(--p);color:#fff}
 </nav>
 
 <section id="cardsView">
-  <div class="add">
-    <label for="paste"><b>Add many words at once.</b> One per line: <code>机场</code> or <code>机场, airport</code></label>
-    <textarea id="paste" placeholder="机场&#10;火车站&#10;书店, bookshop"></textarea>
-    <div class="row" style="margin-bottom:0"><button class="main" id="make">Make cards</button><span id="status" role="status"></span></div>
-  </div>
-  <p>Pictures are added from the English word. "Next" tries another one, or tap a picture to upload your own.</p>
-  <div class="row" style="justify-content:flex-end">
-    <button id="edit" aria-pressed="false">Edit</button>
+  <div class="row toolbar">
     <span>Cards</span>
     <button id="view" class="switch" role="switch" aria-checked="false" aria-label="Table view"></button>
     <span>Table</span>
+    <div class="actions">
+      <button class="main" id="addCards">+ Add cards</button>
+      <button id="edit" aria-pressed="false">Edit</button>
+    </div>
   </div>
-  <h2 id="title"></h2>
+  <p>Pictures are added from the English word. "Next" tries another one, or tap a picture to upload your own.</p>
+  <p id="status" role="status"></p>
   <div id="grid"></div>
   <div class="row">
     <button id="png">Download as slides (PNG)</button>
@@ -129,6 +130,15 @@ button.main{background:var(--p);color:#fff}
 </div>
 </div>
 </main>
+
+<dialog id="addDlg" aria-labelledby="addHead">
+  <form id="addForm">
+    <h3 id="addHead">Add many words at once</h3>
+    <label for="paste">One per line: <code>机场</code> or <code>机场, airport</code></label>
+    <textarea id="paste" placeholder="机场&#10;火车站&#10;书店, bookshop" required></textarea>
+    <div class="row" style="justify-content:flex-end;margin-bottom:0"><button type="button" id="addCancel">Cancel</button><button class="main" id="make">Add cards</button></div>
+  </form>
+</dialog>
 
 <dialog id="dlg" aria-labelledby="dlgHead">
   <form id="dlgForm">
@@ -244,21 +254,25 @@ function render(){
 let sample=null,downloads=null;
 if(window.claude?.use){claude.use('sample').then(s=>sample=s);claude.use('downloads').then(s=>downloads=s)}
 
-$('make').onclick=async()=>{
+$('addCards').onclick=()=>{$('addDlg').showModal();$('paste').focus()};
+$('addCancel').onclick=()=>$('addDlg').close();
+$('addForm').onsubmit=async e=>{
+  e.preventDefault();
   const d=deck();
   const added=$('paste').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
     const m=l.match(/^(.*?)\s*(?:[,，\t]|\s-\s)\s*(.*)$/);return m?makeCard(m[1],m[2]):makeCard(l)});
-  if(!added.length){say('Type or paste some words first.');return}
+  if(!added.length){$('paste').value='';$('paste').reportValidity();return}
+  $('addDlg').close();
   d.cards.push(...added);$('paste').value='';save();render();
   const unknown=added.filter(c=>!DICT[c.zh]);
   if(unknown.some(c=>!c.en)&&sample){
-    say('Finding meanings…');$('make').disabled=true;
+    say('Finding meanings…');$('addCards').disabled=true;
     try{
       const res=await sample.json('For each Chinese word give a short English meaning. Reply with only a JSON array of {"zh","en"}. Words: '+JSON.stringify(unknown.map(c=>c.zh)),{modelTier:'quick'});
       for(const r of res){for(const c of unknown.filter(c=>c.zh===r.zh)){if(!c.en)c.en=String(r.en||'');}}
       save();render();say('Done. Check the meanings.');
     }catch(e){say('Could not fill in the meanings. Type them on the cards.')}
-    $('make').disabled=false;
+    $('addCards').disabled=false;
   }else say(unknown.length?`Added. ${unknown.length} new word(s) need a meaning.`:'Added.');
   fill();
 };
