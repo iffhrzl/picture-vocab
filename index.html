@@ -86,6 +86,30 @@ a{color:#5b3fc4}
 article{max-width:640px;line-height:1.65}
 .small{font-size:13px;color:#666}
 @media(max-width:700px){#topics{max-height:230px;overflow-y:auto}#topics .menu{position:static;flex-direction:row;min-width:0}}
+#search{width:100%;margin-bottom:4px}
+.revise{display:flex;gap:16px;align-items:flex-start}
+.stage{flex:1;min-width:0;max-width:440px;margin:0 auto;text-align:center;overflow-x:clip}
+.flash{position:relative;border:2px solid var(--p);border-radius:16px;padding:20px;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#fff}
+.flash img{pointer-events:none}
+.flash .big{width:100%}
+.flash .zh{font-size:40px;margin:6px 0}
+.flash .tip{font-size:13px;color:#666;margin:16px 0 0}
+.flash.flipped{background:var(--soft)}
+.flash.turn{animation:turn .25s ease-out}
+@keyframes turn{from{transform:rotateY(90deg)}to{transform:none}}
+.stamp{position:absolute;top:12px;padding:4px 10px;border:3px solid;border-radius:8px;font-weight:700;opacity:0}
+.stamp.yes{left:12px;color:#17803d}
+.stamp.no{right:12px;color:#b45309}
+.stage .row{justify-content:center}
+button.no{border-color:#b45309;color:#b45309}
+button.yes{border-color:#17803d;background:#17803d;color:#fff}
+.panel{width:230px;flex:none;border:1.5px solid var(--p);border-radius:12px;padding:12px}
+.panel h3{margin:0 0 6px}
+#reviewList{list-style:none;padding:0;margin:8px 0 0;max-height:360px;overflow-y:auto}
+#reviewList li{display:flex;gap:6px;align-items:center;border-top:1px solid #ddd;padding:6px 0}
+#reviewList li span{flex:1;min-width:0;overflow-wrap:anywhere}
+#reviewList button{padding:2px 8px;font-size:12px}
+@media(max-width:900px){.revise{flex-direction:column;align-items:stretch}.panel{width:auto}.stage{width:100%}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -131,9 +155,11 @@ article{max-width:640px;line-height:1.65}
       <button id="edit" aria-pressed="false">Edit</button>
     </div>
   </div>
+  <input id="search" type="search" placeholder="Search Chinese, pinyin or English" aria-label="Search this topic">
   <p id="hint"></p>
   <p id="status" role="status"></p>
   <div id="grid"></div>
+  <p id="noMatch" hidden>No words match your search in this topic.</p>
   <div class="row">
     <button id="png">Download as slides (PNG)</button>
     <button id="backup">Back up my words</button>
@@ -147,7 +173,14 @@ article{max-width:640px;line-height:1.65}
   <div class="row" style="justify-content:center">
     <label>Show me first <select id="prompt"><option value="pic">picture with English hint</option><option value="zh">the Chinese</option></select></label>
   </div>
-  <div class="study" id="study"></div>
+  <div class="revise">
+    <div class="stage" id="study"></div>
+    <div class="panel">
+      <h3>Need review</h3>
+      <label><input type="checkbox" id="only"> Practise only these</label>
+      <ul id="reviewList"></ul>
+    </div>
+  </div>
 </section>
 </div>
 </div>
@@ -203,6 +236,8 @@ if(window.VOCAB&&S.seed!==SEED){
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){say('Could not save here. Use "Back up my words".')}};
 const deck=()=>S.decks.find(d=>d.id===S.cur)||S.decks[0];
 const say=t=>$('status').textContent=t;
+// ignores tones, spaces and capitals, so "di tie", "ditie" and "dìtiě" all match
+const plain=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f\s'’-]/g,'').toLowerCase();
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
 
 const picture=c=>c.img?el('img',{src:c.img,alt:'',loading:'lazy'}):'No picture yet';
@@ -278,12 +313,15 @@ function render(){
   };
   const drop=(node,c)=>{node.ondragover=e=>e.preventDefault();node.ondrop=e=>{e.preventDefault();upload(c,e.dataTransfer.files[0])};return node};
   $('grid').className=table?'wrap':'';
+  const q=plain($('search').value);
+  const list=d.cards.filter(c=>!q||[c.zh,c.py,c.en].some(v=>plain(v).includes(q)));
+  $('noMatch').hidden=!q||list.length>0;
   if(table){
     $('grid').replaceChildren(el('table',{},
       el('thead',{},el('tr',{},...['Picture','Chinese','Pinyin','English',''].map(h=>el('th',{textContent:h})))),
-      el('tbody',{},...d.cards.map(c=>{const p=parts(c);return drop(el('tr',{},...[p.pic,...p.fields,p.tools].map(x=>el('td',{},x))),c)}))));
+      el('tbody',{},...list.map(c=>{const p=parts(c);return drop(el('tr',{},...[p.pic,...p.fields,p.tools].map(x=>el('td',{},x))),c)}))));
   }else{
-    $('grid').replaceChildren(...d.cards.map(c=>{const p=parts(c);return drop(el('div',{className:'card'},p.pic,...p.fields,p.tools),c)}));
+    $('grid').replaceChildren(...list.map(c=>{const p=parts(c);return drop(el('div',{className:'card'},p.pic,...p.fields,p.tools),c)}));
   }
   study();
 }
@@ -328,7 +366,7 @@ $('dlgForm').onsubmit=e=>{
   if(!$('dlgName').hidden&&!name){$('dlgName').value='';$('dlgName').reportValidity();return}
   $('dlg').close();dlgDone(name);
 };
-const openDeck=id=>{S.cur=id;current=null;bag=[];editing=false;menuFor=null;say('');save();render();fill()};
+const openDeck=id=>{$('search').value='';$('only').checked=false;undo=null;S.cur=id;current=null;bag=[];editing=false;menuFor=null;say('');save();render();fill()};
 function topics(){
   $('topics').replaceChildren(...S.decks.map(d=>{
     const li=el('li',{className:d.id===deck().id?'on':''},
@@ -409,25 +447,100 @@ function draw(){
   }
   return last=bag.pop()||null;
 }
+let undo=null,turned=false;
+const pool=()=>{
+  const r=deck().cards.filter(c=>c.review);
+  if(!r.length)$('only').checked=false;
+  return $('only').checked?r:deck().cards;
+};
+const focusCard=()=>$('study').querySelector('.flash')?.focus({preventScroll:true});
+function flip(){shown=!shown;turned=true;study();focusCard()}
+function mark(known){
+  const c=current;if(!c)return;
+  undo={c,review:!!c.review,bag:[...bag]};
+  c.review=!known;save();
+  // a card that needs review comes back a few cards later
+  if(!known){bag=bag.filter(x=>x!==c);bag.splice(Math.max(0,bag.length-3),0,c)}
+  current=draw();shown=false;study();focusCard();
+}
+function draw(){
+  const cards=pool();
+  bag=bag.filter(c=>cards.includes(c));
+  if(!bag.length){
+    bag=[...cards];
+    for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+  }
+  if(bag.length>1&&bag[bag.length-1]===last)bag.unshift(bag.pop());
+  return last=bag.pop()||null;
+}
+function reviewList(){
+  const r=deck().cards.filter(c=>c.review);
+  $('only').disabled=!r.length;
+  $('reviewList').replaceChildren(...(r.length?r.map(c=>el('li',{},
+    el('span',{},el('b',{textContent:c.zh}),el('div',{textContent:c.py+' · '+c.en})),
+    el('button',{textContent:'Play',ariaLabel:'Hear '+c.zh,onclick:()=>speak(c.zh)}),
+    el('button',{textContent:'✓',ariaLabel:'Mark '+c.zh+' as mastered',onclick:()=>{c.review=false;save();study()}})))
+    :[el('li',{textContent:'Words you mark "Need review" show up here.'})]));
+}
+function swipeable(card){
+  let x0=null,y0=0,dx=0,moved=false;
+  const yes=card.querySelector('.stamp.yes'),no=card.querySelector('.stamp.no');
+  const reset=()=>{x0=null;card.style.transform='';yes.style.opacity=no.style.opacity=0};
+  card.onpointerdown=e=>{x0=e.clientX;y0=e.clientY;dx=0;moved=false;card.setPointerCapture(e.pointerId)};
+  card.onpointermove=e=>{
+    if(x0===null)return;
+    dx=e.clientX-x0;
+    if(Math.abs(dx)>8||Math.abs(e.clientY-y0)>8)moved=true;
+    card.style.transform=`translateX(${dx}px) rotate(${dx/25}deg)`;
+    yes.style.opacity=Math.max(0,Math.min(1,dx/90));no.style.opacity=Math.max(0,Math.min(1,-dx/90));
+  };
+  card.onpointerup=()=>{
+    if(x0===null)return;
+    const d=dx,tap=!moved;reset();
+    if(d>90)mark(true);else if(d<-90)mark(false);else if(tap)flip();
+  };
+  card.onpointercancel=reset;
+}
 function study(){
-  const box=$('study');
-  if(!deck().cards.includes(current)){current=draw();shown=false}
+  const box=$('study'),cards=pool();
+  if(!cards.includes(current)){current=draw();shown=false}
+  reviewList();
   if(!current){box.replaceChildren(el('p',{textContent:'This topic has no words yet.'}));return}
   const c=current,mode=$('prompt').value;
   const pic=el('div',{className:'big'},picture(c)),zh=el('div',{className:'zh',textContent:c.zh}),py=el('div',{textContent:c.py}),en=el('b',{textContent:c.en});
-  pic.hidden=!shown&&mode!=='pic';
+  pic.hidden=(!shown&&mode!=='pic')||!c.img;
   zh.hidden=!shown&&mode!=='zh'&&!(mode==='pic'&&!c.img&&!c.en);
   py.hidden=!shown;en.hidden=!shown&&mode!=='pic';
-  const btns=shown?[el('button',{textContent:'Play',ariaLabel:'Hear it',onclick:()=>speak(c.zh)}),el('button',{className:'main',textContent:'Next',onclick:()=>{current=draw();shown=false;study()}})]
-    :[el('button',{className:'main',textContent:'Show answer',onclick:()=>{shown=true;study()}})];
-  box.replaceChildren(pic,en,zh,py,el('div',{className:'row'},...btns));
+  const card=el('div',{className:'flash'+(shown?' flipped':'')+(turned?' turn':''),tabIndex:0},
+    el('span',{className:'stamp yes',textContent:'Mastered'}),el('span',{className:'stamp no',textContent:'Need review'}),
+    pic,en,zh,py,
+    el('p',{className:'tip',textContent:shown?'Press [Space] or click to flip back':'Press [Space] or click to flip & see answer'}));
+  turned=false;
+  swipeable(card);
+  const extra=[];
+  if(shown)extra.push(el('button',{textContent:'Play',ariaLabel:'Hear it',onclick:()=>speak(c.zh)}));
+  if(undo&&deck().cards.includes(undo.c))extra.push(el('button',{textContent:'Undo',onclick:()=>{undo.c.review=undo.review;bag=undo.bag;current=last=undo.c;undo=null;shown=false;$('only').checked=false;save();study()}}));
+  box.replaceChildren(card,
+    el('div',{className:'row'},el('button',{className:'no',textContent:'← Need review',onclick:()=>mark(false)}),el('button',{className:'yes',textContent:'Mastered →',onclick:()=>mark(true)})),
+    el('p',{className:'small',textContent:'Swipe left for "Need review", right for "Mastered", or use the arrow keys.'}),
+    el('div',{className:'row'},...extra));
 }
 $('prompt').onchange=()=>{shown=false;study()};
+$('only').onchange=()=>{bag=[];current=null;study()};
+$('search').oninput=()=>render();
+document.addEventListener('keydown',e=>{
+  if($('reviseView').hidden||$('appView').hidden||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.target.closest('input,select,textarea,a'))return;
+  if(e.code==='Space'||(e.key==='Enter'&&e.target.closest('.flash'))){
+    if(e.target.closest('button'))return;
+    e.preventDefault();if(!e.repeat&&current)flip();
+  }else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(!e.repeat)mark(e.key==='ArrowRight')}
+});
 const tab=revise=>{$('cardsView').hidden=revise;$('reviseView').hidden=!revise;$('tabCards').setAttribute('aria-selected',!revise);$('tabRevise').setAttribute('aria-selected',revise);render()};
 const route=()=>{const about=location.hash==='#about';$('aboutView').hidden=!about;$('appView').hidden=about};
 addEventListener('hashchange',route);route();
 $('tabCards').onclick=()=>tab(false);
-$('tabRevise').onclick=()=>tab(true);
+$('tabRevise').onclick=()=>{tab(true);focusCard()};
 render();
 fill();
 </script>

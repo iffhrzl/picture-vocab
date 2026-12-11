@@ -20,7 +20,9 @@ So I made Picture Words. I paste a list of words, the pinyin and pictures are ad
 - Add many words at once, one per line: `机场` or `机场, airport`
 - Fills in pinyin and, for most topics, a picture from Wikipedia
 - Card or table view
-- Random, endless flashcard revision with an English hint
+- Random, endless flashcards: flip with Space or a click, swipe or use arrow keys to mark "Need review" or "Mastered"
+- A "Need review" list you can practise on its own
+- Search each topic by Chinese, pinyin or English
 - Topics you can add, rename and delete
 - Download a topic as slide images, and back up or restore your words
 
