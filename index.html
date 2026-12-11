@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Picture Words</title>
-<meta name="claude:search" content="A Mandarin picture vocabulary maker and flashcard reviser with card and table views. Paste Chinese words to get entries with Wikipedia or uploaded pictures, pinyin and English, download them as slides, and revise with spaced repetition.">
+<meta name="claude:search" content="A Mandarin picture vocabulary maker and flashcard reviser with card and table views. Paste Chinese words to get entries with Wikipedia or uploaded pictures, pinyin and English, download them as slides, and revise with endless random flashcards. Topics are listed in a sidebar.">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--p:#937AEA;--ink:#191919;--soft:#f3f0fd;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:500 15px/1.4 Quicksand,system-ui,sans-serif}
-main{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
 h1{font:400 32px 'Lilita One',Quicksand,sans-serif;margin:0}
 button,input,textarea,select{font:inherit;color:inherit}
 button{border:1.5px solid var(--p);background:#fff;border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:700}
@@ -21,8 +21,7 @@ input,textarea,select{border:1.5px solid #ccc;border-radius:8px;padding:8px;back
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
 .add{background:var(--soft);border-radius:12px;padding:12px}
 .add textarea{width:100%;min-height:84px}
-#title{font:400 28px 'Lilita One',Quicksand,sans-serif;text-align:center;border-color:transparent;width:100%}
-#title:hover,#title:focus{border-color:var(--p)}
+#title{font:400 28px 'Lilita One',Quicksand,sans-serif;text-align:center;margin:8px 0 12px;overflow-wrap:anywhere}
 #grid:not(.wrap){display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
 .card{border:1.5px solid var(--p);border-radius:4px;padding:8px;text-align:center;position:relative;min-width:0}
 .pic{width:100%;height:100px;border:0;padding:0;font-size:64px;font-weight:400;display:flex;align-items:center;justify-content:center}
@@ -58,20 +57,42 @@ td .pic{width:72px;height:56px;font-size:11px}
 td .tools{gap:4px;white-space:nowrap}
 .big{font-size:18px}
 details{margin:8px 0}
+.layout{display:flex;gap:20px;align-items:flex-start;margin-top:12px}
+aside{width:220px;flex:none;background:var(--soft);border-radius:12px;padding:10px}
+aside>.main{width:100%}
+.content{flex:1;min-width:0}
+.content nav{margin-top:0;justify-content:flex-start}
+#topics{list-style:none;margin:10px 0 0;padding:0}
+#topics li{display:flex;align-items:center;position:relative;border-radius:8px}
+#topics li.on{background:#fff;box-shadow:inset 4px 0 var(--p)}
+#topics li>button{border:0;background:none}
+#topics .name{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
+#topics .dots{padding:7px 10px}
+.menu{position:absolute;right:4px;top:100%;z-index:5;background:#fff;border:1.5px solid var(--p);border-radius:8px;display:flex;flex-direction:column;min-width:110px}
+#topics .menu button{border:0;background:none;text-align:left;padding:8px 14px;cursor:pointer}
+.menu button:hover{background:var(--soft)!important}
+dialog{border:2px solid var(--p);border-radius:12px;width:min(340px,92vw);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog h3{margin:0 0 10px}
+dialog input{width:100%}
+button.main{background:var(--p);color:#fff}
+@media(max-width:700px){.layout{flex-direction:column;align-items:stretch}aside{width:auto}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
 <h1>看图识词 Picture Words</h1>
+<div class="layout">
+<aside aria-label="Topics">
+  <button class="main" id="newDeck">+ New topic</button>
+  <ul id="topics"></ul>
+</aside>
+<div class="content">
 <nav>
   <div class="tabs" role="tablist">
     <button class="tab" id="tabCards" role="tab" aria-selected="true">My cards</button>
     <button class="tab" id="tabRevise" role="tab" aria-selected="false">Revise</button>
-  </div>
-  <div class="topics">
-    <select id="decks" aria-label="Topic"></select>
-    <button class="main" id="newDeck">+ New topic</button>
   </div>
 </nav>
 
@@ -83,17 +104,17 @@ details{margin:8px 0}
   </div>
   <p>Pictures are added from the English word. "Next" tries another one, or tap a picture to upload your own.</p>
   <div class="row" style="justify-content:flex-end">
+    <button id="edit" aria-pressed="false">Edit</button>
     <span>Cards</span>
     <button id="view" class="switch" role="switch" aria-checked="false" aria-label="Table view"></button>
     <span>Table</span>
   </div>
-  <input id="title" aria-label="Topic title">
+  <h2 id="title"></h2>
   <div id="grid"></div>
   <div class="row">
     <button id="png">Download as slides (PNG)</button>
     <button id="backup">Back up my words</button>
     <button id="restore">Restore backup</button>
-    <button id="delDeck">Delete topic</button>
   </div>
   <input type="file" id="imgFile" accept="image/*" hidden>
   <input type="file" id="jsonFile" accept=".json,application/json" hidden>
@@ -101,24 +122,34 @@ details{margin:8px 0}
 
 <section id="reviseView" hidden>
   <div class="row" style="justify-content:center">
-    <label>Show me first <select id="prompt"><option value="pic">the picture</option><option value="zh">the Chinese</option><option value="en">the English</option></select></label>
-    <button id="skip">Skip to tomorrow (demo)</button>
+    <label>Show me first <select id="prompt"><option value="pic">picture with English hint</option><option value="zh">the Chinese</option></select></label>
   </div>
   <div class="study" id="study"></div>
 </section>
+</div>
+</div>
 </main>
+
+<dialog id="dlg" aria-labelledby="dlgHead">
+  <form id="dlgForm">
+    <h3 id="dlgHead"></h3>
+    <p id="dlgText"></p>
+    <input id="dlgName" aria-label="Topic name" placeholder="e.g. 食物 Food" maxlength="60">
+    <div class="row" style="justify-content:flex-end;margin-bottom:0"><button type="button" id="dlgCancel">Cancel</button><button class="main" id="dlgOk"></button></div>
+  </form>
+</dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const KEY='picture-words-v1',DAY=864e5;
+const KEY='picture-words-v1';
 const DICT={};
 '酒店|hotel;公园|park;医院|hospital;超市|supermarket;图书馆|library;博物馆|museum;电影院|cinema;学校|school;餐厅|restaurant;银行|bank;机场|airport;火车站|train station;地铁站|subway station;书店|bookshop;咖啡店|cafe;商店|shop;家|home;公司|company;苹果|apple;香蕉|banana;西瓜|watermelon;米饭|rice;面条|noodles;面包|bread;鸡蛋|egg;牛奶|milk;水|water;茶|tea;咖啡|coffee;鱼|fish;鸡肉|chicken meat;蛋糕|cake;猫|cat;狗|dog;鸟|bird;兔子|rabbit;老虎|tiger;大象|elephant;汽车|car;公共汽车|bus;出租车|taxi;飞机|aeroplane;自行车|bicycle;船|boat;书|book;笔|pen;电脑|computer;手机|mobile phone;桌子|table;椅子|chair;床|bed;衣服|clothes;鞋子|shoes;帽子|hat;太阳|sun;月亮|moon;雨|rain;花|flower;树|tree;妈妈|mum;爸爸|dad;老师|teacher;学生|student;医生|doctor'.split(';').forEach(s=>{const[z,e]=s.split('|');DICT[z]={en:e}});
 
 const uid=()=>Math.random().toString(36).slice(2,9);
 const pinyin=z=>window.pinyinPro?pinyinPro.pinyin(z):'';
-const makeCard=(zh,en)=>({id:uid(),zh,py:pinyin(zh),en:en||DICT[zh]?.en||'',img:'',box:0,due:0});
-const starter=()=>({offset:0,cur:'d1',decks:[{id:'d1',title:'地方 Dìfāng - Places',cards:'酒店 公园 医院 超市 图书馆 博物馆 电影院 学校 餐厅 银行'.split(' ').map(z=>makeCard(z))}]});
+const makeCard=(zh,en)=>({id:uid(),zh,py:pinyin(zh),en:en||DICT[zh]?.en||'',img:''});
+const starter=()=>({cur:'d1',decks:[{id:'d1',title:'地方 Dìfāng - Places',cards:'酒店 公园 医院 超市 图书馆 博物馆 电影院 学校 餐厅 银行'.split(' ').map(z=>makeCard(z))}]});
 const valid=s=>s&&Array.isArray(s.decks)&&s.decks.length&&s.decks.every(d=>Array.isArray(d.cards));
 let S;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))S=s}catch(e){}
@@ -183,8 +214,9 @@ async function setImage(c,file){
 
 function render(){
   const d=deck();
-  $('decks').replaceChildren(...S.decks.map(x=>el('option',{value:x.id,textContent:x.title,selected:x.id===d.id})));
-  $('title').value=d.title;
+  topics();
+  $('title').textContent=d.title;
+  $('edit').textContent=editing?'Done':'Edit';$('edit').setAttribute('aria-pressed',editing);
   const table=S.view==='table';
   $('view').setAttribute('aria-checked',table);
   const parts=c=>{
@@ -193,7 +225,8 @@ function render(){
     const pic=el('button',{className:c.img?'pic has':'pic',ariaLabel:'Upload a picture for '+c.zh,onclick:()=>{target=c;$('imgFile').click()}},picture(c));
     const tools=el('div',{className:'tools'},el('button',{textContent:'Play',ariaLabel:'Hear '+c.zh,onclick:()=>speak(c.zh)}),
       el('button',{textContent:'Next',ariaLabel:'Another picture for '+c.zh,onclick:()=>{c.own=false;findPicture(c,true)}}),
-      el('button',{textContent:'✕',ariaLabel:'Delete '+c.zh,onclick:()=>{d.cards=d.cards.filter(x=>x!==c);save();render()}}));
+      );
+    if(editing)tools.append(el('button',{textContent:'✕',ariaLabel:'Delete '+c.zh,onclick:()=>{d.cards=d.cards.filter(x=>x!==c);save();render()}}));
     return{pic,tools,fields:[field('zh','Chinese'),field('py','pinyin'),field('en','English')]};
   };
   const drop=(node,c)=>{node.ondragover=e=>e.preventDefault();node.ondrop=e=>{e.preventDefault();upload(c,e.dataTransfer.files[0])};return node};
@@ -230,17 +263,39 @@ $('make').onclick=async()=>{
   fill();
 };
 $('view').onclick=()=>{S.view=S.view==='table'?'cards':'table';save();render()};
-$('title').onchange=e=>{deck().title=e.target.value.trim()||'Untitled';save();render()};
-$('decks').onchange=e=>{S.cur=e.target.value;current=null;save();render();fill()};
-$('newDeck').onclick=()=>{const d={id:uid(),title:'New topic',cards:[]};S.decks.push(d);S.cur=d.id;current=null;save();render();$('title').select()};
-let armed=0;
-$('delDeck').onclick=e=>{
-  const b=e.target;
-  if(!armed){b.textContent='Tap again to delete';armed=setTimeout(()=>{armed=0;b.textContent='Delete topic'},3000);return}
-  clearTimeout(armed);armed=0;b.textContent='Delete topic';
-  S.decks=S.decks.filter(d=>d.id!==deck().id);if(!S.decks.length)S.decks=[{id:uid(),title:'New topic',cards:[]}];
-  S.cur=S.decks[0].id;current=null;save();render();
+let editing=false,menuFor=null,dlgDone=null;
+function dialog(head,ok,{name,text},done){
+  $('dlgHead').textContent=head;$('dlgOk').textContent=ok;
+  $('dlgText').textContent=text||'';$('dlgText').hidden=!text;
+  $('dlgName').hidden=name===undefined;$('dlgName').required=name!==undefined;$('dlgName').value=name||'';
+  dlgDone=done;$('dlg').showModal();
+}
+$('dlgCancel').onclick=()=>$('dlg').close();
+$('dlgForm').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('dlgName').value.trim();
+  if(!$('dlgName').hidden&&!name){$('dlgName').value='';$('dlgName').reportValidity();return}
+  $('dlg').close();dlgDone(name);
 };
+const openDeck=id=>{S.cur=id;current=null;bag=[];editing=false;menuFor=null;say('');save();render();fill()};
+function topics(){
+  $('topics').replaceChildren(...S.decks.map(d=>{
+    const li=el('li',{className:d.id===deck().id?'on':''},
+      el('button',{className:'name',textContent:d.title,onclick:()=>openDeck(d.id)}),
+      el('button',{className:'dots',textContent:'⋮',ariaLabel:'Options for '+d.title,ariaExpanded:String(menuFor===d.id),onclick:e=>{e.stopPropagation();menuFor=menuFor===d.id?null:d.id;topics()}}));
+    if(menuFor===d.id)li.append(el('div',{className:'menu'},
+      el('button',{textContent:'Edit',onclick:()=>{menuFor=null;topics();dialog('Edit topic','Save',{name:d.title},name=>{d.title=name;save();render()})}}),
+      el('button',{textContent:'Delete',onclick:()=>{menuFor=null;topics();dialog('Delete topic?','Delete',{text:`"${d.title}" and its ${d.cards.length} word(s) will be removed.`},()=>{
+        const wasOpen=d.id===deck().id;
+        S.decks=S.decks.filter(x=>x!==d);if(!S.decks.length)S.decks=[{id:uid(),title:'New topic',cards:[]}];
+        if(wasOpen)openDeck(S.decks[0].id);else{save();render()}})}})));
+    return li;
+  }));
+}
+document.addEventListener('click',e=>{if(menuFor&&!e.target.closest('.menu')){menuFor=null;topics()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuFor){menuFor=null;topics()}});
+$('newDeck').onclick=()=>dialog('New topic','Add topic',{name:''},name=>{const d={id:uid(),title:name,cards:[]};S.decks.push(d);openDeck(d.id)});
+$('edit').onclick=()=>{editing=!editing;render()};
 $('imgFile').onchange=e=>{if(target)upload(target,e.target.files[0]);e.target.value=''};
 
 async function offer(filename,blob){
@@ -254,7 +309,7 @@ $('restore').onclick=()=>$('jsonFile').click();
 $('jsonFile').onchange=async e=>{
   try{const s=JSON.parse(await e.target.files[0].text());if(!valid(s))throw 0;
     s.decks.forEach(d=>d.cards.forEach(c=>{if(!String(c.img||'').startsWith('data:image/'))c.img=''}));
-    S=s;current=null;save();render();say('Backup restored.')}
+    S=s;current=null;bag=[];save();render();say('Backup restored.')}
   catch(x){say('That file is not a Picture Words backup.')}
   e.target.value='';
 };
@@ -291,28 +346,32 @@ $('png').onclick=async()=>{
   say(pages>1?`Slide ${n+1} of ${pages}. Tap again for the next one.`:'');
 };
 
-let current=null,shown=false;
-const now=()=>Date.now()+S.offset*DAY;
+let current=null,shown=false,bag=[],last=null;
+// shuffled rounds: every word comes up once per round, never twice in a row
+function draw(){
+  const cards=deck().cards;
+  bag=bag.filter(c=>cards.includes(c));
+  if(!bag.length){
+    bag=[...cards];
+    for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+    if(bag.length>1&&bag[bag.length-1]===last)bag.unshift(bag.pop());
+  }
+  return last=bag.pop()||null;
+}
 function study(){
-  const box=$('study'),due=deck().cards.filter(c=>c.due<=now());
-  if(!due.includes(current)){current=due[0]||null;shown=false}
-  if(!current){box.replaceChildren(el('p',{textContent:deck().cards.length?'Nothing due in this topic. Come back tomorrow.':'This topic has no words yet.'}));return}
+  const box=$('study');
+  if(!deck().cards.includes(current)){current=draw();shown=false}
+  if(!current){box.replaceChildren(el('p',{textContent:'This topic has no words yet.'}));return}
   const c=current,mode=$('prompt').value;
   const pic=el('div',{className:'big'},picture(c)),zh=el('div',{className:'zh',textContent:c.zh}),py=el('div',{textContent:c.py}),en=el('b',{textContent:c.en});
   pic.hidden=!shown&&mode!=='pic';
-  if(mode==='pic'&&!c.img){zh.dataset.nopic=1}zh.hidden=!shown&&mode!=='zh'&&!zh.dataset.nopic;py.hidden=!shown;en.hidden=!shown&&mode!=='en';
-  const answer=ok=>{
-    c.box=ok?Math.min(c.box+1,3):0;
-    c.due=ok?now()+[1,3,7][c.box-1]*DAY:0;
-    const cards=deck().cards;if(!ok){cards.splice(cards.indexOf(c),1);cards.push(c)}
-    current=null;save();render();
-  };
-  const btns=shown?[el('button',{textContent:'Again',onclick:()=>answer(false)}),el('button',{className:'main',textContent:'Got it',onclick:()=>answer(true)}),el('button',{textContent:'Play',ariaLabel:'Hear it',onclick:()=>speak(c.zh)})]
+  zh.hidden=!shown&&mode!=='zh'&&!(mode==='pic'&&!c.img&&!c.en);
+  py.hidden=!shown;en.hidden=!shown&&mode!=='pic';
+  const btns=shown?[el('button',{textContent:'Play',ariaLabel:'Hear it',onclick:()=>speak(c.zh)}),el('button',{className:'main',textContent:'Next',onclick:()=>{current=draw();shown=false;study()}})]
     :[el('button',{className:'main',textContent:'Show answer',onclick:()=>{shown=true;study()}})];
-  box.replaceChildren(el('div',{textContent:due.length+' due'}),pic,zh,py,en,el('div',{className:'row'},...btns));
+  box.replaceChildren(pic,en,zh,py,el('div',{className:'row'},...btns));
 }
 $('prompt').onchange=()=>{shown=false;study()};
-$('skip').onclick=()=>{S.offset++;save();study()};
 const tab=revise=>{$('cardsView').hidden=revise;$('reviseView').hidden=!revise;$('tabCards').setAttribute('aria-selected',!revise);$('tabRevise').setAttribute('aria-selected',revise);render()};
 $('tabCards').onclick=()=>tab(false);
 $('tabRevise').onclick=()=>tab(true);
