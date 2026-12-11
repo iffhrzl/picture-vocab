@@ -79,13 +79,35 @@ dialog h3{margin:0 0 10px}
 dialog input{width:100%}
 button.main{background:var(--p);color:#fff}
 @media(max-width:700px){.layout{flex-direction:column;align-items:stretch}aside{width:auto}}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tag{background:#fff1b8;border:1.5px solid #e0b400;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+#aboutLink{margin-left:auto;font-weight:700}
+a{color:#5b3fc4}
+article{max-width:640px;line-height:1.65}
+.small{font-size:13px;color:#666}
+@media(max-width:700px){#topics{max-height:230px;overflow-y:auto}#topics .menu{position:static;flex-direction:row;min-width:0}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<h1>看图识词 Picture Words</h1>
-<div class="layout">
+<header>
+  <h1>看图识词 Picture Words</h1>
+  <span class="tag">work-in-progress</span>
+  <a id="aboutLink" href="#about">About</a>
+</header>
+
+<article id="aboutView" hidden>
+  <p><a href="#">← Back to my words</a></p>
+  <h2>Why I made this</h2>
+  <p>I keep all the Mandarin vocabulary I learn in a slide deck. I need pictures to remember words, so each slide looks like a page from a picture vocabulary book: the Chinese characters, the pinyin and the English meaning, with a picture.</p>
+  <p>Making those slides by hand was slow. I had to:</p>
+  <ul><li>draw the rectangles</li><li>find pictures</li><li>put each card together</li><li>add the words one by one</li></ul>
+  <p>So I made Picture Words. I paste a list of words, the pinyin and pictures are added for me, and I can revise them as flashcards. I'm starting with Mandarin and will build from there.</p>
+  <p class="small">This is a work in progress. Pictures come from Wikipedia and may not always match the word.</p>
+</article>
+
+<div class="layout" id="appView">
 <aside aria-label="Topics">
   <button class="main" id="newDeck">+ New topic</button>
   <ul id="topics"></ul>
@@ -109,7 +131,7 @@ button.main{background:var(--p);color:#fff}
       <button id="edit" aria-pressed="false">Edit</button>
     </div>
   </div>
-  <p>Pictures are added from the English word. "Next" tries another one, or tap a picture to upload your own.</p>
+  <p id="hint"></p>
   <p id="status" role="status"></p>
   <div id="grid"></div>
   <div class="row">
@@ -150,6 +172,7 @@ button.main{background:var(--p);color:#fff}
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
+<script src="vocab.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const KEY='picture-words-v1';
@@ -164,12 +187,25 @@ const valid=s=>s&&Array.isArray(s.decks)&&s.decks.length&&s.decks.every(d=>Array
 let S;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))S=s}catch(e){}
 S=S||starter();
+const SEED=1;
+if(window.VOCAB&&S.seed!==SEED){
+  for(const t of window.VOCAB){
+    let d=S.decks.find(d=>d.id===t.id)||S.decks.find(d=>new RegExp('\\b'+t.key+'\\b','i').test(d.title));
+    if(!d){d={id:t.id,title:t.title,nopic:t.nopic,cards:[]};S.decks.push(d)}
+    const have=new Set(d.cards.map(c=>c.zh));
+    d.cards.push(...t.words.filter(w=>!have.has(w[0])).map(([zh,py,en])=>({id:uid(),zh,py,en,img:''})));
+  }
+  // hundreds of words won't fit if pictures are copied into storage: auto pictures are now kept as links
+  S.decks.forEach(d=>d.cards.forEach(c=>{if(!c.own&&c.img.startsWith('data:'))c.img=''}));
+  S.seed=SEED;
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){say('Could not save here. Use "Back up my words".')}};
 const deck=()=>S.decks.find(d=>d.id===S.cur)||S.decks[0];
 const say=t=>$('status').textContent=t;
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
 
-const picture=c=>c.img?el('img',{src:c.img,alt:''}):'No picture yet';
+const picture=c=>c.img?el('img',{src:c.img,alt:'',loading:'lazy'}):'No picture yet';
 const inClaude=!!window.claude?.use;
 const found={};
 async function wiki(lang,params){
@@ -179,14 +215,14 @@ async function wiki(lang,params){
     .filter(p=>p.thumbnail&&!(p.pageprops&&'disambiguation' in p.pageprops)).map(p=>p.thumbnail.source);
 }
 // exact English article first, then the Chinese one (settles words like "subway"), then a search
-async function search(c){
+async function search(c,all){
   const words=c.en.split(/[\/;,]/).map(w=>w.replace(/\(.*?\)/g,'').trim()).filter(Boolean);
-  const id=c.zh+'|'+words.join('|');
+  const id=(all?'all|':'')+c.zh+'|'+words.join('|');
   if(found[id])return found[id];
   const urls=[];
   for(const w of words)urls.push(...await wiki('en',{titles:w}));
-  urls.push(...await wiki('zh',{titles:c.zh,converttitles:1}));
-  if(words.length)urls.push(...await wiki('en',{generator:'search',gsrsearch:words.join(' OR '),gsrlimit:10}));
+  if(all||!urls.length)urls.push(...await wiki('zh',{titles:c.zh,converttitles:1}));
+  if(words.length&&(all||!urls.length))urls.push(...await wiki('en',{generator:'search',gsrsearch:words.join(' OR '),gsrlimit:10}));
   return found[id]=[...new Set(urls)];
 }
 async function findPicture(c,next){
@@ -194,11 +230,11 @@ async function findPicture(c,next){
   if(inClaude){say('Pictures cannot load on this Claude page. They appear on your own website.');return}
   say('Finding a picture for '+(c.en||c.zh)+'…');
   try{
-    const urls=await search(c);
+    const n=next?(c.n||0)+1:(c.n||0);
+    const urls=await search(c,n>0);
     if(!urls.length){say('No picture found for "'+(c.en||c.zh)+'". Tap the picture box to upload one.');return}
-    c.n=next?((c.n||0)+1)%urls.length:0;
-    const r=await fetch(urls[c.n]);if(!r.ok)throw new Error(r.status);
-    if(await setImage(c,await r.blob()))say('');
+    c.n=n%urls.length;c.img=urls[c.n];c.own=false;
+    save();render();say('');
   }catch(e){say('Could not load a picture. Check your connection and tap "Next".')}
 }
 let filling=false;
@@ -207,7 +243,7 @@ async function fill(){
   if(filling||inClaude)return;
   filling=true;
   let c;
-  while((c=deck().cards.find(c=>!c.img&&c.en&&!tried.has(c.id+c.en)))){tried.add(c.id+c.en);await findPicture(c)}
+  while(!deck().nopic&&(c=deck().cards.find(c=>!c.img&&c.en&&!tried.has(c.id+c.en)))){tried.add(c.id+c.en);await findPicture(c)}
   filling=false;
 }
 let target=null;
@@ -226,6 +262,7 @@ function render(){
   const d=deck();
   topics();
   $('title').textContent=d.title;
+  $('hint').textContent=d.nopic?'This topic is mostly abstract words, so pictures are not added automatically. Tap "Next" on a word to look for one, or tap the picture box to upload your own.':'Pictures are added from the English word. "Next" tries another one, or tap a picture to upload your own.';
   $('edit').textContent=editing?'Done':'Edit';$('edit').setAttribute('aria-pressed',editing);
   const table=S.view==='table';
   $('view').setAttribute('aria-checked',table);
@@ -322,8 +359,8 @@ $('backup').onclick=()=>offer('picture-words-backup.json',new Blob([JSON.stringi
 $('restore').onclick=()=>$('jsonFile').click();
 $('jsonFile').onchange=async e=>{
   try{const s=JSON.parse(await e.target.files[0].text());if(!valid(s))throw 0;
-    s.decks.forEach(d=>d.cards.forEach(c=>{if(!String(c.img||'').startsWith('data:image/'))c.img=''}));
-    S=s;current=null;bag=[];save();render();say('Backup restored.')}
+    s.decks.forEach(d=>d.cards.forEach(c=>{if(!/^(data:image\/|https:\/\/upload\.wikimedia\.org\/)/.test(c.img||''))c.img=''}));
+    s.seed=SEED;S=s;current=null;bag=[];save();render();say('Backup restored.')}
   catch(x){say('That file is not a Picture Words backup.')}
   e.target.value='';
 };
@@ -341,7 +378,7 @@ async function slide(cards,title){
   for(let i=0;i<cards.length;i++){
     const c=cards[i],l=150+(i%5)*328,t=220+Math.floor(i/5)*408,cx=l+156;
     x.strokeStyle='#937AEA';x.lineWidth=3;x.strokeRect(l,t,312,392);
-    if(c.img){const im=new Image();im.src=c.img;try{await im.decode();const k=Math.min(270/im.width,215/im.height);x.drawImage(im,cx-im.width*k/2,t+130-im.height*k/2,im.width*k,im.height*k)}catch(e){}}
+    if(c.img){const im=new Image();im.crossOrigin='anonymous';im.src=c.img;try{await im.decode();const k=Math.min(270/im.width,215/im.height);x.drawImage(im,cx-im.width*k/2,t+130-im.height*k/2,im.width*k,im.height*k)}catch(e){}}
     x.fillStyle='#191919';
     fit(x,c.zh,cx,t+292,290,"#px sans-serif",32);
     fit(x,c.py,cx,t+332,290,"500 #px Quicksand, sans-serif",32);
@@ -387,6 +424,8 @@ function study(){
 }
 $('prompt').onchange=()=>{shown=false;study()};
 const tab=revise=>{$('cardsView').hidden=revise;$('reviseView').hidden=!revise;$('tabCards').setAttribute('aria-selected',!revise);$('tabRevise').setAttribute('aria-selected',revise);render()};
+const route=()=>{const about=location.hash==='#about';$('aboutView').hidden=!about;$('appView').hidden=about};
+addEventListener('hashchange',route);route();
 $('tabCards').onclick=()=>tab(false);
 $('tabRevise').onclick=()=>tab(true);
 render();

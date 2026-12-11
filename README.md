@@ -1,0 +1,34 @@
+# 看图识词 Picture Words `work-in-progress`
+
+A picture vocabulary website for learning Mandarin: https://iffhrzl.github.io/picture-vocab/
+
+## Why I made this
+
+I keep all the Mandarin vocabulary I learn in a slide deck. I need pictures to remember words, so each slide looks like a page from a picture vocabulary book: the Chinese characters, the pinyin and the English meaning, with a picture.
+
+Making those slides by hand was slow. I had to:
+
+- draw the rectangles
+- find pictures
+- put each card together
+- add the words one by one
+
+So I made Picture Words. I paste a list of words, the pinyin and pictures are added for me, and I can revise them as flashcards. I'm starting with Mandarin and will build from there.
+
+## What it does
+
+- Add many words at once, one per line: `机场` or `机场, airport`
+- Fills in pinyin and, for most topics, a picture from Wikipedia
+- Card or table view
+- Random, endless flashcard revision with an English hint
+- Topics you can add, rename and delete
+- Download a topic as slide images, and back up or restore your words
+
+## Files
+
+- `index.html`: the whole app
+- `vocab.js`: the starting vocabulary
+
+## Notes
+
+Words are saved in your browser. Pictures come from Wikipedia and may not always match; each image keeps its own licence. Pinyin for newly added words is generated with [pinyin-pro](https://github.com/zh-lx/pinyin-pro).
