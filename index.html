@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Picture Words</title>
+<meta name="claude:search" content="A Mandarin picture vocabulary maker and flashcard reviser with card and table views. Paste Chinese words to get entries with Wikipedia or uploaded pictures, pinyin and English, download them as slides, and revise with spaced repetition.">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#937AEA;--ink:#191919;--soft:#f3f0fd;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:500 15px/1.4 Quicksand,system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+h1{font:400 32px 'Lilita One',Quicksand,sans-serif;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:1.5px solid var(--p);background:#fff;border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:700}
+button.main{background:var(--p);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+input,textarea,select{border:1.5px solid #ccc;border-radius:8px;padding:8px;background:#fff}
+:focus-visible{outline:3px solid #ffd34d;outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.add{background:var(--soft);border-radius:12px;padding:12px}
+.add textarea{width:100%;min-height:84px}
+#title{font:400 28px 'Lilita One',Quicksand,sans-serif;text-align:center;border-color:transparent;width:100%}
+#title:hover,#title:focus{border-color:var(--p)}
+#grid:not(.wrap){display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.card{border:1.5px solid var(--p);border-radius:4px;padding:8px;text-align:center;position:relative;min-width:0}
+.pic{width:100%;height:100px;border:0;padding:0;font-size:64px;font-weight:400;display:flex;align-items:center;justify-content:center}
+.pic img,.big img{max-width:100%;max-height:100%;object-fit:contain}
+.card input{width:100%;text-align:center;border-color:transparent;padding:1px}
+.card input:hover,.card input:focus{border-color:var(--p)}
+.card .en{font-weight:700}
+.tools{display:flex;justify-content:space-between;margin-top:4px}
+.tools button{border:0;padding:2px 6px}
+.study{max-width:380px;margin:16px auto;text-align:center;border:2px solid var(--p);border-radius:12px;padding:20px}
+.big{height:180px;display:flex;align-items:center;justify-content:center;font-size:120px}
+.study .zh{font-size:40px;margin:6px 0}
+.study .row{justify-content:center}
+.pic{font-size:13px;color:#666;background:var(--soft)}
+.pic.has{background:#fff}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:1.5px solid var(--p);margin:12px 0}
+.tabs{display:flex}
+nav .tab{border:0;border-bottom:4px solid transparent;border-radius:0;background:none;padding:10px 14px}
+nav .tab[aria-selected=true]{background:none;color:#5b3fc4;border-bottom-color:var(--p)}
+.topics{display:flex;gap:8px;margin-left:auto;padding-bottom:6px}
+.topics select{max-width:190px;min-width:0}
+.switch{width:46px;height:26px;padding:0;border-radius:13px;background:#ddd;border:0;position:relative}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.switch[aria-checked=true]{background:var(--p)}
+.switch[aria-checked=true]::after{left:23px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{border:1.5px solid var(--p);padding:6px;text-align:left}
+th{background:var(--soft)}
+td input{width:100%;min-width:80px;border-color:transparent}
+td input:hover,td input:focus{border-color:var(--p)}
+td .pic{width:72px;height:56px;font-size:11px}
+td .tools{gap:4px;white-space:nowrap}
+.big{font-size:18px}
+details{margin:8px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>看图识词 Picture Words</h1>
+<nav>
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tabCards" role="tab" aria-selected="true">My cards</button>
+    <button class="tab" id="tabRevise" role="tab" aria-selected="false">Revise</button>
+  </div>
+  <div class="topics">
+    <select id="decks" aria-label="Topic"></select>
+    <button class="main" id="newDeck">+ New topic</button>
+  </div>
+</nav>
+
+<section id="cardsView">
+  <div class="add">
+    <label for="paste"><b>Add many words at once.</b> One per line: <code>机场</code> or <code>机场, airport</code></label>
+    <textarea id="paste" placeholder="机场&#10;火车站&#10;书店, bookshop"></textarea>
+    <div class="row" style="margin-bottom:0"><button class="main" id="make">Make cards</button><span id="status" role="status"></span></div>
+  </div>
+  <p>Pictures are added from the English word. "Next" tries another one, or tap a picture to upload your own.</p>
+  <div class="row" style="justify-content:flex-end">
+    <span>Cards</span>
+    <button id="view" class="switch" role="switch" aria-checked="false" aria-label="Table view"></button>
+    <span>Table</span>
+  </div>
+  <input id="title" aria-label="Topic title">
+  <div id="grid"></div>
+  <div class="row">
+    <button id="png">Download as slides (PNG)</button>
+    <button id="backup">Back up my words</button>
+    <button id="restore">Restore backup</button>
+    <button id="delDeck">Delete topic</button>
+  </div>
+  <input type="file" id="imgFile" accept="image/*" hidden>
+  <input type="file" id="jsonFile" accept=".json,application/json" hidden>
+</section>
+
+<section id="reviseView" hidden>
+  <div class="row" style="justify-content:center">
+    <label>Show me first <select id="prompt"><option value="pic">the picture</option><option value="zh">the Chinese</option><option value="en">the English</option></select></label>
+    <button id="skip">Skip to tomorrow (demo)</button>
+  </div>
+  <div class="study" id="study"></div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='picture-words-v1',DAY=864e5;
+const DICT={};
+'酒店|hotel;公园|park;医院|hospital;超市|supermarket;图书馆|library;博物馆|museum;电影院|cinema;学校|school;餐厅|restaurant;银行|bank;机场|airport;火车站|train station;地铁站|subway station;书店|bookshop;咖啡店|cafe;商店|shop;家|home;公司|company;苹果|apple;香蕉|banana;西瓜|watermelon;米饭|rice;面条|noodles;面包|bread;鸡蛋|egg;牛奶|milk;水|water;茶|tea;咖啡|coffee;鱼|fish;鸡肉|chicken meat;蛋糕|cake;猫|cat;狗|dog;鸟|bird;兔子|rabbit;老虎|tiger;大象|elephant;汽车|car;公共汽车|bus;出租车|taxi;飞机|aeroplane;自行车|bicycle;船|boat;书|book;笔|pen;电脑|computer;手机|mobile phone;桌子|table;椅子|chair;床|bed;衣服|clothes;鞋子|shoes;帽子|hat;太阳|sun;月亮|moon;雨|rain;花|flower;树|tree;妈妈|mum;爸爸|dad;老师|teacher;学生|student;医生|doctor'.split(';').forEach(s=>{const[z,e]=s.split('|');DICT[z]={en:e}});
+
+const uid=()=>Math.random().toString(36).slice(2,9);
+const pinyin=z=>window.pinyinPro?pinyinPro.pinyin(z):'';
+const makeCard=(zh,en)=>({id:uid(),zh,py:pinyin(zh),en:en||DICT[zh]?.en||'',img:'',box:0,due:0});
+const starter=()=>({offset:0,cur:'d1',decks:[{id:'d1',title:'地方 Dìfāng - Places',cards:'酒店 公园 医院 超市 图书馆 博物馆 电影院 学校 餐厅 银行'.split(' ').map(z=>makeCard(z))}]});
+const valid=s=>s&&Array.isArray(s.decks)&&s.decks.length&&s.decks.every(d=>Array.isArray(d.cards));
+let S;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))S=s}catch(e){}
+S=S||starter();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){say('Could not save here. Use "Back up my words".')}};
+const deck=()=>S.decks.find(d=>d.id===S.cur)||S.decks[0];
+const say=t=>$('status').textContent=t;
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+
+const picture=c=>c.img?el('img',{src:c.img,alt:''}):'No picture yet';
+const inClaude=!!window.claude?.use;
+const found={};
+async function wiki(lang,params){
+  const u='https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages%7Cpageprops&piprop=thumbnail&pithumbsize=500&pilimit=20&ppprop=disambiguation&'+new URLSearchParams(params);
+  const r=await fetch(u);if(!r.ok)throw new Error(r.status);
+  return Object.values((await r.json()).query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0))
+    .filter(p=>p.thumbnail&&!(p.pageprops&&'disambiguation' in p.pageprops)).map(p=>p.thumbnail.source);
+}
+// exact English article first, then the Chinese one (settles words like "subway"), then a search
+async function search(c){
+  const words=c.en.split(/[\/;,]/).map(w=>w.replace(/\(.*?\)/g,'').trim()).filter(Boolean);
+  const id=c.zh+'|'+words.join('|');
+  if(found[id])return found[id];
+  const urls=[];
+  for(const w of words)urls.push(...await wiki('en',{titles:w}));
+  urls.push(...await wiki('zh',{titles:c.zh,converttitles:1}));
+  if(words.length)urls.push(...await wiki('en',{generator:'search',gsrsearch:words.join(' OR '),gsrlimit:10}));
+  return found[id]=[...new Set(urls)];
+}
+async function findPicture(c,next){
+  if(!c.en&&!c.zh)return;
+  if(inClaude){say('Pictures cannot load on this Claude page. They appear on your own website.');return}
+  say('Finding a picture for '+(c.en||c.zh)+'…');
+  try{
+    const urls=await search(c);
+    if(!urls.length){say('No picture found for "'+(c.en||c.zh)+'". Tap the picture box to upload one.');return}
+    c.n=next?((c.n||0)+1)%urls.length:0;
+    const r=await fetch(urls[c.n]);if(!r.ok)throw new Error(r.status);
+    if(await setImage(c,await r.blob()))say('');
+  }catch(e){say('Could not load a picture. Check your connection and tap "Next".')}
+}
+let filling=false;
+const tried=new Set();
+async function fill(){
+  if(filling||inClaude)return;
+  filling=true;
+  let c;
+  while((c=deck().cards.find(c=>!c.img&&c.en&&!tried.has(c.id+c.en)))){tried.add(c.id+c.en);await findPicture(c)}
+  filling=false;
+}
+let target=null;
+const upload=async(c,f)=>{if(await setImage(c,f)){c.own=true;save()}};
+async function setImage(c,file){
+  if(!file||!file.type.startsWith('image/'))return false;
+  try{
+    const bm=await createImageBitmap(file),k=Math.min(1,300/Math.max(bm.width,bm.height));
+    const cv=el('canvas',{width:Math.round(bm.width*k),height:Math.round(bm.height*k)});
+    const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(bm,0,0,cv.width,cv.height);
+    c.img=cv.toDataURL('image/jpeg',.82);render();save();return true;
+  }catch(e){say('That image could not be read. Try a JPG or PNG.');return false}
+}
+
+function render(){
+  const d=deck();
+  $('decks').replaceChildren(...S.decks.map(x=>el('option',{value:x.id,textContent:x.title,selected:x.id===d.id})));
+  $('title').value=d.title;
+  const table=S.view==='table';
+  $('view').setAttribute('aria-checked',table);
+  const parts=c=>{
+    const field=(k,label)=>el('input',{value:c[k]||'',className:k,placeholder:label,ariaLabel:label+' for '+c.zh,onchange:e=>{
+      c[k]=e.target.value.trim();if(k==='zh'){c.py=pinyin(c.zh);render()}save();if(k==='en'&&!c.own){c.img='';render();fill()}}});
+    const pic=el('button',{className:c.img?'pic has':'pic',ariaLabel:'Upload a picture for '+c.zh,onclick:()=>{target=c;$('imgFile').click()}},picture(c));
+    const tools=el('div',{className:'tools'},el('button',{textContent:'Play',ariaLabel:'Hear '+c.zh,onclick:()=>speak(c.zh)}),
+      el('button',{textContent:'Next',ariaLabel:'Another picture for '+c.zh,onclick:()=>{c.own=false;findPicture(c,true)}}),
+      el('button',{textContent:'✕',ariaLabel:'Delete '+c.zh,onclick:()=>{d.cards=d.cards.filter(x=>x!==c);save();render()}}));
+    return{pic,tools,fields:[field('zh','Chinese'),field('py','pinyin'),field('en','English')]};
+  };
+  const drop=(node,c)=>{node.ondragover=e=>e.preventDefault();node.ondrop=e=>{e.preventDefault();upload(c,e.dataTransfer.files[0])};return node};
+  $('grid').className=table?'wrap':'';
+  if(table){
+    $('grid').replaceChildren(el('table',{},
+      el('thead',{},el('tr',{},...['Picture','Chinese','Pinyin','English',''].map(h=>el('th',{textContent:h})))),
+      el('tbody',{},...d.cards.map(c=>{const p=parts(c);return drop(el('tr',{},...[p.pic,...p.fields,p.tools].map(x=>el('td',{},x))),c)}))));
+  }else{
+    $('grid').replaceChildren(...d.cards.map(c=>{const p=parts(c);return drop(el('div',{className:'card'},p.pic,...p.fields,p.tools),c)}));
+  }
+  study();
+}
+
+let sample=null,downloads=null;
+if(window.claude?.use){claude.use('sample').then(s=>sample=s);claude.use('downloads').then(s=>downloads=s)}
+
+$('make').onclick=async()=>{
+  const d=deck();
+  const added=$('paste').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+    const m=l.match(/^(.*?)\s*(?:[,，\t]|\s-\s)\s*(.*)$/);return m?makeCard(m[1],m[2]):makeCard(l)});
+  if(!added.length){say('Type or paste some words first.');return}
+  d.cards.push(...added);$('paste').value='';save();render();
+  const unknown=added.filter(c=>!DICT[c.zh]);
+  if(unknown.some(c=>!c.en)&&sample){
+    say('Finding meanings…');$('make').disabled=true;
+    try{
+      const res=await sample.json('For each Chinese word give a short English meaning. Reply with only a JSON array of {"zh","en"}. Words: '+JSON.stringify(unknown.map(c=>c.zh)),{modelTier:'quick'});
+      for(const r of res){for(const c of unknown.filter(c=>c.zh===r.zh)){if(!c.en)c.en=String(r.en||'');}}
+      save();render();say('Done. Check the meanings.');
+    }catch(e){say('Could not fill in the meanings. Type them on the cards.')}
+    $('make').disabled=false;
+  }else say(unknown.length?`Added. ${unknown.length} new word(s) need a meaning.`:'Added.');
+  fill();
+};
+$('view').onclick=()=>{S.view=S.view==='table'?'cards':'table';save();render()};
+$('title').onchange=e=>{deck().title=e.target.value.trim()||'Untitled';save();render()};
+$('decks').onchange=e=>{S.cur=e.target.value;current=null;save();render();fill()};
+$('newDeck').onclick=()=>{const d={id:uid(),title:'New topic',cards:[]};S.decks.push(d);S.cur=d.id;current=null;save();render();$('title').select()};
+let armed=0;
+$('delDeck').onclick=e=>{
+  const b=e.target;
+  if(!armed){b.textContent='Tap again to delete';armed=setTimeout(()=>{armed=0;b.textContent='Delete topic'},3000);return}
+  clearTimeout(armed);armed=0;b.textContent='Delete topic';
+  S.decks=S.decks.filter(d=>d.id!==deck().id);if(!S.decks.length)S.decks=[{id:uid(),title:'New topic',cards:[]}];
+  S.cur=S.decks[0].id;current=null;save();render();
+};
+$('imgFile').onchange=e=>{if(target)upload(target,e.target.files[0]);e.target.value=''};
+
+async function offer(filename,blob){
+  try{
+    if(downloads)await downloads.save({filename,data:blob});
+    else{const a=el('a',{href:URL.createObjectURL(blob),download:filename});document.body.append(a);a.click();a.remove()}
+  }catch(e){say('Download was cancelled or blocked.')}
+}
+$('backup').onclick=()=>offer('picture-words-backup.json',new Blob([JSON.stringify(S)],{type:'application/json'}));
+$('restore').onclick=()=>$('jsonFile').click();
+$('jsonFile').onchange=async e=>{
+  try{const s=JSON.parse(await e.target.files[0].text());if(!valid(s))throw 0;
+    s.decks.forEach(d=>d.cards.forEach(c=>{if(!String(c.img||'').startsWith('data:image/'))c.img=''}));
+    S=s;current=null;save();render();say('Backup restored.')}
+  catch(x){say('That file is not a Picture Words backup.')}
+  e.target.value='';
+};
+
+function fit(x,text,cx,y,w,font,size){
+  do{x.font=font.replace('#',size);size--}while(x.measureText(text).width>w&&size>10);
+  x.fillText(text,cx,y);
+}
+async function slide(cards,title){
+  const cv=el('canvas',{width:1920,height:1080}),x=cv.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,1920,1080);
+  x.fillStyle='#937AEA';x.fillRect(0,0,805,36);x.fillRect(1070,1038,850,42);
+  x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#191919';
+  fit(x,title,960,185,1700,"#px 'Lilita One', sans-serif",88);
+  for(let i=0;i<cards.length;i++){
+    const c=cards[i],l=150+(i%5)*328,t=220+Math.floor(i/5)*408,cx=l+156;
+    x.strokeStyle='#937AEA';x.lineWidth=3;x.strokeRect(l,t,312,392);
+    if(c.img){const im=new Image();im.src=c.img;try{await im.decode();const k=Math.min(270/im.width,215/im.height);x.drawImage(im,cx-im.width*k/2,t+130-im.height*k/2,im.width*k,im.height*k)}catch(e){}}
+    x.fillStyle='#191919';
+    fit(x,c.zh,cx,t+292,290,"#px sans-serif",32);
+    fit(x,c.py,cx,t+332,290,"500 #px Quicksand, sans-serif",32);
+    fit(x,c.en,cx,t+373,290,"700 #px Quicksand, sans-serif",32);
+  }
+  return new Promise(r=>cv.toBlob(r,'image/png'));
+}
+let page=0;
+$('png').onclick=async()=>{
+  const d=deck(),pages=Math.ceil(d.cards.length/10);
+  if(!pages){say('Add some words first.');return}
+  await document.fonts.ready;
+  if(page>=pages)page=0;
+  const n=page++;
+  await offer(`vocabulary-slide-${n+1}.png`,await slide(d.cards.slice(n*10,n*10+10),d.title));
+  say(pages>1?`Slide ${n+1} of ${pages}. Tap again for the next one.`:'');
+};
+
+let current=null,shown=false;
+const now=()=>Date.now()+S.offset*DAY;
+function study(){
+  const box=$('study'),due=deck().cards.filter(c=>c.due<=now());
+  if(!due.includes(current)){current=due[0]||null;shown=false}
+  if(!current){box.replaceChildren(el('p',{textContent:deck().cards.length?'Nothing due in this topic. Come back tomorrow.':'This topic has no words yet.'}));return}
+  const c=current,mode=$('prompt').value;
+  const pic=el('div',{className:'big'},picture(c)),zh=el('div',{className:'zh',textContent:c.zh}),py=el('div',{textContent:c.py}),en=el('b',{textContent:c.en});
+  pic.hidden=!shown&&mode!=='pic';
+  if(mode==='pic'&&!c.img){zh.dataset.nopic=1}zh.hidden=!shown&&mode!=='zh'&&!zh.dataset.nopic;py.hidden=!shown;en.hidden=!shown&&mode!=='en';
+  const answer=ok=>{
+    c.box=ok?Math.min(c.box+1,3):0;
+    c.due=ok?now()+[1,3,7][c.box-1]*DAY:0;
+    const cards=deck().cards;if(!ok){cards.splice(cards.indexOf(c),1);cards.push(c)}
+    current=null;save();render();
+  };
+  const btns=shown?[el('button',{textContent:'Again',onclick:()=>answer(false)}),el('button',{className:'main',textContent:'Got it',onclick:()=>answer(true)}),el('button',{textContent:'Play',ariaLabel:'Hear it',onclick:()=>speak(c.zh)})]
+    :[el('button',{className:'main',textContent:'Show answer',onclick:()=>{shown=true;study()}})];
+  box.replaceChildren(el('div',{textContent:due.length+' due'}),pic,zh,py,en,el('div',{className:'row'},...btns));
+}
+$('prompt').onchange=()=>{shown=false;study()};
+$('skip').onclick=()=>{S.offset++;save();study()};
+const tab=revise=>{$('cardsView').hidden=revise;$('reviseView').hidden=!revise;$('tabCards').setAttribute('aria-selected',!revise);$('tabRevise').setAttribute('aria-selected',revise);render()};
+$('tabCards').onclick=()=>tab(false);
+$('tabRevise').onclick=()=>tab(true);
+render();
+fill();
+</script>
+</body>
+</html>
