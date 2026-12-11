@@ -23,6 +23,7 @@ So I made Picture Words. I paste a list of words, the pinyin and pictures are ad
 - Random, endless flashcards: flip with Space or a click, swipe or use arrow keys to mark "Need review" or "Mastered"
 - A "Need review" list you can practise on its own
 - Search each topic by Chinese, pinyin or English
+- An All cards view to browse, search and revise every topic together
 - Topics you can add, rename and delete
 - Download a topic as slide images, and back up or restore your words
 

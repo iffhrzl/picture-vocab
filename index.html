@@ -234,7 +234,10 @@ if(window.VOCAB&&S.seed!==SEED){
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 }
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){say('Could not save here. Use "Back up my words".')}};
-const deck=()=>S.decks.find(d=>d.id===S.cur)||S.decks[0];
+const everything=()=>({id:'all',title:'All cards',all:true,nopic:true,cards:S.decks.flatMap(d=>d.cards)});
+const deck=()=>S.cur==='all'?everything():S.decks.find(d=>d.id===S.cur)||S.decks[0];
+const topicOf=c=>S.decks.find(d=>d.cards.includes(c));
+const remove=c=>S.decks.forEach(d=>d.cards=d.cards.filter(x=>x!==c));
 const say=t=>$('status').textContent=t;
 // ignores tones, spaces and capitals, so "di tie", "ditie" and "dìtiě" all match
 const plain=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f\s'’-]/g,'').toLowerCase();
@@ -297,7 +300,10 @@ function render(){
   const d=deck();
   topics();
   $('title').textContent=d.title;
-  $('hint').textContent=d.nopic?'This topic is mostly abstract words, so pictures are not added automatically. Tap "Next" on a word to look for one, or tap the picture box to upload your own.':'Pictures are added from the English word. "Next" tries another one, or tap a picture to upload your own.';
+  $('addCards').hidden=$('png').hidden=!!d.all;
+  $('search').placeholder=d.all?'Search all topics: Chinese, pinyin or English':'Search Chinese, pinyin or English';
+  $('search').setAttribute('aria-label',d.all?'Search all topics':'Search this topic');
+  $('hint').textContent=d.all?`Every word from all your topics (${d.cards.length}). Open a topic to add words.`:d.nopic?'This topic is mostly abstract words, so pictures are not added automatically. Tap "Next" on a word to look for one, or tap the picture box to upload your own.':'Pictures are added from the English word. "Next" tries another one, or tap a picture to upload your own.';
   $('edit').textContent=editing?'Done':'Edit';$('edit').setAttribute('aria-pressed',editing);
   const table=S.view==='table';
   $('view').setAttribute('aria-checked',table);
@@ -308,7 +314,7 @@ function render(){
     const tools=el('div',{className:'tools'},el('button',{textContent:'Play',ariaLabel:'Hear '+c.zh,onclick:()=>speak(c.zh)}),
       el('button',{textContent:'Next',ariaLabel:'Another picture for '+c.zh,onclick:()=>{c.own=false;findPicture(c,true)}}),
       );
-    if(editing)tools.append(el('button',{textContent:'✕',ariaLabel:'Delete '+c.zh,onclick:()=>{d.cards=d.cards.filter(x=>x!==c);save();render()}}));
+    if(editing)tools.append(el('button',{textContent:'✕',ariaLabel:'Delete '+c.zh,onclick:()=>{remove(c);save();render()}}));
     return{pic,tools,fields:[field('zh','Chinese'),field('py','pinyin'),field('en','English')]};
   };
   const drop=(node,c)=>{node.ondragover=e=>e.preventDefault();node.ondrop=e=>{e.preventDefault();upload(c,e.dataTransfer.files[0])};return node};
@@ -316,12 +322,13 @@ function render(){
   const q=plain($('search').value);
   const list=d.cards.filter(c=>!q||[c.zh,c.py,c.en].some(v=>plain(v).includes(q)));
   $('noMatch').hidden=!q||list.length>0;
+  $('noMatch').textContent=d.all?'No words match your search.':'No words match your search in this topic.';
   if(table){
     $('grid').replaceChildren(el('table',{},
-      el('thead',{},el('tr',{},...['Picture','Chinese','Pinyin','English',''].map(h=>el('th',{textContent:h})))),
-      el('tbody',{},...list.map(c=>{const p=parts(c);return drop(el('tr',{},...[p.pic,...p.fields,p.tools].map(x=>el('td',{},x))),c)}))));
+      el('thead',{},el('tr',{},...['Picture','Chinese','Pinyin','English',...(d.all?['Topic']:[]),''].map(h=>el('th',{textContent:h})))),
+      el('tbody',{},...list.map(c=>{const p=parts(c);return drop(el('tr',{},...[p.pic,...p.fields,...(d.all?[topicOf(c)?.title||'']:[]),p.tools].map(x=>el('td',{},x))),c)}))));
   }else{
-    $('grid').replaceChildren(...list.map(c=>{const p=parts(c);return drop(el('div',{className:'card'},p.pic,...p.fields,p.tools),c)}));
+    $('grid').replaceChildren(...list.map(c=>{const p=parts(c);return drop(el('div',{className:'card'},p.pic,...p.fields,...(d.all?[el('div',{className:'small',textContent:topicOf(c)?.title||''})]:[]),p.tools),c)}));
   }
   study();
 }
@@ -368,7 +375,8 @@ $('dlgForm').onsubmit=e=>{
 };
 const openDeck=id=>{$('search').value='';$('only').checked=false;undo=null;S.cur=id;current=null;bag=[];editing=false;menuFor=null;say('');save();render();fill()};
 function topics(){
-  $('topics').replaceChildren(...S.decks.map(d=>{
+  const all=el('li',{className:S.cur==='all'?'on':''},el('button',{className:'name',textContent:'All cards',onclick:()=>openDeck('all')}));
+  $('topics').replaceChildren(all,...S.decks.map(d=>{
     const li=el('li',{className:d.id===deck().id?'on':''},
       el('button',{className:'name',textContent:d.title,onclick:()=>openDeck(d.id)}),
       el('button',{className:'dots',textContent:'⋮',ariaLabel:'Options for '+d.title,ariaExpanded:String(menuFor===d.id),onclick:e=>{e.stopPropagation();menuFor=menuFor===d.id?null:d.id;topics()}}));
@@ -455,13 +463,20 @@ const pool=()=>{
 };
 const focusCard=()=>$('study').querySelector('.flash')?.focus({preventScroll:true});
 function flip(){shown=!shown;turned=true;study();focusCard()}
+let leaving=false;
 function mark(known){
-  const c=current;if(!c)return;
+  const c=current;if(!c||leaving)return;
   undo={c,review:!!c.review,bag:[...bag]};
   c.review=!known;save();
-  // a card that needs review comes back a few cards later
-  if(!known){bag=bag.filter(x=>x!==c);bag.splice(Math.max(0,bag.length-3),0,c)}
-  current=draw();shown=false;study();focusCard();
+  bag=bag.filter(x=>x!==c);
+  const next=draw();
+  // a card that needs review comes back a few cards later, never straight away
+  if(!known&&next!==c){bag=bag.filter(x=>x!==c);bag.splice(Math.max(0,bag.length-3),0,c)}
+  // slide the old card off so it is clear a new one has arrived
+  leaving=true;
+  const card=$('study').querySelector('.flash');
+  if(card){card.style.transition='transform .18s,opacity .18s';card.style.transform=`translateX(${known?120:-120}%) rotate(${known?8:-8}deg)`;card.style.opacity=0}
+  setTimeout(()=>{leaving=false;current=next;shown=false;study();focusCard()},190);
 }
 function draw(){
   const cards=pool();
@@ -482,6 +497,16 @@ function reviewList(){
     el('button',{textContent:'✓',ariaLabel:'Mark '+c.zh+' as mastered',onclick:()=>{c.review=false;save();study()}})))
     :[el('li',{textContent:'Words you mark "Need review" show up here.'})]));
 }
+// two-finger trackpad swipes arrive as wheel events, not drags; one mark per gesture
+let wheelX=0,wheelDone=false,wheelTimer=0;
+$('study').addEventListener('wheel',e=>{
+  if(!e.target.closest('.flash')||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+  e.preventDefault();
+  clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{wheelX=0;wheelDone=false},220);
+  if(wheelDone)return;
+  wheelX+=e.deltaX;
+  if(Math.abs(wheelX)>60){wheelDone=true;mark(wheelX<0)}
+},{passive:false});
 function swipeable(card){
   let x0=null,y0=0,dx=0,moved=false;
   const yes=card.querySelector('.stamp.yes'),no=card.querySelector('.stamp.no');
@@ -492,12 +517,12 @@ function swipeable(card){
     dx=e.clientX-x0;
     if(Math.abs(dx)>8||Math.abs(e.clientY-y0)>8)moved=true;
     card.style.transform=`translateX(${dx}px) rotate(${dx/25}deg)`;
-    yes.style.opacity=Math.max(0,Math.min(1,dx/90));no.style.opacity=Math.max(0,Math.min(1,-dx/90));
+    yes.style.opacity=Math.max(0,Math.min(1,dx/45));no.style.opacity=Math.max(0,Math.min(1,-dx/45));
   };
   card.onpointerup=()=>{
     if(x0===null)return;
     const d=dx,tap=!moved;reset();
-    if(d>90)mark(true);else if(d<-90)mark(false);else if(tap)flip();
+    if(d>45)mark(true);else if(d<-45)mark(false);else if(tap)flip();
   };
   card.onpointercancel=reset;
 }
