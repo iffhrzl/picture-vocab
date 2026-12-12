@@ -17,6 +17,7 @@ So I made Picture Words. I paste a list of words, the pinyin and pictures are ad
 
 ## What it does
 
+- A dark blue look, with All cards as the home page
 - Add many words at once, one per line: `机场` or `机场, airport`
 - Fills in pinyin and, for most topics, a picture from Wikipedia
 - Card or table view

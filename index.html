@@ -4,119 +4,136 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Picture Words</title>
-<meta name="claude:search" content="A Mandarin picture vocabulary maker and flashcard reviser with card and table views. Paste Chinese words to get entries with Wikipedia or uploaded pictures, pinyin and English, download them as slides, and revise with endless random flashcards. Topics are listed in a sidebar.">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0A0F20">
+<meta name="claude:search" content="A dark blue Mandarin picture vocabulary maker and flashcard reviser with card and table views. Paste Chinese words to get entries with Wikipedia or uploaded pictures, pinyin and English, download them as slides, and revise with endless random flashcards. Topics are listed in a sidebar.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Nunito+Sans:wght@400;600;700&family=Noto+Sans+SC:wght@500;700&family=Lilita+One&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--p:#937AEA;--ink:#191919;--soft:#f3f0fd;color-scheme:light}
+:root{--bg:#0A0F20;--panel:#111A35;--panel2:#18234A;--line:#27346B;--ink:#E9EFFF;--mute:#9CA9D1;--p:#5B9BFF;--cyan:#38D6F2;--amber:#FBBF24;--green:#34D399;--tile:#EAF0FF;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:500 15px/1.4 Quicksand,system-ui,sans-serif}
-main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
-h1{font:400 32px 'Lilita One',Quicksand,sans-serif;margin:0}
+body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#16307A55,transparent),radial-gradient(700px 400px at -5% 10%,#0E4A6B44,transparent),var(--bg);background-attachment:fixed;color:var(--ink);font:500 15px/1.45 'Nunito Sans',Quicksand,system-ui,sans-serif}
+main{max-width:1320px;margin:0 auto;padding:18px 20px 56px}
+h1,h2,h3{font-family:'Bricolage Grotesque','Lilita One',sans-serif;font-weight:700;letter-spacing:-.01em}
+h1{margin:0;display:flex;flex-direction:column;line-height:1.1}
+h1 .zh{font:700 24px 'Noto Sans SC',sans-serif}
+h1 .en{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:3px}
 button,input,textarea,select{font:inherit;color:inherit}
-button{border:1.5px solid var(--p);background:#fff;border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:700}
-button.main{background:var(--p);color:#fff}
-button:disabled{opacity:.5;cursor:default}
-input,textarea,select{border:1.5px solid #ccc;border-radius:8px;padding:8px;background:#fff}
-:focus-visible{outline:3px solid #ffd34d;outline-offset:1px}
+button{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:700;transition:background .15s,border-color .15s,transform .1s}
+button:hover:not(:disabled){border-color:var(--p)}
+button:active:not(:disabled){transform:translateY(1px)}
+button.main{background:var(--p);border-color:var(--p);color:#06122B}
+button.main:hover:not(:disabled){background:#7BB0FF}
+button:disabled{opacity:.45;cursor:default}
+input,textarea,select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#0D1530;color:var(--ink)}
+::placeholder{color:#7F8DB8}
+:focus-visible{outline:3px solid #FFD34D;outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
-#paste{width:100%;min-height:130px;margin-top:8px}
-#addDlg{width:min(440px,92vw)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:6px 0 14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--cyan));color:#06122B;display:flex;align-items:center;justify-content:center;font:700 22px 'Noto Sans SC',sans-serif}
+.tag{background:#3A2E08;color:#FCD34D;border:1px solid #7A5F10;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+#aboutLink{margin-left:auto;font-weight:700;color:var(--mute);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:10px}
+#aboutLink:hover{color:var(--ink);border-color:var(--p)}
+a{color:#8DBBFF}
+.layout{display:flex;gap:22px;align-items:flex-start}
+aside{width:250px;flex:none;position:sticky;top:14px;max-height:calc(100vh - 28px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+aside>.main{width:100%;min-height:44px}
+.content{flex:1;min-width:0}
+#topics{list-style:none;margin:10px 0 0;padding:0;overflow-y:auto;min-height:0}
+#topics li{display:flex;align-items:center;position:relative;border-radius:10px}
+#topics li:hover{background:#16214A}
+#topics li.on{background:var(--panel2);box-shadow:inset 3px 0 var(--p)}
+#topics li.on .name{color:#fff}
+#topics li>button{border:0;background:none;border-radius:10px}
+#topics .name{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;color:#C7D2F2;font-weight:600}
+#topics .dots{padding:7px 10px;color:var(--mute)}
+.menu{position:absolute;right:4px;top:100%;z-index:5;background:var(--panel2);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-width:120px;box-shadow:0 10px 30px #0008}
+#topics .menu button{border:0;background:none;text-align:left;padding:9px 14px}
+#topics .menu button:hover{background:#22306A}
+#title{font-size:34px;line-height:1.15;margin:0 0 6px;overflow-wrap:anywhere}
+nav{display:flex;margin:10px 0 16px}
+.tabs{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+nav .tab{border:0;background:none;border-radius:9px;padding:8px 20px;color:var(--mute)}
+nav .tab[aria-selected=true]{background:var(--p);color:#06122B}
+#hero{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px}
+.stat{flex:1 1 140px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font:700 32px 'Bricolage Grotesque',sans-serif;line-height:1.1}
+.stat span{color:var(--mute);font-size:13px}
+.stat.go{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--p),var(--cyan));border:0}
+.stat.go button{background:none;border:0;color:#06122B;font-size:17px;width:100%;height:100%;min-height:52px}
+.toolbar{margin-top:0}
 .actions{display:flex;gap:8px;margin-left:auto}
-#status:empty{display:none}
-#title{font:400 28px 'Lilita One',Quicksand,sans-serif;margin:0 0 4px;overflow-wrap:anywhere}
-#grid:not(.wrap){display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
-.card{border:1.5px solid var(--p);border-radius:4px;padding:8px;text-align:center;position:relative;min-width:0}
-.pic{width:100%;height:100px;border:0;padding:0;font-size:64px;font-weight:400;display:flex;align-items:center;justify-content:center}
-.pic img,.big img{max-width:100%;max-height:100%;object-fit:contain}
-.card input{width:100%;text-align:center;border-color:transparent;padding:1px}
-.card input:hover,.card input:focus{border-color:var(--p)}
-.card .en{font-weight:700}
-.tools{display:flex;justify-content:space-between;margin-top:4px}
-.tools button{border:0;padding:2px 6px}
-.study{max-width:380px;margin:16px auto;text-align:center;border:2px solid var(--p);border-radius:12px;padding:20px}
-.big{height:180px;display:flex;align-items:center;justify-content:center;font-size:120px}
-.study .zh{font-size:40px;margin:6px 0}
-.study .row{justify-content:center}
-.pic{font-size:13px;color:#666;background:var(--soft)}
-.pic.has{background:#fff}
-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:1.5px solid var(--p);margin:12px 0}
-.tabs{display:flex}
-nav .tab{border:0;border-bottom:4px solid transparent;border-radius:0;background:none;padding:10px 14px}
-nav .tab[aria-selected=true]{background:none;color:#5b3fc4;border-bottom-color:var(--p)}
-.topics{display:flex;gap:8px;margin-left:auto;padding-bottom:6px}
-.topics select{max-width:190px;min-width:0}
-.switch{width:46px;height:26px;padding:0;border-radius:13px;background:#ddd;border:0;position:relative}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.switch{width:48px;height:28px;padding:0;border-radius:14px;background:#2A376A;border:0;position:relative}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
 .switch[aria-checked=true]{background:var(--p)}
 .switch[aria-checked=true]::after{left:23px}
-.wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:640px}
-th,td{border:1.5px solid var(--p);padding:6px;text-align:left}
-th{background:var(--soft)}
-td input{width:100%;min-width:80px;border-color:transparent}
-td input:hover,td input:focus{border-color:var(--p)}
-td .pic{width:72px;height:56px;font-size:11px}
-td .tools{gap:4px;white-space:nowrap}
-.big{font-size:18px}
-details{margin:8px 0}
-.layout{display:flex;gap:20px;align-items:flex-start;margin-top:12px}
-aside{width:220px;flex:none;background:var(--soft);border-radius:12px;padding:10px}
-aside>.main{width:100%}
-.content{flex:1;min-width:0}
-.content nav{margin-top:0;justify-content:flex-start}
-#topics{list-style:none;margin:10px 0 0;padding:0}
-#topics li{display:flex;align-items:center;position:relative;border-radius:8px}
-#topics li.on{background:#fff;box-shadow:inset 4px 0 var(--p)}
-#topics li>button{border:0;background:none}
-#topics .name{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
-#topics .dots{padding:7px 10px}
-.menu{position:absolute;right:4px;top:100%;z-index:5;background:#fff;border:1.5px solid var(--p);border-radius:8px;display:flex;flex-direction:column;min-width:110px}
-#topics .menu button{border:0;background:none;text-align:left;padding:8px 14px;cursor:pointer}
-.menu button:hover{background:var(--soft)!important}
-dialog{border:2px solid var(--p);border-radius:12px;width:min(340px,92vw);padding:18px}
-dialog::backdrop{background:rgba(0,0,0,.35)}
-dialog h3{margin:0 0 10px}
-dialog input{width:100%}
-button.main{background:var(--p);color:#fff}
-@media(max-width:700px){.layout{flex-direction:column;align-items:stretch}aside{width:auto}}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.tag{background:#fff1b8;border:1.5px solid #e0b400;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
-#aboutLink{margin-left:auto;font-weight:700}
-a{color:#5b3fc4}
-article{max-width:640px;line-height:1.65}
-.small{font-size:13px;color:#666}
-@media(max-width:700px){#topics{max-height:230px;overflow-y:auto}#topics .menu{position:static;flex-direction:row;min-width:0}}
-#search{width:100%;margin-bottom:4px}
-.revise{display:flex;gap:16px;align-items:flex-start}
-.stage{flex:1;min-width:0;max-width:440px;margin:0 auto;text-align:center;overflow-x:clip}
-.flash{position:relative;border:2px solid var(--p);border-radius:16px;padding:20px;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#fff}
+#search{width:100%;margin-bottom:6px;min-height:46px;background:var(--panel) }
+#hint,.small{font-size:13px;color:var(--mute)}
+#status:empty{display:none}
+#grid:not(.wrap){display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:0 0 8px;text-align:center;position:relative;min-width:0;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--p);box-shadow:0 12px 28px #0007}
+.pic{width:100%;height:130px;border:0;border-radius:0;padding:0;font-size:13px;font-weight:600;color:var(--mute);background:var(--panel2);display:flex;align-items:center;justify-content:center}
+.pic.has{background:var(--tile)}
+.pic img,.big img{max-width:100%;max-height:100%;object-fit:contain}
+.card input{width:calc(100% - 16px);margin:0 8px;text-align:center;border-color:transparent;background:transparent;padding:1px 4px}
+.card input:hover,.card input:focus{border-color:var(--line);background:#0D1530}
+.card .zh{font-size:26px;font-weight:700;margin-top:8px;font-family:'Noto Sans SC',sans-serif}
+.card .py{color:#7DB2FF;font-weight:700}
+.card .en{color:var(--ink)}
+.card .small{padding:0 8px}
+.tools{display:flex;justify-content:space-between;margin:2px 6px 0}
+.tools button{border:0;background:none;padding:4px 8px;color:var(--mute)}
+.tools button:hover:not(:disabled){color:#fff;background:var(--panel2)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:660px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+th{background:var(--panel2);color:var(--mute);font-size:13px}
+tr:hover td{background:#0F1938}
+td input{width:100%;min-width:80px;border-color:transparent;background:transparent}
+td input:hover,td input:focus{border-color:var(--line);background:#0D1530}
+td .pic{width:76px;height:58px;border-radius:8px}
+td .tools{gap:4px;white-space:nowrap;margin:0}
+.revise{display:flex;gap:18px;align-items:flex-start}
+.stage{flex:1;min-width:0;max-width:460px;margin:0 auto;text-align:center;overflow-x:clip}
+.flash{position:relative;border:1px solid var(--line);border-radius:26px;padding:22px;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:linear-gradient(170deg,var(--panel2),var(--panel));box-shadow:0 24px 50px #0008,0 14px 0 -6px #16224A,0 15px 0 -6px var(--line)}
 .flash img{pointer-events:none}
-.flash .big{width:100%}
-.flash .zh{font-size:40px;margin:6px 0}
-.flash .tip{font-size:13px;color:#666;margin:16px 0 0}
-.flash.flipped{background:var(--soft)}
+.flash .big{width:100%;height:200px;background:var(--tile);border-radius:16px;padding:8px;color:#3A4670;display:flex;align-items:center;justify-content:center;font-size:15px}
+.flash .zh{font:700 46px 'Noto Sans SC',sans-serif;margin:6px 0}
+.flash b{font:700 28px 'Bricolage Grotesque',sans-serif;margin-top:12px}
+.flash .tip{font-size:13px;color:var(--mute);margin:16px 0 0}
+.flash.flipped{background:linear-gradient(170deg,#1E3270,#14204A);border-color:var(--p)}
 .flash.turn{animation:turn .25s ease-out}
 @keyframes turn{from{transform:rotateY(90deg)}to{transform:none}}
-.stamp{position:absolute;top:12px;padding:4px 10px;border:3px solid;border-radius:8px;font-weight:700;opacity:0}
-.stamp.yes{left:12px;color:#17803d}
-.stamp.no{right:12px;color:#b45309}
-.stage .row{justify-content:center}
-button.no{border-color:#b45309;color:#b45309}
-button.yes{border-color:#17803d;background:#17803d;color:#fff}
-.panel{width:230px;flex:none;border:1.5px solid var(--p);border-radius:12px;padding:12px}
+.stamp{position:absolute;top:14px;padding:4px 10px;border:3px solid;border-radius:10px;font-weight:700;opacity:0;background:#0008}
+.stamp.yes{left:14px;color:var(--green)}
+.stamp.no{right:14px;color:var(--amber)}
+.stage .row{justify-content:center;margin-top:26px}
+button.no{border-color:#B7791F;color:var(--amber);background:#2A2008;min-height:52px;flex:1}
+button.yes{border-color:var(--green);background:var(--green);color:#042B1D;min-height:52px;flex:1}
+.panel{width:250px;flex:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
 .panel h3{margin:0 0 6px}
-#reviewList{list-style:none;padding:0;margin:8px 0 0;max-height:360px;overflow-y:auto}
-#reviewList li{display:flex;gap:6px;align-items:center;border-top:1px solid #ddd;padding:6px 0}
+#reviewList{list-style:none;padding:0;margin:8px 0 0;max-height:380px;overflow-y:auto}
+#reviewList li{display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding:8px 0;color:var(--mute)}
 #reviewList li span{flex:1;min-width:0;overflow-wrap:anywhere}
-#reviewList button{padding:2px 8px;font-size:12px}
+#reviewList b{color:var(--ink);font-size:18px}
+#reviewList button{padding:3px 9px;font-size:12px}
+article{max-width:660px;line-height:1.7;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 26px 20px}
+#paste{width:100%;min-height:130px;margin-top:8px}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(360px,92vw);padding:20px;box-shadow:0 30px 80px #000a}
+#addDlg{width:min(460px,92vw)}
+dialog::backdrop{background:rgba(3,6,18,.7);backdrop-filter:blur(3px)}
+dialog h3{margin:0 0 10px}
+dialog input{width:100%}
 @media(max-width:900px){.revise{flex-direction:column;align-items:stretch}.panel{width:auto}.stage{width:100%}}
+@media(max-width:700px){main{padding:12px 12px 40px}.layout{flex-direction:column;align-items:stretch}aside{width:auto;position:static;max-height:none}#topics{max-height:210px}#topics .menu{position:static;flex-direction:row;min-width:0}#title{font-size:28px}#grid:not(.wrap){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
 <header>
-  <h1>看图识词 Picture Words</h1>
+  <a id="home" class="brand" href="#" aria-label="Picture Words, go to All cards"><span class="mark" aria-hidden="true">词</span><h1><span class="zh">看图识词</span><span class="en">Picture Words</span></h1></a>
   <span class="tag">work-in-progress</span>
   <a id="aboutLink" href="#about">About</a>
 </header>
@@ -146,12 +163,20 @@ button.yes{border-color:#17803d;background:#17803d;color:#fff}
 </nav>
 
 <section id="cardsView">
+  <div id="hero" hidden>
+    <div class="stat"><b id="sWords">0</b><span>words</span></div>
+    <div class="stat"><b id="sTopics">0</b><span>topics</span></div>
+    <div class="stat"><b id="sReview">0</b><span>need review</span></div>
+    <div class="stat go"><button id="goRevise">Revise everything →</button></div>
+  </div>
   <div class="row toolbar">
     <span>Cards</span>
     <button id="view" class="switch" role="switch" aria-checked="false" aria-label="Table view"></button>
     <span>Table</span>
     <div class="actions">
       <button class="main" id="addCards">+ Add cards</button>
+      <button id="shuffle" title="Shuffle the order of the cards">⤮ Shuffle</button>
+      <button id="unshuffle" hidden>Original order</button>
       <button id="edit" aria-pressed="false">Edit</button>
     </div>
   </div>
@@ -215,11 +240,12 @@ const DICT={};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const pinyin=z=>window.pinyinPro?pinyinPro.pinyin(z):'';
 const makeCard=(zh,en)=>({id:uid(),zh,py:pinyin(zh),en:en||DICT[zh]?.en||'',img:''});
-const starter=()=>({cur:'d1',decks:[{id:'d1',title:'地方 Dìfāng - Places',cards:'酒店 公园 医院 超市 图书馆 博物馆 电影院 学校 餐厅 银行'.split(' ').map(z=>makeCard(z))}]});
+const starter=()=>({cur:'all',decks:[{id:'d1',title:'地方 Dìfāng - Places',cards:'酒店 公园 医院 超市 图书馆 博物馆 电影院 学校 餐厅 银行'.split(' ').map(z=>makeCard(z))}]});
 const valid=s=>s&&Array.isArray(s.decks)&&s.decks.length&&s.decks.every(d=>Array.isArray(d.cards));
 let S;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))S=s}catch(e){}
 S=S||starter();
+S.cur='all'; // the home page is always All cards
 const SEED=1;
 if(window.VOCAB&&S.seed!==SEED){
   for(const t of window.VOCAB){
@@ -296,14 +322,17 @@ async function setImage(c,file){
   }catch(e){say('That image could not be read. Try a JPG or PNG.');return false}
 }
 
+let rank=null; // shuffled display order (kept until reload or 'Original order')
 function render(){
   const d=deck();
   topics();
-  $('title').textContent=d.title;
+  $('title').textContent=d.all?'All cards':d.title;
+  $('hero').hidden=!d.all;
+  if(d.all){$('sWords').textContent=d.cards.length;$('sTopics').textContent=S.decks.length;$('sReview').textContent=d.cards.filter(c=>c.review).length}
   $('addCards').hidden=$('png').hidden=!!d.all;
   $('search').placeholder=d.all?'Search all topics: Chinese, pinyin or English':'Search Chinese, pinyin or English';
   $('search').setAttribute('aria-label',d.all?'Search all topics':'Search this topic');
-  $('hint').textContent=d.all?`Every word from all your topics (${d.cards.length}). Open a topic to add words.`:d.nopic?'This topic is mostly abstract words, so pictures are not added automatically. Tap "Next" on a word to look for one, or tap the picture box to upload your own.':'Pictures are added from the English word. "Next" tries another one, or tap a picture to upload your own.';
+  $('hint').textContent=d.all?`Every word from all your topics (${d.cards.length}). Open a topic to add words.`:d.nopic?'This topic is mostly abstract words, so pictures are not added automatically. Tap a picture box to upload your own.':'Pictures are added from the English word. Tap a picture to upload your own.';
   $('edit').textContent=editing?'Done':'Edit';$('edit').setAttribute('aria-pressed',editing);
   const table=S.view==='table';
   $('view').setAttribute('aria-checked',table);
@@ -311,16 +340,16 @@ function render(){
     const field=(k,label)=>el('input',{value:c[k]||'',className:k,placeholder:label,ariaLabel:label+' for '+c.zh,onchange:e=>{
       c[k]=e.target.value.trim();if(k==='zh'){c.py=pinyin(c.zh);render()}save();if(k==='en'&&!c.own){c.img='';render();fill()}}});
     const pic=el('button',{className:c.img?'pic has':'pic',ariaLabel:'Upload a picture for '+c.zh,onclick:()=>{target=c;$('imgFile').click()}},picture(c));
-    const tools=el('div',{className:'tools'},el('button',{textContent:'Play',ariaLabel:'Hear '+c.zh,onclick:()=>speak(c.zh)}),
-      el('button',{textContent:'Next',ariaLabel:'Another picture for '+c.zh,onclick:()=>{c.own=false;findPicture(c,true)}}),
-      );
+    const tools=el('div',{className:'tools'});
     if(editing)tools.append(el('button',{textContent:'✕',ariaLabel:'Delete '+c.zh,onclick:()=>{remove(c);save();render()}}));
     return{pic,tools,fields:[field('zh','Chinese'),field('py','pinyin'),field('en','English')]};
   };
   const drop=(node,c)=>{node.ondragover=e=>e.preventDefault();node.ondrop=e=>{e.preventDefault();upload(c,e.dataTransfer.files[0])};return node};
   $('grid').className=table?'wrap':'';
   const q=plain($('search').value);
-  const list=d.cards.filter(c=>!q||[c.zh,c.py,c.en].some(v=>plain(v).includes(q)));
+  let list=d.cards.filter(c=>!q||[c.zh,c.py,c.en].some(v=>plain(v).includes(q)));
+  if(rank)list=[...list].sort((a,b)=>(rank.get(a)??0)-(rank.get(b)??0));
+  $('unshuffle').hidden=!rank;
   $('noMatch').hidden=!q||list.length>0;
   $('noMatch').textContent=d.all?'No words match your search.':'No words match your search in this topic.';
   if(table){
@@ -373,7 +402,7 @@ $('dlgForm').onsubmit=e=>{
   if(!$('dlgName').hidden&&!name){$('dlgName').value='';$('dlgName').reportValidity();return}
   $('dlg').close();dlgDone(name);
 };
-const openDeck=id=>{$('search').value='';$('only').checked=false;undo=null;S.cur=id;current=null;bag=[];editing=false;menuFor=null;say('');save();render();fill()};
+const openDeck=id=>{rank=null;$('search').value='';$('only').checked=false;undo=null;S.cur=id;current=null;bag=[];editing=false;menuFor=null;say('');save();render();fill()};
 function topics(){
   const all=el('li',{className:S.cur==='all'?'on':''},el('button',{className:'name',textContent:'All cards',onclick:()=>openDeck('all')}));
   $('topics').replaceChildren(all,...S.decks.map(d=>{
@@ -564,6 +593,10 @@ document.addEventListener('keydown',e=>{
 const tab=revise=>{$('cardsView').hidden=revise;$('reviseView').hidden=!revise;$('tabCards').setAttribute('aria-selected',!revise);$('tabRevise').setAttribute('aria-selected',revise);render()};
 const route=()=>{const about=location.hash==='#about';$('aboutView').hidden=!about;$('appView').hidden=about};
 addEventListener('hashchange',route);route();
+$('shuffle').onclick=()=>{const w=new WeakMap();deck().cards.forEach(c=>w.set(c,Math.random()));rank=w;render()};
+$('unshuffle').onclick=()=>{rank=null;render()};
+$('home').onclick=e=>{e.preventDefault();location.hash='';openDeck('all');tab(false)};
+$('goRevise').onclick=()=>{tab(true);focusCard()};
 $('tabCards').onclick=()=>tab(false);
 $('tabRevise').onclick=()=>{tab(true);focusCard()};
 render();
