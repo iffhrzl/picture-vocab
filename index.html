@@ -179,7 +179,7 @@ footer a:hover,.social a:hover{color:var(--ink);text-decoration:underline}
 article .social a{color:var(--link)}
 #aboutLinks{flex-direction:column;align-items:flex-start;gap:12px}
 .copy{margin:14px 0 0}
-.fbottom{flex-wrap:wrap}.fright{flex:none;display:flex;align-items:center;gap:10px}.langwrap{position:relative}.langbtn{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 14px}.langbtn svg{width:18px;height:18px}.langbtn .chev{width:14px;height:14px;opacity:.7}.pop.up{top:auto;bottom:calc(100% + 6px);right:0;min-width:150px}.pop [aria-checked=true]{color:var(--p);background:var(--hov)}
+.fbottom{flex-wrap:wrap}.fright{flex:none;display:flex;align-items:center;gap:10px}.langwrap{position:relative}.langbtn:hover{background:transparent;color:var(--p);text-decoration:underline}.langbtn svg{stroke:currentColor}.langbtn{background:transparent;border:0;box-shadow:none;color:var(--p);white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 14px}.langbtn svg{width:18px;height:18px}.langbtn .chev{width:14px;height:14px;opacity:.7}.pop.up{top:auto;bottom:calc(100% + 6px);right:0;min-width:150px}.pop [aria-checked=true]{color:var(--p);background:var(--hov)}
 button.icon{border:0;background:none;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;color:var(--mute);border-radius:50%}
 button.icon:hover:not(:disabled){color:var(--ink);background:var(--hov)}
 button.icon svg{width:22px;height:22px}
@@ -239,7 +239,6 @@ footer a.fbrand:hover{text-decoration:none}
 .mini b{font-size:clamp(15px,1.4vw,20px)}.mini .zh{font:700 clamp(30px,3.2vw,44px) 'Noto Sans SC',sans-serif}.mini .py{color:var(--py);font-size:clamp(14px,1.3vw,18px)}.mini b.lg{font-size:clamp(20px,2vw,28px)}
 @keyframes miniFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-12px*var(--f,1)))}}
 .pin .hcopy{position:absolute;left:50%;top:50%;margin:0;width:min(92%,700px);transform:translate(-50%,calc(-50% - var(--up,0px)));opacity:var(--o,1);z-index:3}
-.herostage{display:flex;justify-content:center;margin-top:10px;padding-top:30px}
 @media(max-width:1100px){.scene{height:auto;width:auto;margin-left:0}.pin{position:static;height:auto;overflow:visible;padding:70px 0 30px}.herobg{inset:-40px calc(50% - 50vw) 0}.herocards,.gframe{display:none}.pin .hcopy{position:relative;left:auto;top:auto;transform:none;opacity:1;width:auto}}
 @media(prefers-reduced-motion:reduce){.mini{animation:none}}
 .hcopy{text-align:center;margin-bottom:34px}
@@ -293,9 +292,9 @@ button.lg{padding:14px 26px;font-size:16px;border-radius:14px}
 .feat .fi svg{width:24px;height:24px}
 .feat h4{margin:0 0 4px;font:700 18px 'Bricolage Grotesque',sans-serif}
 .feat p{margin:0;color:var(--mute);font-size:14.5px}
-.numbers{margin:84px auto 0;max-width:640px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:30px 12px;text-align:center;border-top:1px solid var(--div);border-bottom:1px solid var(--div)}
-.numbers b{display:block;color:var(--p);font:700 clamp(44px,7vw,72px)/1 'Bricolage Grotesque',sans-serif;font-variant-numeric:tabular-nums}
-.numbers span{display:block;font-weight:700;margin-top:8px;color:var(--soft)}
+.numbers{margin:84px auto 0;max-width:900px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:44px 12px;text-align:center;border-top:1px solid var(--div);border-bottom:1px solid var(--div)}
+.numbers b{display:block;color:var(--p);font:700 clamp(72px,13vw,160px)/1 'Bricolage Grotesque',sans-serif;font-variant-numeric:tabular-nums}
+.numbers span{display:block;font-weight:700;font-size:clamp(15px,1.6vw,20px);margin-top:10px;color:var(--soft)}
 .numbers+.small{text-align:center;margin:10px 0 0}
 .story{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .panel2{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:12px 12px 18px;text-align:center}
@@ -396,11 +395,10 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;background-ima
         <div class="hcopy" id="hcopy">
           <h2 class="big">Picture every <span class="hl">word</span></h2>
           <p class="lead">Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.</p>
-          <div class="cta-row"><button class="main lg" id="lStart">Start learning</button><button class="lg" id="lHow">See how it works</button></div>
+          <div class="cta-row"><button class="main lg" id="lStart">Start learning</button></div>
         </div>
       </div>
     </div>
-    <div class="herostage"><div class="demo" id="demo" aria-label="Try a sample flashcard"></div></div>
   </div>
   <section class="band" id="how" aria-labelledby="howT">
     <div class="howwrap" id="howwrap"><div class="howstick"><div class="howhead"><h3 id="howT">From a plain list of words to a deck you can revise in seconds.</h3></div><div class="howbody"><div class="steps" id="steps"></div></div></div></div>
@@ -1280,8 +1278,7 @@ function buildLanding(){
     new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting)run();else{cancelAnimationFrame(raf);counters.forEach(c=>setN(c,0))}}},{threshold:.5}).observe(box)}
   const start=()=>{openDeck('all');go('cards')};
   $('lStart').onclick=$('lStart2').onclick=start;
-  $('lHow').onclick=()=>$('how').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-  buildDemo();buildSide();
+  buildSide();
 }
 buildLanding();
 
