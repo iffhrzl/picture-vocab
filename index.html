@@ -433,6 +433,9 @@ html[lang=en] .land h2.big .mk{font-style:normal}
 .pin .hcopy .cta-row{margin:0}
 .gframe{margin-top:-36px}
 @media(max-width:1100px){.pin{padding:70px 0 30px}.pin .hcopy{width:auto;min-height:0;display:block;padding:34px 20px}}
+
+.land h2.big .hl{display:inline-block;transform-origin:50% 62%}
+html .land h2.big .hl.cjk{font-style:normal;font-family:'Noto Sans SC','Bricolage Grotesque',sans-serif;font-weight:700}
 </style>
 </head>
 <body>
@@ -775,6 +778,7 @@ const ZHP=[ // long paragraphs matched by their first words (P, LI, LABEL)
 let I18N_UNDO=[];
 function applyStatic(){
   for(const f of I18N_UNDO)f();I18N_UNDO=[];
+  if(window._hwReset)window._hwReset();
   document.documentElement.lang=LANG==='zh'?'zh-Hans':'en';
   document.title='Recallio';
   if(LANG!=='zh')return;
@@ -1443,6 +1447,16 @@ if(LANG==='zh')setLang('zh',true);
 
 // the #home hash targets the brand link, which then shows a focus ring on load; drop it
 const unfocusHome=()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.id==='home')a.blur()},0);addEventListener('hashchange',unfocusHome);addEventListener('load',unfocusHome);unfocusHome();
+
+// the word in the hero title keeps flipping: word -> 词 -> cí (zh: 图片 -> tú piàn -> picture)
+{let i=0;const find=()=>document.querySelector('#hcopy h2 .hl');
+ window._hwReset=()=>{const sp=find();if(sp&&sp.dataset.base){sp.textContent=sp.dataset.base;delete sp.dataset.base;sp.classList.remove('cjk')}i=0};
+ const tick=()=>{const sp=find();if(!sp||$('landing').hidden||document.hidden)return;
+  if(!sp.dataset.base)sp.dataset.base=sp.textContent;
+  const L=LANG==='zh'?[sp.dataset.base,'tú piàn','picture']:[sp.dataset.base,'词','cí'];
+  i=(i+1)%L.length;const t=L[i],f=(a,b)=>[{transform:`perspective(500px) rotateX(${a}deg)`,opacity:a?0:1},{transform:`perspective(500px) rotateX(${b}deg)`,opacity:b?0:1}];
+  sp.animate(f(0,-90),{duration:240,easing:'ease-in'}).onfinish=()=>{sp.textContent=t;sp.classList.toggle('cjk',/[\u4e00-\u9fff]/.test(t));sp.animate(f(90,0),{duration:320,easing:'ease-out'})}};
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(tick,2400);}
 </script>
 </body>
 </html>
