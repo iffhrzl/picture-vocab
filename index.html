@@ -387,7 +387,9 @@ th{background:var(--ts);color:var(--ink)}
 .step{border:2.5px solid var(--ol);box-shadow:6px 6px 0 var(--ol)}
 .step .shot{border:2.5px solid var(--ol);box-shadow:4px 4px 0 var(--ol)}
 .feat .fi{background:var(--tw);border:2px solid var(--ol);color:var(--p)}
-.numbers{width:100vw;max-width:none;margin-left:calc(50% - 50vw);padding:44px max(12px,calc((100vw - 900px)/2));background:var(--ts);border-block:2px solid var(--ol)}
+.numbers{max-width:900px;margin:84px auto 0;padding:40px 20px;background:var(--ts);border:2.5px solid var(--ol);border-radius:24px;box-shadow:6px 6px 0 var(--ol)}
+.step .num{display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:0 0 16px;border:2.5px solid var(--ol);border-radius:50%;background:var(--p);color:#181C24;font:700 22px/1 'Bricolage Grotesque',sans-serif;box-shadow:2px 2px 0 var(--ol)}
+@media(max-width:900px){.step .num{margin:0 auto 10px;width:40px;height:40px;font-size:19px}.numbers{margin-top:56px;border-radius:20px;box-shadow:4px 4px 0 var(--ol)}}
 .a-card{stroke:var(--ol);stroke-width:2}
 .a-tile{stroke:var(--ol);stroke-width:1.5}
 .numbers+.small{margin-top:16px}
@@ -1334,7 +1336,7 @@ function buildLanding(){
     ['paste','Paste your words','Type or paste Chinese words, one per line. Add the English if you like.'],
     ['pics','Pictures appear','Pinyin and a picture are added for every word. No hunting for images.'],
     ['swipe','Revise by swiping','Flip the card, then swipe right if you know it and left if you do not.']
-  ].map(([k,t,d])=>el('div',{className:'step',innerHTML:`<img class="shot" src="img/${SHOT[k]}.webp" alt="${T(SHOTALT[k])}" width="900" height="900" loading="lazy" decoding="async">`+`<div class="st"><h4>${T(t)}</h4><p>${T(d)}</p></div>`})));
+  ].map(([k,t,d],i)=>el('div',{className:'step',innerHTML:`<img class="shot" src="img/${SHOT[k]}.webp" alt="${T(SHOTALT[k])}" width="900" height="900" loading="lazy" decoding="async">`+`<div class="st"><span class="num" aria-hidden="true">${i+1}</span><h4>${T(t)}</h4><p>${T(d)}</p></div>`})));
   // "How it works": the step cards stack on top of each other as you scroll
   {const kids=[...$('steps').children],wrap=$('howwrap');
    const range=()=>wrap.offsetHeight-innerHeight;
