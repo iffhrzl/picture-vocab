@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Picture Words</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('picture-words-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <meta name="theme-color" content="#0A0F20">
 <meta name="claude:search" content="A dark blue Mandarin picture vocabulary maker and flashcard reviser with card and table views. Paste Chinese words to get entries with Wikipedia or uploaded pictures, pinyin and English, download them as slides, and revise with endless random flashcards. Topics are listed in a sidebar.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Nunito+Sans:wght@400;600;700&family=Noto+Sans+SC:wght@500;700&family=Lilita+One&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0A0F20;--panel:#111A35;--panel2:#18234A;--line:#27346B;--ink:#E9EFFF;--mute:#9CA9D1;--p:#5B9BFF;--cyan:#38D6F2;--amber:#FBBF24;--green:#34D399;--tile:#EAF0FF;color-scheme:dark}
+:root{--bg:#0A0F20;--panel:#111A35;--panel2:#18234A;--line:#27346B;--ink:#E9EFFF;--mute:#9CA9D1;--p:#5B9BFF;--cyan:#38D6F2;--amber:#FBBF24;--green:#34D399;--tile:#EAF0FF;color-scheme:dark;
+--inset:#0D1530;--hov:#16214A;--hov2:#22306A;--off:#2A376A;--rowh:#0F1938;--flip1:#1E3270;--flip2:#14204A;--edge:#16224A;--soft:#C7D2F2;--py:#7DB2FF;--link:#8DBBFF;--onp:#06122B;--phover:#7BB0FF;--tagbg:#3A2E08;--tagink:#FCD34D;--tagline:#7A5F10;--nobg:#2A2008;--noline:#B7791F;--onyes:#042B1D;--stampbg:#0008;--sh:#0008;--sh2:#000a;--ph:#7F8DB8;--focus:#FFD34D;--div:#ffffff17;--g1:#16307A55;--g2:#0E4A6B44;--scrim:rgba(3,6,18,.7)}
+:root[data-theme=light]{--bg:#F3F6FF;--panel:#FFFFFF;--panel2:#EAF0FF;--line:#D3DCF2;--ink:#0F1A3A;--mute:#586489;--p:#2F6BFF;--cyan:#06A6C9;--amber:#9A5B00;--green:#0E9F6E;--tile:#EAF0FF;color-scheme:light;
+--inset:#F6F8FF;--hov:#EEF3FF;--hov2:#E1E9FF;--off:#C5D0EE;--rowh:#F3F6FF;--flip1:#E3ECFF;--flip2:#D3E0FF;--edge:#E4EAFA;--soft:#2A3763;--py:#1D4ED8;--link:#1D4ED8;--onp:#FFFFFF;--phover:#4B80FF;--tagbg:#FFF3CD;--tagink:#7A4B00;--tagline:#E6C25A;--nobg:#FFF4DC;--noline:#D69E2E;--onyes:#FFFFFF;--stampbg:#FFFFFFcc;--sh:#1B2F6A26;--sh2:#1B2F6A40;--ph:#8A96BC;--focus:#1D4ED8;--div:#0F1A3A14;--g1:#8FB1FF55;--g2:#8FE3F244;--scrim:rgba(15,26,58,.45)}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#16307A55,transparent),radial-gradient(700px 400px at -5% 10%,#0E4A6B44,transparent),var(--bg);background-attachment:fixed;color:var(--ink);font:500 15px/1.45 'Nunito Sans',Quicksand,system-ui,sans-serif}
+body{margin:0;background:radial-gradient(900px 500px at 85% -10%,var(--g1),transparent),radial-gradient(700px 400px at -5% 10%,var(--g2),transparent),var(--bg);background-attachment:fixed;color:var(--ink);font:500 15px/1.45 'Nunito Sans',Quicksand,system-ui,sans-serif}
 main{max-width:1320px;margin:0 auto;padding:18px 20px 56px}
 h1,h2,h3{font-family:'Bricolage Grotesque','Lilita One',sans-serif;font-weight:700;letter-spacing:-.01em}
 h1{margin:0;display:flex;flex-direction:column;line-height:1.1}
@@ -20,40 +24,41 @@ button,input,textarea,select{font:inherit;color:inherit}
 button{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:700;transition:background .15s,border-color .15s,transform .1s}
 button:hover:not(:disabled){border-color:var(--p)}
 button:active:not(:disabled){transform:translateY(1px)}
-button.main{background:var(--p);border-color:var(--p);color:#06122B}
-button.main:hover:not(:disabled){background:#7BB0FF}
+button.main{background:var(--p);border-color:var(--p);color:var(--onp)}
+button.main:hover:not(:disabled){background:var(--phover)}
 button:disabled{opacity:.45;cursor:default}
-input,textarea,select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#0D1530;color:var(--ink)}
-::placeholder{color:#7F8DB8}
-:focus-visible{outline:3px solid #FFD34D;outline-offset:2px}
+input,textarea,select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--inset);color:var(--ink)}
+::placeholder{color:var(--ph)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:6px 0 14px}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:6px 0 14px;margin-bottom:20px;border-bottom:1px solid var(--div)}
+.hl{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
 .mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--cyan));color:#06122B;display:flex;align-items:center;justify-content:center;font:700 22px 'Noto Sans SC',sans-serif}
-.tag{background:#3A2E08;color:#FCD34D;border:1px solid #7A5F10;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
-#aboutLink{margin-left:auto;font-weight:700;color:var(--mute);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:10px}
-#aboutLink:hover{color:var(--ink);border-color:var(--p)}
-a{color:#8DBBFF}
+.tag{background:var(--tagbg);color:var(--tagink);border:1px solid var(--tagline);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+#aboutLink{grid-column:2;font-weight:700;color:var(--mute);text-decoration:none;padding:8px 14px;border-radius:10px}
+#aboutLink:hover,#aboutLink[aria-current=page]{color:var(--ink)}
+a{color:var(--link)}
 .layout{display:flex;gap:22px;align-items:flex-start}
 aside{width:250px;flex:none;position:sticky;top:14px;max-height:calc(100vh - 28px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
 aside>.main{width:100%;min-height:44px}
 .content{flex:1;min-width:0}
 #topics{list-style:none;margin:10px 0 0;padding:0;overflow-y:auto;min-height:0}
 #topics li{display:flex;align-items:center;position:relative;border-radius:10px}
-#topics li:hover{background:#16214A}
+#topics li:hover{background:var(--hov)}
 #topics li.on{background:var(--panel2);box-shadow:inset 3px 0 var(--p)}
-#topics li.on .name{color:#fff}
+#topics li.on .name{color:var(--ink)}
 #topics li>button{border:0;background:none;border-radius:10px}
-#topics .name{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;color:#C7D2F2;font-weight:600}
+#topics .name{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;color:var(--soft);font-weight:600}
 #topics .dots{padding:7px 10px;color:var(--mute)}
-.menu{position:absolute;right:4px;top:100%;z-index:5;background:var(--panel2);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-width:120px;box-shadow:0 10px 30px #0008}
+.menu{position:absolute;right:4px;top:100%;z-index:5;background:var(--panel2);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-width:120px;box-shadow:0 10px 30px var(--sh)}
 #topics .menu button{border:0;background:none;text-align:left;padding:9px 14px}
-#topics .menu button:hover{background:#22306A}
+#topics .menu button:hover{background:var(--hov2)}
 #title{font-size:34px;line-height:1.15;margin:0 0 6px;overflow-wrap:anywhere}
 nav{display:flex;margin:10px 0 16px}
 .tabs{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
 nav .tab{border:0;background:none;border-radius:9px;padding:8px 20px;color:var(--mute)}
-nav .tab[aria-selected=true]{background:var(--p);color:#06122B}
+nav .tab[aria-selected=true]{background:var(--p);color:var(--onp)}
 #hero{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px}
 .stat{flex:1 1 140px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .stat b{display:block;font:700 32px 'Bricolage Grotesque',sans-serif;line-height:1.1}
@@ -62,7 +67,7 @@ nav .tab[aria-selected=true]{background:var(--p);color:#06122B}
 .stat.go button{background:none;border:0;color:#06122B;font-size:17px;width:100%;height:100%;min-height:52px}
 .toolbar{margin-top:0}
 .actions{display:flex;gap:8px;margin-left:auto}
-.switch{width:48px;height:28px;padding:0;border-radius:14px;background:#2A376A;border:0;position:relative}
+.switch{width:48px;height:28px;padding:0;border-radius:14px;background:var(--off);border:0;position:relative}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
 .switch[aria-checked=true]{background:var(--p)}
 .switch[aria-checked=true]::after{left:23px}
@@ -71,7 +76,7 @@ nav .tab[aria-selected=true]{background:var(--p);color:#06122B}
 #status:empty{display:none}
 #grid:not(.wrap){display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:0 0 8px;text-align:center;position:relative;min-width:0;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s}
-.card:hover{transform:translateY(-3px);border-color:var(--p);box-shadow:0 12px 28px #0007}
+.card:hover{transform:translateY(-3px);border-color:var(--p);box-shadow:0 12px 28px var(--sh)}
 .pic{width:100%;height:130px;border:0;border-radius:0;padding:0;font-size:13px;font-weight:600;color:var(--mute);background:var(--panel2);display:flex;align-items:center;justify-content:center}
 .pic.has{background:var(--tile)}
 .pic:disabled{opacity:1;cursor:default;color:var(--mute)}
@@ -79,40 +84,40 @@ nav .tab[aria-selected=true]{background:var(--p);color:#06122B}
 .card input[readonly],td input[readonly]{cursor:default;pointer-events:none}
 .pic img,.big img{max-width:100%;max-height:100%;object-fit:contain}
 .card input{width:calc(100% - 16px);margin:0 8px;text-align:center;border-color:transparent;background:transparent;padding:1px 4px}
-.card input:hover,.card input:focus{border-color:var(--line);background:#0D1530}
+.card input:hover,.card input:focus{border-color:var(--line);background:var(--inset)}
 .card .zh{font-size:26px;font-weight:700;margin-top:8px;font-family:'Noto Sans SC',sans-serif}
-.card .py{color:#7DB2FF;font-weight:700}
+.card .py{color:var(--py);font-weight:700}
 .card .en{color:var(--ink)}
 .card .small{padding:0 8px}
 .tools{display:flex;justify-content:space-between;margin:2px 6px 0}
 .tools button{border:0;background:none;padding:4px 8px;color:var(--mute)}
-.tools button:hover:not(:disabled){color:#fff;background:var(--panel2)}
+.tools button:hover:not(:disabled){color:var(--ink);background:var(--panel2)}
 .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
 table{border-collapse:collapse;width:100%;min-width:660px}
 th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 th{background:var(--panel2);color:var(--mute);font-size:13px}
-tr:hover td{background:#0F1938}
+tr:hover td{background:var(--rowh)}
 td input{width:100%;min-width:80px;border-color:transparent;background:transparent}
-td input:hover,td input:focus{border-color:var(--line);background:#0D1530}
+td input:hover,td input:focus{border-color:var(--line);background:var(--inset)}
 td .pic{width:76px;height:58px;border-radius:8px}
 td .tools{gap:4px;white-space:nowrap;margin:0}
 .revise{display:flex;gap:18px;align-items:flex-start}
 .stage{flex:1;min-width:0;max-width:460px;margin:0 auto;text-align:center;overflow-x:clip}
-.flash{position:relative;border:1px solid var(--line);border-radius:26px;padding:22px;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:linear-gradient(170deg,var(--panel2),var(--panel));box-shadow:0 24px 50px #0008,0 14px 0 -6px #16224A,0 15px 0 -6px var(--line)}
+.flash{position:relative;border:1px solid var(--line);border-radius:26px;padding:22px;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:linear-gradient(170deg,var(--panel2),var(--panel));box-shadow:0 24px 50px var(--sh),0 14px 0 -6px var(--edge),0 15px 0 -6px var(--line)}
 .flash img{pointer-events:none}
 .flash .big{width:100%;height:200px;background:var(--tile);border-radius:16px;padding:8px;color:#3A4670;display:flex;align-items:center;justify-content:center;font-size:15px}
 .flash .zh{font:700 46px 'Noto Sans SC',sans-serif;margin:6px 0}
 .flash b{font:700 28px 'Bricolage Grotesque',sans-serif;margin-top:12px}
 .flash .tip{font-size:13px;color:var(--mute);margin:16px 0 0}
-.flash.flipped{background:linear-gradient(170deg,#1E3270,#14204A);border-color:var(--p)}
+.flash.flipped{background:linear-gradient(170deg,var(--flip1),var(--flip2));border-color:var(--p)}
 .flash.turn{animation:turn .25s ease-out}
 @keyframes turn{from{transform:rotateY(90deg)}to{transform:none}}
-.stamp{position:absolute;top:14px;padding:4px 10px;border:3px solid;border-radius:10px;font-weight:700;opacity:0;background:#0008}
+.stamp{position:absolute;top:14px;padding:4px 10px;border:3px solid;border-radius:10px;font-weight:700;opacity:0;background:var(--stampbg)}
 .stamp.yes{left:14px;color:var(--green)}
 .stamp.no{right:14px;color:var(--amber)}
 .stage .row{justify-content:center;margin-top:26px}
-button.no{border-color:#B7791F;color:var(--amber);background:#2A2008;min-height:52px;flex:1}
-button.yes{border-color:var(--green);background:var(--green);color:#042B1D;min-height:52px;flex:1}
+button.no{border-color:var(--noline);color:var(--amber);background:var(--nobg);min-height:52px;flex:1}
+button.yes{border-color:var(--green);background:var(--green);color:var(--onyes);min-height:52px;flex:1}
 .panel{width:250px;flex:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
 .panel h3{margin:0 0 6px}
 #reviewList{list-style:none;padding:0;margin:8px 0 0;max-height:380px;overflow-y:auto}
@@ -122,22 +127,46 @@ button.yes{border-color:var(--green);background:var(--green);color:#042B1D;min-h
 #reviewList button{padding:3px 9px;font-size:12px}
 article{max-width:660px;line-height:1.7;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 26px 20px}
 #paste{width:100%;min-height:130px;margin-top:8px}
-dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(360px,92vw);padding:20px;box-shadow:0 30px 80px #000a}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(360px,92vw);padding:20px;box-shadow:0 30px 80px var(--sh2)}
 #addDlg{width:min(460px,92vw)}
-dialog::backdrop{background:rgba(3,6,18,.7);backdrop-filter:blur(3px)}
+dialog::backdrop{background:var(--scrim);backdrop-filter:blur(3px)}
 dialog h3{margin:0 0 10px}
 dialog input{width:100%}
 @media(max-width:900px){.revise{flex-direction:column;align-items:stretch}.panel{width:auto}.stage{width:100%}}
 @media(max-width:700px){main{padding:12px 12px 40px}.layout{flex-direction:column;align-items:stretch}aside{width:auto;position:static;max-height:none}#topics{max-height:210px}#topics .menu{position:static;flex-direction:row;min-width:0}#title{font-size:28px}#grid:not(.wrap){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--div)}
+.frow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.legal{display:flex;gap:18px;margin:0}
+footer a,.social a{color:var(--mute);text-decoration:none;font-weight:600}
+footer a:hover,.social a:hover{color:var(--ink);text-decoration:underline}
+.social{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0}
+article .social a{color:var(--link)}
+.copy{margin:14px 0 0}
+button.icon{border:0;background:none;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;color:var(--mute);border-radius:50%}
+button.icon:hover:not(:disabled){color:var(--ink);background:var(--hov)}
+button.icon svg{width:22px;height:22px}
+article h3{margin:22px 0 4px}
+#pickBar{position:sticky;bottom:12px;z-index:6;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--p);border-radius:16px;padding:10px 12px;margin-top:14px;box-shadow:0 12px 30px var(--sh)}
+#pickBar .count{flex:1 1 120px;font-weight:700}
+.selecting .pic{pointer-events:none}
+.selectable{cursor:pointer;position:relative}
+.tick{font-size:0;display:none;position:absolute;top:10px;left:10px;z-index:2;width:26px;height:26px;border-radius:50%;border:2px solid var(--p);background:var(--panel);align-items:center;justify-content:center;color:var(--onp);font-weight:700;font-size:15px}
+.selecting .card .tick{display:flex}
+.picked .tick{background:var(--p);font-size:15px}
+.card.picked{border-color:var(--p);box-shadow:0 0 0 3px var(--p)}
+tr.picked td{background:var(--hov2)}
+td.pk{width:44px}
+td.pk .tick{display:flex;position:static}
+@media(max-width:700px){header{grid-template-columns:1fr}#aboutLink{grid-column:1;justify-self:center}}
 </style>
 </head>
 <body>
 <main>
 <header>
-  <a id="home" class="brand" href="#" aria-label="Picture Words, go to All cards"><span class="mark" aria-hidden="true">词</span><h1><span class="zh">看图识词</span><span class="en">Picture Words</span></h1></a>
-  <span class="tag">work-in-progress</span>
+  <div class="hl"><a id="home" class="brand" href="#" aria-label="Picture Words, go to All cards"><span class="mark" aria-hidden="true">词</span><h1><span class="zh">看图识词</span><span class="en">Picture Words</span></h1></a>
+  <span class="tag">work-in-progress</span></div>
   <a id="aboutLink" href="#about">About</a>
 </header>
 
@@ -149,6 +178,34 @@ dialog input{width:100%}
   <ul><li>draw the rectangles</li><li>find pictures</li><li>put each card together</li><li>add the words one by one</li></ul>
   <p>So I made Picture Words. I paste a list of words, the pinyin and pictures are added for me, and I can revise them as flashcards. I'm starting with Mandarin and will build from there.</p>
   <p class="small">This is a work in progress. Pictures come from Wikipedia and may not always match the word.</p>
+  <h3>Say hi</h3>
+  <p>I'm Iffah Rezali, a UX/UI designer with a QA background. See more of my work or get in touch:</p>
+  <p class="social" id="aboutLinks"></p>
+</article>
+
+<article id="privacyView" hidden>
+  <p><a href="#">← Back to my words</a></p>
+  <h2>Privacy</h2>
+  <p>Picture Words has no accounts, no sign-in and no ads, and I don't run analytics on it.</p>
+  <ul>
+    <li><b>Your words stay on your device.</b> Topics, cards, pictures you upload, your review marks and your light or dark choice are saved in your browser's local storage. I never receive them. Clearing your browser data removes them, so use "Back up my words" to keep a copy.</li>
+    <li><b>Services the page loads.</b> Fonts come from Google Fonts and the pinyin library from jsDelivr, so those services can see your IP address as with any website. Pictures are looked up by the English word on Wikipedia and shown from Wikimedia.</li>
+    <li><b>Hosting.</b> The site is hosted on GitHub Pages, which may keep standard server logs.</li>
+  </ul>
+  <p class="small">Questions? Email me using the link at the bottom of the page.</p>
+</article>
+
+<article id="termsView" hidden>
+  <p><a href="#">← Back to my words</a></p>
+  <h2>Terms &amp; Conditions</h2>
+  <ul>
+    <li>Picture Words is a free personal project and a work in progress. It is provided "as is", with no promise that it will always be available or free of mistakes.</li>
+    <li>Vocabulary, pinyin and pictures are added automatically and may be wrong. Please double-check anything you depend on.</li>
+    <li>Pictures come from Wikipedia and Wikimedia and stay under their own licences. Downloaded cards are for your personal study. If you share them, please credit the original image sources.</li>
+    <li>You keep ownership of the words and pictures you add. Only upload pictures you have the right to use.</li>
+    <li>Your data lives in your browser. Back it up yourself. I'm not responsible for lost data.</li>
+    <li>I may change or remove features at any time.</li>
+  </ul>
 </article>
 
 <div class="layout" id="appView">
@@ -188,8 +245,13 @@ dialog input{width:100%}
   <p id="status" role="status"></p>
   <div id="grid"></div>
   <p id="noMatch" hidden>No words match your search in this topic.</p>
+  <div id="pickBar" hidden role="region" aria-label="Download cards">
+    <span class="count" id="pickCount" role="status"></span>
+    <button id="pickAll">Select all</button><button id="pickNone">Clear</button>
+    <button class="main" id="pickGo">Download</button><button id="pickCancel">Cancel</button>
+  </div>
   <div class="row">
-    <button id="png">Download as slides (PNG)</button>
+    <button id="png">Download cards (PNG)</button>
     <button id="backup">Back up my words</button>
     <button id="restore">Restore backup</button>
   </div>
@@ -212,6 +274,14 @@ dialog input{width:100%}
 </section>
 </div>
 </div>
+<footer>
+  <div class="frow">
+    <nav aria-label="Legal" class="legal"><a href="#privacy">Privacy</a><a href="#terms">Terms &amp; Conditions</a></nav>
+    <p class="social" id="footLinks"></p>
+    <button id="theme" class="icon" aria-label="Switch to light mode"></button>
+  </div>
+  <p class="small copy">2026 · A project by <a href="https://iffahrezali.framer.website" target="_blank" rel="noopener">Iffah Rezali</a></p>
+</footer>
 </main>
 
 <dialog id="addDlg" aria-labelledby="addHead">
@@ -325,6 +395,7 @@ async function setImage(c,file){
   }catch(e){say('That image could not be read. Try a JPG or PNG.');return false}
 }
 
+let shownList=[],selecting=false;const picked=new Set();
 let rank=null; // shuffled display order (kept until reload or 'Original order')
 function render(){
   const d=deck();
@@ -332,7 +403,8 @@ function render(){
   $('title').textContent=d.all?'All cards':d.title;
   $('hero').hidden=!d.all;
   if(d.all){$('sWords').textContent=d.cards.length;$('sTopics').textContent=S.decks.length;$('sReview').textContent=d.cards.filter(c=>c.review).length}
-  $('addCards').hidden=$('png').hidden=!!d.all;
+  $('addCards').hidden=!!d.all;
+  document.body.classList.toggle('selecting',selecting);$('png').hidden=selecting;
   $('search').placeholder=d.all?'Search all topics: Chinese, pinyin or English':'Search Chinese, pinyin or English';
   $('search').setAttribute('aria-label',d.all?'Search all topics':'Search this topic');
   $('hint').textContent=d.all?`Every word from all your topics (${d.cards.length}). Open a topic to add words.`:d.nopic?'This topic is mostly abstract words, so pictures are not added automatically. Press Edit, then tap a picture box to upload your own.':'Pictures are added from the English word. Press Edit to change words or upload your own picture.';
@@ -347,21 +419,30 @@ function render(){
     if(editing)tools.append(el('button',{textContent:'✕',ariaLabel:'Delete '+c.zh,onclick:()=>{remove(c);save();render()}}));
     return{pic,tools,fields:[field('zh','Chinese'),field('py','pinyin'),field('en','English')]};
   };
-  const drop=(node,c)=>{node.ondragover=e=>e.preventDefault();node.ondrop=e=>{e.preventDefault();if(editing)upload(c,e.dataTransfer.files[0])};return node};
+  const drop=(node,c)=>{node.ondragover=e=>e.preventDefault();node.ondrop=e=>{e.preventDefault();if(editing)upload(c,e.dataTransfer.files[0])};
+    if(selecting){
+      const sync=()=>{node.classList.toggle('picked',picked.has(c));node.setAttribute('aria-checked',picked.has(c))};
+      const t=()=>{picked.has(c)?picked.delete(c):picked.add(c);sync();pickBar()};
+      node.classList.add('selectable');node.tabIndex=0;node.setAttribute('role','checkbox');sync();
+      node.onclick=t;node.onkeydown=e=>{if(e.target===node&&(e.key===' '||e.key==='Enter')){e.preventDefault();t()}};
+    }
+    return node};
+  const tick=()=>el('span',{className:'tick',textContent:'✓',ariaHidden:'true'});
   $('grid').className=table?'wrap':'';
   const q=plain($('search').value);
   let list=d.cards.filter(c=>!q||[c.zh,c.py,c.en].some(v=>plain(v).includes(q)));
   if(rank)list=[...list].sort((a,b)=>(rank.get(a)??0)-(rank.get(b)??0));
-  $('unshuffle').hidden=!rank;
+  shownList=list;$('unshuffle').hidden=!rank;
   $('noMatch').hidden=!q||list.length>0;
   $('noMatch').textContent=d.all?'No words match your search.':'No words match your search in this topic.';
   if(table){
     $('grid').replaceChildren(el('table',{},
-      el('thead',{},el('tr',{},...['Picture','Chinese','Pinyin','English',...(d.all?['Topic']:[]),''].map(h=>el('th',{textContent:h})))),
-      el('tbody',{},...list.map(c=>{const p=parts(c);return drop(el('tr',{},...[p.pic,...p.fields,...(d.all?[topicOf(c)?.title||'']:[]),p.tools].map(x=>el('td',{},x))),c)}))));
+      el('thead',{},el('tr',{},...[...(selecting?['']:[]),'Picture','Chinese','Pinyin','English',...(d.all?['Topic']:[]),''].map(h=>el('th',{textContent:h})))),
+      el('tbody',{},...list.map(c=>{const p=parts(c);return drop(el('tr',{},...[...(selecting?[el('span',{className:'pk'},tick())]:[]),p.pic,...p.fields,...(d.all?[topicOf(c)?.title||'']:[]),p.tools].map(x=>el('td',{className:x.className==='pk'?'pk':''},x))),c)}))));
   }else{
-    $('grid').replaceChildren(...list.map(c=>{const p=parts(c);return drop(el('div',{className:'card'},p.pic,...p.fields,...(d.all?[el('div',{className:'small',textContent:topicOf(c)?.title||''})]:[]),p.tools),c)}));
+    $('grid').replaceChildren(...list.map(c=>{const p=parts(c);return drop(el('div',{className:'card'},tick(),p.pic,...p.fields,...(d.all?[el('div',{className:'small',textContent:topicOf(c)?.title||''})]:[]),p.tools),c)}));
   }
+  pickBar();
   study();
 }
 
@@ -405,7 +486,7 @@ $('dlgForm').onsubmit=e=>{
   if(!$('dlgName').hidden&&!name){$('dlgName').value='';$('dlgName').reportValidity();return}
   $('dlg').close();dlgDone(name);
 };
-const openDeck=id=>{rank=null;$('search').value='';$('only').checked=false;undo=null;S.cur=id;current=null;bag=[];editing=false;menuFor=null;say('');save();render();fill()};
+const openDeck=id=>{rank=null;selecting=false;picked.clear();$('search').value='';$('only').checked=false;undo=null;S.cur=id;current=null;bag=[];editing=false;menuFor=null;say('');save();render();fill()};
 function topics(){
   const all=el('li',{className:S.cur==='all'?'on':''},el('button',{className:'name',textContent:'All cards',onclick:()=>openDeck('all')}));
   $('topics').replaceChildren(all,...S.decks.map(d=>{
@@ -424,7 +505,7 @@ function topics(){
 document.addEventListener('click',e=>{if(menuFor&&!e.target.closest('.menu')){menuFor=null;topics()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuFor){menuFor=null;topics()}});
 $('newDeck').onclick=()=>dialog('New topic','Add topic',{name:''},name=>{const d={id:uid(),title:name,cards:[]};S.decks.push(d);openDeck(d.id)});
-$('edit').onclick=()=>{editing=!editing;render()};
+$('edit').onclick=()=>{editing=!editing;if(editing){selecting=false;picked.clear()}render()};
 $('imgFile').onchange=e=>{if(target)upload(target,e.target.files[0]);e.target.value=''};
 
 async function offer(filename,blob){
@@ -447,32 +528,53 @@ function fit(x,text,cx,y,w,font,size){
   do{x.font=font.replace('#',size);size--}while(x.measureText(text).width>w&&size>10);
   x.fillText(text,cx,y);
 }
-async function slide(cards,title){
-  const cv=el('canvas',{width:1920,height:1080}),x=cv.getContext('2d');
-  x.fillStyle='#fff';x.fillRect(0,0,1920,1080);
-  x.fillStyle='#937AEA';x.fillRect(0,0,805,36);x.fillRect(1070,1038,850,42);
-  x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#191919';
-  fit(x,title,960,185,1700,"#px 'Lilita One', sans-serif",88);
-  for(let i=0;i<cards.length;i++){
-    const c=cards[i],l=150+(i%5)*328,t=220+Math.floor(i/5)*408,cx=l+156;
-    x.strokeStyle='#937AEA';x.lineWidth=3;x.strokeRect(l,t,312,392);
-    if(c.img){const im=new Image();im.crossOrigin='anonymous';im.src=c.img;try{await im.decode();const k=Math.min(270/im.width,215/im.height);x.drawImage(im,cx-im.width*k/2,t+130-im.height*k/2,im.width*k,im.height*k)}catch(e){}}
-    x.fillStyle='#191919';
-    fit(x,c.zh,cx,t+292,290,"#px sans-serif",32);
-    fit(x,c.py,cx,t+332,290,"500 #px Quicksand, sans-serif",32);
-    fit(x,c.en,cx,t+373,290,"700 #px Quicksand, sans-serif",32);
+async function cardPng(c){
+  const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();
+  await Promise.all([document.fonts.load("700 100px 'Noto Sans SC'",c.zh),document.fonts.load("700 56px 'Nunito Sans'",c.py+c.en)]).catch(()=>{});
+  const W=800,H=1000,k=1.5,cv=el('canvas',{width:W*k,height:H*k}),x=cv.getContext('2d');x.scale(k,k);
+  const rr=(l,t,w,h,r)=>{x.beginPath();x.roundRect(l,t,w,h,r)};
+  const g=x.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,v('--panel2'));g.addColorStop(1,v('--panel'));
+  x.fillStyle=g;rr(0,0,W,H,56);x.fill();
+  x.strokeStyle=v('--line');x.lineWidth=4;rr(2,2,W-4,H-4,54);x.stroke();
+  x.fillStyle=v('--tile');rr(40,40,720,520,36);x.fill();
+  x.textAlign='center';x.textBaseline='alphabetic';
+  let drawn=false;
+  if(c.img){
+    const im=new Image();im.crossOrigin='anonymous';im.src=c.img;
+    try{await im.decode();x.save();rr(40,40,720,520,36);x.clip();
+      const m=28,sc=Math.min((720-2*m)/im.width,(520-2*m)/im.height);
+      x.drawImage(im,400-im.width*sc/2,300-im.height*sc/2,im.width*sc,im.height*sc);x.restore();drawn=true}catch(e){x.restore?.()}
   }
+  if(!drawn){x.fillStyle='#8A96BC88';fit(x,c.zh,400,380,640,"700 #px 'Noto Sans SC', sans-serif",240)}
+  x.fillStyle=v('--ink');fit(x,c.zh,400,690,680,"700 #px 'Noto Sans SC', sans-serif",100);
+  x.fillStyle=v('--py');fit(x,c.py,400,775,680,"700 #px 'Nunito Sans', sans-serif",56);
+  x.fillStyle=v('--ink');fit(x,c.en,400,858,680,"700 #px 'Nunito Sans', sans-serif",60);
+  x.fillStyle=v('--mute');fit(x,'看图识词 · Picture Words',400,942,680,"600 #px 'Nunito Sans', 'Noto Sans SC', sans-serif",26);
   return new Promise(r=>cv.toBlob(r,'image/png'));
 }
-let page=0;
-$('png').onclick=async()=>{
-  const d=deck(),pages=Math.ceil(d.cards.length/10);
-  if(!pages){say('Add some words first.');return}
-  await document.fonts.ready;
-  if(page>=pages)page=0;
-  const n=page++;
-  await offer(`vocabulary-slide-${n+1}.png`,await slide(d.cards.slice(n*10,n*10+10),d.title));
-  say(pages>1?`Slide ${n+1} of ${pages}. Tap again for the next one.`:'');
+let warned=0;
+function pickBar(){
+  const n=picked.size;warned=0;
+  $('pickBar').hidden=!selecting;
+  $('pickCount').textContent=n?`${n} selected`:'Tap cards to select them';
+  $('pickGo').textContent=n?`Download ${n} card${n>1?'s':''}`:'Download';
+  $('pickGo').disabled=!n;
+}
+$('png').onclick=()=>{if(!deck().cards.length){say('Add some words first.');return}editing=false;selecting=true;picked.clear();say('');render()};
+$('pickCancel').onclick=()=>{selecting=false;picked.clear();say('');render()};
+$('pickAll').onclick=()=>{shownList.forEach(c=>picked.add(c));render()};
+$('pickNone').onclick=()=>{picked.clear();render()};
+$('pickGo').onclick=async()=>{
+  const cs=deck().cards.filter(c=>picked.has(c));
+  if(cs.length>20&&warned!==cs.length){warned=cs.length;say(`That is ${cs.length} separate files. Tap Download again to continue.`);return}
+  $('pickGo').disabled=true;
+  for(let i=0;i<cs.length;i++){
+    say(`Saving ${i+1} of ${cs.length}…`);
+    const name=(`${cs[i].zh}-${cs[i].en}`.replace(/[^\p{L}\p{N} _.-]/gu,'').trim()||`card-${i+1}`)+'.png';
+    await offer(name,await cardPng(cs[i]));
+    await new Promise(r=>setTimeout(r,250));
+  }
+  say(`Saved ${cs.length} card${cs.length>1?'s':''}.`);$('pickGo').disabled=false;
 };
 
 let current=null,shown=false,bag=[],last=null;
@@ -594,8 +696,27 @@ document.addEventListener('keydown',e=>{
   }else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(!e.repeat)mark(e.key==='ArrowRight')}
 });
 const tab=revise=>{$('cardsView').hidden=revise;$('reviseView').hidden=!revise;$('tabCards').setAttribute('aria-selected',!revise);$('tabRevise').setAttribute('aria-selected',revise);render()};
-const route=()=>{const about=location.hash==='#about';$('aboutView').hidden=!about;$('appView').hidden=about};
+const pages={about:'aboutView',privacy:'privacyView',terms:'termsView'};
+const route=()=>{const h=location.hash.slice(1),on=pages[h];
+  for(const k in pages)$(pages[k]).hidden=k!==h;
+  $('appView').hidden=!!on;
+  if(h==='about')$('aboutLink').setAttribute('aria-current','page');else $('aboutLink').removeAttribute('aria-current');
+  if(on)scrollTo(0,0)};
 addEventListener('hashchange',route);route();
+const LINKS=[['GitHub','https://github.com/iffhrzl'],['LinkedIn','https://linkedin.com/in/iffahrezali'],['Behance','https://behance.net/iffahrezali'],['Email','mailto:iffahrezali841@gmail.com']];
+for(const id of ['aboutLinks','footLinks'])$(id).replaceChildren(...LINKS.map(([t,h])=>el('a',{textContent:t,href:h,...(h.startsWith('http')?{target:'_blank',rel:'noopener'}:{}),ariaLabel:t==='Email'?'Email Iffah':t+' (opens in a new tab)'})));
+const SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+const SUN=SVG+'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON=SVG+'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function setTheme(t,keep){
+  document.documentElement.dataset.theme=t;
+  if(!keep)try{localStorage.setItem('picture-words-theme',t)}catch(e){}
+  $('theme').innerHTML=t==='dark'?SUN:MOON;
+  $('theme').setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
+  document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0A0F20':'#F3F6FF';
+}
+$('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+setTheme(document.documentElement.dataset.theme,true);
 $('shuffle').onclick=()=>{const w=new WeakMap();deck().cards.forEach(c=>w.set(c,Math.random()));rank=w;render()};
 $('unshuffle').onclick=()=>{rank=null;render()};
 $('home').onclick=e=>{e.preventDefault();location.hash='';openDeck('all');tab(false)};
