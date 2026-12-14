@@ -419,6 +419,13 @@ html[lang=en] .land h2.big .mk{font-style:normal}
 .mini .zh{font-size:clamp(20px,calc(var(--gw,160px)*.24),44px)}
 .mini .pic{font-size:clamp(18px,calc(var(--gw,160px)*.17),32px)}
 @media(max-width:1100px){.gframe,.hwin{display:none}}
+
+/* hero in normal flow: title box, then an overlapping box of grey slots; the cards fly into the slots on scroll */
+.scene{height:auto}
+.pin{position:relative;top:auto;height:auto;overflow:hidden;padding:36px 0 70px}
+.pin .hcopy{position:relative;left:auto;top:auto;transform:none;width:min(66%,900px);margin:0 auto;padding:64px 40px 88px;border:2.5px solid var(--ol);border-radius:28px;background:var(--panel);box-shadow:6px 6px 0 var(--ol);z-index:2}
+.gframe{position:relative;left:auto;top:auto;width:min(78%,1040px);margin:-48px auto 0;padding:16px;gap:16px;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--panel);pointer-events:none}
+@media(max-width:1100px){.scene{width:auto;margin-left:0}.pin{padding:70px 0 30px;overflow:visible}.pin .hcopy{width:auto;padding:34px 20px;box-shadow:5px 5px 0 var(--ol)}.gframe,.herocards{display:none}}
 </style>
 </head>
 <body>
@@ -490,14 +497,13 @@ html[lang=en] .land h2.big .mk{font-style:normal}
     <div class="scene" id="scene">
       <div class="pin" id="pin">
         <div class="herobg" aria-hidden="true"></div>
-        <div class="hwin" id="hwin" aria-hidden="true"></div>
-        <div class="gframe" id="gframe" aria-hidden="true"></div>
         <div class="herocards" id="herocards" aria-hidden="true"></div>
         <div class="hcopy" id="hcopy">
           <h2 class="big">Picture every <span class="hl">word</span></h2>
           <p class="lead">Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.</p>
           <div class="cta-row"><button class="main lg" id="lStart">Start learning</button></div>
         </div>
+        <div class="gframe" id="gframe" aria-hidden="true"></div>
       </div>
     </div>
   </div>
@@ -1249,8 +1255,8 @@ function buildSide(){
   // 10 cards scattered around the title; on scroll they gather into 2 rows of 5, inside a browser-like frame
   const WORDS=[['酒店','jiǔ diàn','hotel'],['飞机场','fēi jī chǎng','airport'],['咖啡','kā fēi','coffee'],['苹果','píng guǒ','apple'],['面包','miàn bāo','bread'],
     ['火车站','huǒ chē zhàn','train station'],['公共汽车','gōnggòng qìchē','bus'],['香蕉','xiāng jiāo','banana'],['熊猫','xióngmāo','panda'],['博物馆','bówùguǎn','museum']].map(([zh,py,en])=>({zh,py,en}));
-  const spec=[[2.5,8,6,.8],[13,34,-6,1],[-3,52,-15,1],[13,66,14,1],[3,82,8,1],
-              [79.5,12,-5,.8],[73,34,6,1],[69,63,-11,1],[89.5,48,-16,1],[80,82,8,1]];
+  const spec=[[2.5,4,6,.8],[8.5,26,-6,1],[-3,46,-15,1],[9.5,64,14,1],[3,82,8,1],
+              [83,6,-5,.8],[77,26,6,1],[75,56,-11,1],[89,44,-16,1],[83,80,8,1]];
   const picNode=c=>{const d=el('div',{className:'pic'});d.dataset.w=c.en;
     if(c.img){const im=el('img',{src:c.img,alt:''});im.onerror=()=>{d.textContent=c.zh};d.append(im)}else d.textContent=c.zh;return d};
   const out=spec.map(([x,y,r,sc],i)=>{
@@ -1271,25 +1277,18 @@ function buildSide(){
   const scene=$('scene'),pin=$('pin'),hc=$('hcopy'),box=$('herocards');
   const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,cl=k=>Math.max(0,Math.min(1,k));
   const update=()=>{
-    if($('landing').hidden)return;if(innerWidth<=1100){hc.style.top='';return}
-    const W=pin.clientWidth,H=pin.clientHeight;
-    const p=cl(-scene.getBoundingClientRect().top/Math.max(1,scene.offsetHeight-innerHeight));
-    // big container with the title, pinned near the top
-    const cw=Math.min(W*.66,900),ch=Math.max(370,Math.min(H*.44,420)),cl0=(W-cw)/2,ct=Math.max(24,H*.06),ov=40;
-    const hw=$('hwin');Object.assign(hw.style,{left:cl0+'px',top:ct+'px',width:cw+'px',height:ch+'px'});
-    hc.style.top=(ct+ch/2)+'px';
-    // second box overlapping the bottom of the container; it rises into place and holds the grid slots
-    const boxTop=ct+ch-ov,bw=Math.min(W*.78,1040),avail=H-boxTop-18;
-    const gw=Math.max(90,Math.min(bw/5.64,avail/2.78)),gh=gw*1.22,gap=gw*.1,pad=gw*.12,bd=2.5;
-    const total=5*gw+4*gap,gwid=total+2*pad+2*bd,ghei=2*gh+gap+2*pad+2*bd,gl=(W-gwid)/2;
-    const rise=ease(cl((p-.04)/.5)),gt=(H+30)+(boxTop-(H+30))*rise;
+    if($('landing').hidden)return;
+    if(innerWidth<=1100)return;
+    // everything scrolls normally; only the cards travel from around the title box into the grey slots below it
+    const pr=pin.getBoundingClientRect(),W=pr.width,gf=$('gframe'),sl=[...gf.children].map(e=>e.getBoundingClientRect());
+    if(!sl.length||!sl[0].width)return;
+    const gw=sl[0].width,hr=hc.getBoundingClientRect(),Hr=hr.bottom-pr.top-20;
+    const gfTop=gf.getBoundingClientRect().top+scrollY,end=Math.max(220,gfTop-innerHeight*.12);
+    const p=cl(scrollY/end);
     box.style.setProperty('--gw',gw+'px');pin.style.setProperty('--f',(1-p).toFixed(2));
-    const gf=$('gframe');
-    Object.assign(gf.style,{left:gl+'px',top:gt+'px',width:gwid+'px',height:ghei+'px',padding:pad+'px',gap:gap+'px',gridTemplateColumns:`repeat(5,${gw}px)`});
-    const x0=gl+bd+pad,y0=gt+bd+pad;
     out.forEach((c,i)=>{
-      const q=ease(cl((p-.06-i*.025)/.55)),S=c._s,T=c._t;
-      const sx=S.x/100*W,sy=S.y/100*H,tx=x0+T.col*(gw+gap),ty=y0+T.row*(gh+gap);
+      const q=ease(cl((p-.04-i*.02)/.6)),S=c._s,T=c._t,r=sl[T.row*5+T.col];
+      const sx=S.x/100*W,sy=S.y/100*Hr,tx=r.left-pr.left,ty=r.top-pr.top;
       const sc=S.sc+(1-S.sc)*q;
       c.style.transform=`translate(${(sx+(tx-sx)*q).toFixed(1)}px,${(sy+(ty-sy)*q).toFixed(1)}px) rotate(${(S.r*(1-q)).toFixed(2)}deg) scale(${sc.toFixed(3)})`});
   };
