@@ -406,7 +406,7 @@ html[lang=en] .land h2.big .mk{font-style:normal}
 /* step cards: coloured image panel on the left, text aligned to the top */
 .step{padding:0;gap:0;align-items:stretch;overflow:hidden}
 .step .shotbox{display:flex;align-items:center;justify-content:center;padding:34px;border-right:2.5px solid var(--ol)}
-.step .shotbox.s1{background:#FF9A4D}.step .shotbox.s2{background:#FFE066}.step .shotbox.s3{background:#FFC29B}
+.step .shotbox.s1{background-color:#FF9A4D}.step .shotbox.s2{background-color:#FFE066}.step .shotbox.s3{background-color:#FFC29B}
 .step .st{align-self:start;padding:40px 44px}
 .step .shot{margin:0;width:min(100%,46vh);border-color:#181C24;box-shadow:4px 4px 0 #181C24}
 @media(max-width:900px){.step{gap:0}.step .shotbox{padding:22px;border-right:0;border-bottom:2.5px solid var(--ol)}.step .st{padding:22px 18px 26px}.step .shot{width:min(100%,32vh);box-shadow:3px 3px 0 #181C24}}
@@ -465,6 +465,13 @@ html .land h2.big .hl.cjk{font-style:normal;font-family:'Noto Sans SC','Bricolag
 .ripedge .pap{fill:var(--bg)}
 .ripedge .fib{fill:#E4E1DA}
 :root:not([data-theme=light]) .ripedge .fib{fill:#2E3544}
+
+/* paper clip on the numbers card */
+.numbers{position:relative}
+.pclip{position:absolute;left:30px;top:-26px;width:34px;height:auto;transform:rotate(-14deg);filter:drop-shadow(2px 3px 0 rgba(0,0,0,.22));pointer-events:none;z-index:2}
+@media(max-width:900px){.pclip{left:20px;top:-20px;width:26px}}
+/* paper-textured panels behind the how-it-works screenshots (smooth stock, not crumpled) */
+.step .shotbox{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23f)' opacity='.35'/%3E%3C/svg%3E");background-blend-mode:multiply,soft-light}
 </style>
 </head>
 <body>
@@ -551,7 +558,7 @@ html .land h2.big .hl.cjk{font-style:normal;font-family:'Noto Sans SC','Bricolag
     <h3 id="featT" class="bigt">Browse your deck, <span class="mk">flip to revise</span>, and download cards to keep.</h3>
     <div class="feats" id="feats"></div>
   </section>
-  <section class="numbers" aria-label="Recallio in numbers">
+  <section class="numbers" aria-label="Recallio in numbers"><svg class="pclip" viewBox="0 0 40 96" aria-hidden="true"><path d="M27 30 V68 a8 8 0 0 1 -16 0 V22 a12 12 0 0 1 24 0 V70 a16 16 0 0 1 -32 0 V34" fill="none" stroke="#181C24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 30 V68 a8 8 0 0 1 -16 0 V22 a12 12 0 0 1 24 0 V70 a16 16 0 0 1 -32 0 V34" fill="none" stroke="#C9CFDA" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div><b id="nWords" data-n="0">0</b><span>starter words</span></div>
     <div><b id="nTopics" data-n="0">0</b><span>topics</span></div>
   </section>
