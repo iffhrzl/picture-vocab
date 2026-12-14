@@ -453,6 +453,9 @@ html .land h2.big .hl.cjk{font-style:normal;font-family:'Noto Sans SC','Bricolag
 .mf.pf .mzh{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .mf.pf .mzh .zh{font-size:clamp(16px,calc(var(--gw,160px)*.15),26px)}
 .mf.pf .mzh .py{font-size:clamp(11px,calc(var(--gw,160px)*.085),15px)}
+
+.cta .ctaT{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;white-space:nowrap}
+.pix{display:block;width:min(100%,1400px);height:auto;margin:8px auto 14px;cursor:crosshair}
 </style>
 </head>
 <body>
@@ -545,7 +548,7 @@ html .land h2.big .hl.cjk{font-style:normal;font-family:'Noto Sans SC','Bricolag
   </section>
   <p class="small">The starter words come from my own Mandarin pocket vocabulary slides.</p>
   <section class="cta">
-    <h3>Ready to recall?</h3>
+    <h3 class="ctaT">Ready to recall?</h3><canvas class="pix" id="pix" aria-hidden="true"></canvas>
     <button class="main lg" id="lStart2">Start learning</button>
   </section>
 </section>
@@ -1461,10 +1464,64 @@ function setLang(l,keep){
   $('langLabel').textContent=LANG==='zh'?'中文':'English';
   $('lang').setAttribute('aria-label',T('Language'));
   document.querySelectorAll('#langMenu [data-lang]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.lang===LANG)));
-  applyStatic();buildLinks();buildLanding();setTheme(document.documentElement.dataset.theme,true);
+  applyStatic();buildLinks();buildLanding();window._pixBuild&&window._pixBuild();setTheme(document.documentElement.dataset.theme,true);
   $('contactStatus').textContent='';
   render();
 }
+
+/* "Ready to recall?" built from tiny squares; they assemble on scroll-in and change colour on hover */
+(function(){
+  const cv=document.getElementById('pix');if(!cv)return;
+  const ctx=cv.getContext('2d'),PAL=['#FF7A1A','#FFE45C','#FFC29B','#F43F5E','#34D399','#60A5FA'];
+  let sq=[],W=0,H=0,cell=8,mx=-999,my=-999,raf=0,t0=0,seen=false,dpr=1;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function build(){
+    const txt=document.querySelector('.ctaT').textContent.trim();
+    const cw=Math.min(cv.parentElement.clientWidth||innerWidth,1400);if(!cw)return;
+    cell=cw<520?4:cw<900?6:8;dpr=Math.min(2,devicePixelRatio||1);
+    const cols=Math.floor(cw/cell),han=/[\u4e00-\u9fff]/.test(txt);
+    const lines=(!han&&cw<700)?[txt.replace(/ (recall)/,'\n$1')][0].split('\n'):[txt];
+    const tmp=document.createElement('canvas'),tc=tmp.getContext('2d');
+    const fam=han?"'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif":"Inter,'Helvetica Neue',Arial,sans-serif";
+    // font size so the widest line fills ~96% of the width
+    tc.font='900 100px '+fam;const wid=Math.max(...lines.map(l=>tc.measureText(l).width));
+    let fs=Math.min(100*cols*.96/wid,cols*(han?.2:.3));fs=Math.max(fs,10);
+    const lh=Math.round(fs*1.12),rows=lh*lines.length+2;
+    tmp.width=cols;tmp.height=rows;tc.font='900 '+fs+'px '+fam;tc.textAlign='center';tc.textBaseline='middle';tc.fillStyle='#000';
+    lines.forEach((l,k)=>tc.fillText(l,cols/2,lh*k+lh/2+1));
+    const d=tc.getImageData(0,0,cols,rows).data;sq=[];
+    for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(d[(y*cols+x)*4+3]>110){
+      const a=Math.random()*6.283,r=120+Math.random()*320;
+      sq.push({x:x*cell,y:y*cell,sx:Math.cos(a)*r,sy:Math.sin(a)*r-60,dl:Math.random()*.35+(x/cols)*.35,h:0,c:0})}
+    W=cols*cell;H=rows*cell;cv.width=W*dpr;cv.height=H*dpr;cv.style.aspectRatio=W+'/'+H;
+    t0=0;draw(performance.now())
+  }
+  const ease=k=>1-Math.pow(1-k,3);
+  function draw(now){
+    const ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#E9E6DF';
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    if(!t0&&seen)t0=now;let busy=false;const el=seen?(now-t0)/1000:0;
+    const g=Math.max(1,cell-1);
+    for(const q of sq){
+      let k=reduce?1:Math.min(1,Math.max(0,(el-q.dl)/.9));k=ease(k);if(k<1)busy=true;
+      const dx=mx-(q.x+cell/2),dy=my-(q.y+cell/2),n=dx*dx+dy*dy,R=cell*7;
+      if(n<R*R){q.h=1;q.c=((q.c+1)%PAL.length)}else if(q.h>0){q.h=Math.max(0,q.h-.012);busy=true}
+      if(q.h>0)busy=true;
+      ctx.globalAlpha=seen?Math.min(1,k*1.4):0;
+      ctx.fillStyle=q.h>0?PAL[(q.c+((q.x/cell/6)|0))%PAL.length]:ink;
+      if(q.h>0&&q.h<1)ctx.globalAlpha*=.35+q.h*.65;
+      ctx.fillRect(q.x+q.sx*(1-k),q.y+q.sy*(1-k),g,g)}
+    ctx.globalAlpha=1;
+    raf=busy||mx>-900?requestAnimationFrame(draw):0;
+  }
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)*W/r.width;my=(e.clientY-r.top)*H/r.height;kick()});
+  cv.addEventListener('pointerleave',()=>{mx=my=-999;kick()});
+  new IntersectionObserver(es=>{if(es[0].isIntersecting&&!seen){seen=true;kick()}},{threshold:.3}).observe(cv);
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,150)});
+  window._pixBuild=()=>{build();kick()};
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);build();
+})();
 {const m=$('langMenu'),b=$('lang');
  const open=v=>{m.hidden=!v;b.setAttribute('aria-expanded',String(v))};
  b.onclick=()=>open(m.hidden);
