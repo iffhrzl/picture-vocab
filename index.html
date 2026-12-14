@@ -283,6 +283,7 @@ button.lg{padding:14px 26px;font-size:16px;border-radius:14px}
 .step.past{opacity:1;transform:translateY(calc(var(--d,1)*-24px)) scale(calc(1 - var(--d,1)*.045))}
 .step .st{text-align:left}
 .step .art{width:100%;max-width:320px;height:auto;display:block;margin:0 auto}
+.step .shot{height:auto;width:min(100%,50vh);max-width:440px;aspect-ratio:1;object-fit:cover;display:block;margin:0 auto;border-radius:20px;border:1px solid var(--line);box-shadow:0 14px 34px var(--sh);background:var(--panel2,#eee)}
 .step h4{margin:0 0 10px;font:700 clamp(26px,3.4vw,38px)/1.1 'Bricolage Grotesque',sans-serif}
 .step p{margin:0;color:var(--mute);font-size:18px}
 @media(prefers-reduced-motion:reduce){.step}
@@ -313,7 +314,7 @@ button.lg{padding:14px 26px;font-size:16px;border-radius:14px}
 .a-line{fill:none;stroke:var(--p);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .a-yes{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .a-no{fill:none;stroke:var(--amber);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:900px){.howwrap{height:260vh}.howstick{gap:18px}.howhead h3{font-size:26px}.howbody{padding-top:48px}.step{grid-template-columns:1fr;gap:12px;padding:20px 16px;text-align:center}.step .st{text-align:center}.step .art{max-width:190px}.hero2{grid-template-columns:1fr;gap:28px}.story{grid-template-columns:repeat(2,1fr)}.numbers{gap:12px}.land h2.big{text-align:center}.hcopy{text-align:center}.lead{margin-left:auto;margin-right:auto}.cta-row{justify-content:center}.band{margin-top:64px}}
+@media(max-width:900px){.step .shot{width:min(100%,34vh);max-width:250px;border-radius:16px}.howwrap{height:260vh}.howstick{gap:18px}.howhead h3{font-size:26px}.howbody{padding-top:48px}.step{grid-template-columns:1fr;gap:12px;padding:20px 16px;text-align:center}.step .st{text-align:center}.step .art{max-width:190px}.hero2{grid-template-columns:1fr;gap:28px}.story{grid-template-columns:repeat(2,1fr)}.numbers{gap:12px}.land h2.big{text-align:center}.hcopy{text-align:center}.lead{margin-left:auto;margin-right:auto}.cta-row{justify-content:center}.band{margin-top:64px}}
 @media(max-width:480px){.story{grid-template-columns:1fr}}
 button.ghost{border-color:transparent;background:none}
 button.ghost:hover:not(:disabled){background:var(--hov);border-color:transparent}
@@ -558,6 +559,9 @@ const plain=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f\s'’-]/g,
 /* ---- i18n ---- */
 let LANG='en';try{LANG=localStorage.getItem('recallio-lang')==='zh'?'zh':'en'}catch(e){}
 const ZH={
+'The Add many words at once dialog with 你好 typed in':'“批量添加单词”对话框，已输入 你好',
+'A grid of cards, each with a picture, Mandarin, pinyin and English':'卡片网格，每张都有图片、中文、拼音和英文',
+'A museum flashcard with Need review and Mastered buttons':'博物馆闪卡，下方有“需复习”和“已掌握”按钮',
 'Cards':'卡片','Revise':'复习','About':'关于','Contact':'联系','Explore':'探索','Legal':'法律','Connect':'关注我','Privacy':'隐私政策','Terms & Conditions':'条款与条件',
 '2026 · A project by Iffah Rezali':'2026 · 由 <a href="https://iffahrezali.framer.website" target="_blank" rel="noopener">Iffah Rezali</a> 制作的项目',
 'Recallio, go to the home page':'Recallio，返回首页',
@@ -1244,12 +1248,14 @@ function art(kind){
   return `<svg class="art" viewBox="0 0 180 130" aria-hidden="true">${b}</svg>`;
 }
 const fi=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const SHOT={paste:'step-paste',pics:'step-pics',swipe:'step-revise'};
+const SHOTALT={paste:'The Add many words at once dialog with 你好 typed in',pics:'A grid of cards, each with a picture, Mandarin, pinyin and English',swipe:'A museum flashcard with Need review and Mastered buttons'};
 function buildLanding(){
   $('steps').replaceChildren(...[
     ['paste','Paste your words','Type or paste Chinese words, one per line. Add the English if you like.'],
     ['pics','Pictures appear','Pinyin and a picture are added for every word. No hunting for images.'],
     ['swipe','Revise by swiping','Flip the card, then swipe right if you know it and left if you do not.']
-  ].map(([k,t,d])=>el('div',{className:'step',innerHTML:art(k)+`<div class="st"><h4>${T(t)}</h4><p>${T(d)}</p></div>`})));
+  ].map(([k,t,d])=>el('div',{className:'step',innerHTML:`<img class="shot" src="img/${SHOT[k]}.webp" alt="${T(SHOTALT[k])}" width="900" height="900" loading="lazy" decoding="async">`+`<div class="st"><h4>${T(t)}</h4><p>${T(d)}</p></div>`})));
   // "How it works": the step cards stack on top of each other as you scroll
   {const kids=[...$('steps').children],wrap=$('howwrap');
    const range=()=>wrap.offsetHeight-innerHeight;
