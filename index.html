@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Picture Words</title>
+<title>Recallio</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('picture-words-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
-<meta name="theme-color" content="#0A0F20">
-<meta name="claude:search" content="A dark blue Mandarin picture vocabulary maker and flashcard reviser with card and table views. Paste Chinese words to get entries with Wikipedia or uploaded pictures, pinyin and English, download them as slides, and revise with endless random flashcards. Topics are listed in a sidebar.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" type="image/svg+xml" href="allo.svg">
+<meta name="claude:search" content="A Mandarin picture vocabulary maker and flashcard reviser with card and table views. Paste Chinese words to get entries with Wikipedia or uploaded pictures, pinyin and English, download them as slides, and revise with endless random flashcards. Topics are listed in a sidebar.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Nunito+Sans:wght@400;600;700&family=Noto+Sans+SC:wght@500;700&family=Lilita+One&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0A0F20;--panel:#111A35;--panel2:#18234A;--line:#27346B;--ink:#E9EFFF;--mute:#9CA9D1;--p:#5B9BFF;--cyan:#38D6F2;--amber:#FBBF24;--green:#34D399;--tile:#EAF0FF;color-scheme:dark;
---inset:#0D1530;--hov:#16214A;--hov2:#22306A;--off:#2A376A;--rowh:#0F1938;--flip1:#1E3270;--flip2:#14204A;--edge:#16224A;--soft:#C7D2F2;--py:#7DB2FF;--link:#8DBBFF;--onp:#06122B;--phover:#7BB0FF;--tagbg:#3A2E08;--tagink:#FCD34D;--tagline:#7A5F10;--nobg:#2A2008;--noline:#B7791F;--onyes:#042B1D;--stampbg:#0008;--sh:#0008;--sh2:#000a;--ph:#7F8DB8;--focus:#FFD34D;--div:#ffffff17;--g1:#16307A55;--g2:#0E4A6B44;--scrim:rgba(3,6,18,.7)}
-:root[data-theme=light]{--bg:#F3F6FF;--panel:#FFFFFF;--panel2:#EAF0FF;--line:#D3DCF2;--ink:#0F1A3A;--mute:#586489;--p:#2F6BFF;--cyan:#06A6C9;--amber:#9A5B00;--green:#0E9F6E;--tile:#EAF0FF;color-scheme:light;
---inset:#F6F8FF;--hov:#EEF3FF;--hov2:#E1E9FF;--off:#C5D0EE;--rowh:#F3F6FF;--flip1:#E3ECFF;--flip2:#D3E0FF;--edge:#E4EAFA;--soft:#2A3763;--py:#1D4ED8;--link:#1D4ED8;--onp:#FFFFFF;--phover:#4B80FF;--tagbg:#FFF3CD;--tagink:#7A4B00;--tagline:#E6C25A;--nobg:#FFF4DC;--noline:#D69E2E;--onyes:#FFFFFF;--stampbg:#FFFFFFcc;--sh:#1B2F6A26;--sh2:#1B2F6A40;--ph:#8A96BC;--focus:#1D4ED8;--div:#0F1A3A14;--g1:#8FB1FF55;--g2:#8FE3F244;--scrim:rgba(15,26,58,.45)}
+/*PAL*/:root{--bg:#0B0B0B;--panel:#151515;--panel2:#1E1E1E;--line:#303030;--ink:#F4F4F4;--mute:#A6A6A6;--p:#FF7A1A;--p2:#FFB347;--amber:#FB7185;--green:#34D399;--tile:#F2F2F2;color-scheme:dark;
+--inset:#101010;--hov:#1B1B1B;--hov2:#2A2A2A;--off:#3C3C3C;--rowh:#131313;--flip1:#2A1A0E;--flip2:#1A130D;--edge:#1C1C1C;--soft:#D4D4D4;--py:#FF9A4D;--link:#FFA866;--onp:#1A0D03;--phover:#FF9040;--nobg:#2A1015;--noline:#9F2A40;--onyes:#042B1D;--stampbg:#000000aa;--sh:#000a;--sh2:#000c;--ph:#7A7A7A;--focus:#FFFFFF;--div:#ffffff17;--g1:#FF7A1A1F;--g2:#FFB34710;--scrim:rgba(0,0,0,.72)}
+:root[data-theme=light]{--bg:#F4F4F4;--panel:#FFFFFF;--panel2:#EDEDED;--line:#DEDEDE;--ink:#1A1A1A;--mute:#666666;--p:#F97316;--p2:#FDBA74;--amber:#BE123C;--green:#0E9F6E;--tile:#F2F2F2;color-scheme:light;
+--inset:#FAFAFA;--hov:#F0F0F0;--hov2:#E6E6E6;--off:#CFCFCF;--rowh:#F8F8F8;--flip1:#FFF1E6;--flip2:#FFE3CC;--edge:#E8E8E8;--soft:#2E2E2E;--py:#C2410C;--link:#C2410C;--onp:#1A0D03;--phover:#FB8A3A;--nobg:#FFE8EC;--noline:#E11D48;--onyes:#FFFFFF;--stampbg:#FFFFFFcc;--sh:#00000022;--sh2:#00000040;--ph:#999999;--focus:#1A1A1A;--div:#0000001a;--g1:#FF8A3D14;--g2:transparent;--scrim:rgba(0,0,0,.4)}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(900px 500px at 85% -10%,var(--g1),transparent),radial-gradient(700px 400px at -5% 10%,var(--g2),transparent),var(--bg);background-attachment:fixed;color:var(--ink);font:500 15px/1.45 'Nunito Sans',Quicksand,system-ui,sans-serif}
 main{max-width:1320px;margin:0 auto;padding:18px 20px 56px}
 h1,h2,h3{font-family:'Bricolage Grotesque','Lilita One',sans-serif;font-weight:700;letter-spacing:-.01em}
-h1{margin:0;display:flex;flex-direction:column;line-height:1.1}
-h1 .zh{font:700 24px 'Noto Sans SC',sans-serif}
-h1 .en{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:3px}
+h1{margin:0;line-height:1.1}
+.wordmark{font:700 28px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;color:var(--ink);margin:0}
 button,input,textarea,select{font:inherit;color:inherit}
 button{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:700;transition:background .15s,border-color .15s,transform .1s}
 button:hover:not(:disabled){border-color:var(--p)}
@@ -34,7 +34,8 @@ input,textarea,select{border:1px solid var(--line);border-radius:10px;padding:9p
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 14px;margin-bottom:20px;border-bottom:1px solid var(--div)}
 .hl{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--cyan));color:#06122B;display:flex;align-items:center;justify-content:center;font:700 22px 'Noto Sans SC',sans-serif}
+.mark{width:44px;height:44px;flex:none;display:block}
+.mark svg{width:100%;height:100%;display:block}
 .tag{background:var(--tagbg);color:var(--tagink);border:1px solid var(--tagline);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
 .topnav{margin-left:auto;display:flex;gap:4px}
 .topnav a{font-weight:700;color:var(--mute);text-decoration:none;padding:8px 14px;border-radius:10px}
@@ -64,8 +65,8 @@ nav .tab[aria-selected=true]{background:var(--p);color:var(--onp)}
 .stat{flex:1 1 140px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .stat b{display:block;font:700 32px 'Bricolage Grotesque',sans-serif;line-height:1.1}
 .stat span{color:var(--mute);font-size:13px}
-.stat.go{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--p),var(--cyan));border:0}
-.stat.go button{background:none;border:0;color:#06122B;font-size:17px;width:100%;height:100%;min-height:52px}
+.stat.go{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--p),var(--p2));border:0}
+.stat.go button{background:none;border:0;color:var(--onp);font-size:17px;width:100%;height:100%;min-height:52px}
 .toolbar{margin-top:0}
 .actions{display:flex;gap:8px;margin-left:auto}
 .switch{width:48px;height:28px;padding:0;border-radius:14px;background:var(--off);border:0;position:relative}
@@ -106,7 +107,7 @@ td .tools{gap:4px;white-space:nowrap;margin:0}
 .stage{flex:1;min-width:0;max-width:506px;margin:0 auto;text-align:center;overflow-x:clip;padding:8px 22px 6px}
 .flash{position:relative;border:1px solid var(--line);border-radius:26px;padding:22px;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:linear-gradient(170deg,var(--panel2),var(--panel));margin-bottom:26px;box-shadow:0 12px 24px var(--sh),0 14px 0 -6px var(--edge),0 15px 0 -6px var(--line)}
 .flash img{pointer-events:none}
-.flash .big{width:100%;height:200px;background:var(--tile);border-radius:16px;padding:8px;color:#3A4670;display:flex;align-items:center;justify-content:center;font-size:15px}
+.flash .big{width:100%;height:200px;background:var(--tile);border-radius:16px;padding:8px;color:#555;display:flex;align-items:center;justify-content:center;font-size:15px}
 .flash .zh{font:700 46px 'Noto Sans SC',sans-serif;margin:6px 0}
 .flash b{font:700 28px 'Bricolage Grotesque',sans-serif;margin-top:12px}
 .flash .tip{font-size:13px;color:var(--mute);margin:16px 0 0}
@@ -151,6 +152,9 @@ button.icon{border:0;background:none;width:40px;height:40px;padding:0;display:fl
 button.icon:hover:not(:disabled){color:var(--ink);background:var(--hov)}
 button.icon svg{width:22px;height:22px}
 article h3{margin:22px 0 4px}
+.allo{display:flex;gap:16px;align-items:center}
+.allo p{margin:0}
+.mark.big{width:84px;height:84px}
 article h2{font-size:44px;text-align:center;margin:22px 0 18px}
 @media(max-width:700px){article h2{font-size:34px}}
 article label{display:block;font-weight:700;margin:14px 0 0}
@@ -170,9 +174,6 @@ td.pk{width:44px}
 td.pk .tick{display:flex;position:static}
 .fcols{display:grid;grid-template-columns:1fr repeat(3,minmax(0,170px));gap:24px 32px;align-items:start}
 .fbrand{align-self:start}
-.fname{display:flex;flex-direction:column;line-height:1.1}
-.fname .zh{font:700 24px 'Noto Sans SC',sans-serif;color:var(--ink)}
-.fname .en{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:3px;font-weight:700}
 footer a.fbrand:hover{text-decoration:none}
 .fcol{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .fcol.right{align-items:flex-end;text-align:right}
@@ -186,7 +187,7 @@ footer a.fbrand:hover{text-decoration:none}
 <body>
 <main>
 <header>
-  <div class="hl"><a id="home" class="brand" href="#" aria-label="Picture Words, go to All cards"><span class="mark" aria-hidden="true">词</span><h1><span class="zh">看图识词</span><span class="en">Picture Words</span></h1></a></div>
+  <div class="hl"><a id="home" class="brand" href="#" aria-label="Recallio, go to All cards"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="11" cy="27" rx="10.5" ry="15" fill="#EA580C"/><ellipse cx="53" cy="27" rx="10.5" ry="15" fill="#EA580C"/><ellipse cx="12" cy="28" rx="6" ry="10" fill="#FDBA74"/><ellipse cx="52" cy="28" rx="6" ry="10" fill="#FDBA74"/><ellipse cx="32" cy="29" rx="19" ry="20" fill="#F97316"/><path d="M32 33v15c0 6 3 9 8 9 3 0 5-2 5-4.5" fill="none" stroke="#F97316" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 47.5h8M28.5 52h7.5" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23" cy="36" r="3.4" fill="#FB923C"/><circle cx="41" cy="36" r="3.4" fill="#FB923C"/><circle cx="24.5" cy="27" r="3" fill="#1A1A1A"/><circle cx="39.5" cy="27" r="3" fill="#1A1A1A"/><circle cx="25.4" cy="26" r="1" fill="#fff"/><circle cx="40.4" cy="26" r="1" fill="#fff"/></svg></span><h1 class="wordmark">Recallio</h1></a></div>
   <div class="topnav"><a id="contactLink" href="#contact">Contact</a><a id="aboutLink" href="#about">About</a></div>
 </header>
 
@@ -196,8 +197,10 @@ footer a.fbrand:hover{text-decoration:none}
   <p>I keep all the Mandarin vocabulary I learn in a slide deck. I need pictures to remember words, so each slide looks like a page from a picture vocabulary book: the Chinese characters, the pinyin and the English meaning, with a picture.</p>
   <p>Making those slides by hand was slow. I had to:</p>
   <ul><li>draw the rectangles</li><li>find pictures</li><li>put each card together</li><li>add the words one by one</li></ul>
-  <p>So I made Picture Words. I paste a list of words, the pinyin and pictures are added for me, and I can revise them as flashcards. I'm starting with Mandarin and will build from there.</p>
+  <p>So I made Recallio. I paste a list of words, the pinyin and pictures are added for me, and I can revise them as flashcards. I'm starting with Mandarin and will build from there.</p>
   <p class="small">Pictures come from Wikipedia and may not always match the word.</p>
+  <h3>Meet Allo</h3>
+  <div class="allo"><span class="mark big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="11" cy="27" rx="10.5" ry="15" fill="#EA580C"/><ellipse cx="53" cy="27" rx="10.5" ry="15" fill="#EA580C"/><ellipse cx="12" cy="28" rx="6" ry="10" fill="#FDBA74"/><ellipse cx="52" cy="28" rx="6" ry="10" fill="#FDBA74"/><ellipse cx="32" cy="29" rx="19" ry="20" fill="#F97316"/><path d="M32 33v15c0 6 3 9 8 9 3 0 5-2 5-4.5" fill="none" stroke="#F97316" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 47.5h8M28.5 52h7.5" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23" cy="36" r="3.4" fill="#FB923C"/><circle cx="41" cy="36" r="3.4" fill="#FB923C"/><circle cx="24.5" cy="27" r="3" fill="#1A1A1A"/><circle cx="39.5" cy="27" r="3" fill="#1A1A1A"/><circle cx="25.4" cy="26" r="1" fill="#fff"/><circle cx="40.4" cy="26" r="1" fill="#fff"/></svg></span><p>Allo is the elephant who keeps Recallio's memory. Elephants never forget, and with a little help from Allo, neither will you.</p></div>
   <h3>Say hi</h3>
   <p>I'm Iffah Rezali, a UX/UI designer with a QA background. See more of my work or get in touch:</p>
   <p class="social" id="aboutLinks"></p>
@@ -205,7 +208,7 @@ footer a.fbrand:hover{text-decoration:none}
 
 <article id="contactView" hidden>
   <h2>Contact</h2>
-  <p>Got a comment, a bug report or an idea for Picture Words? Send me a message and it goes straight to my email.</p>
+  <p>Got a comment, a bug report or an idea for Recallio? Send me a message and it goes straight to my email.</p>
   <form id="contactForm">
     <label>Your name<input name="name" required autocomplete="name" maxlength="80"></label>
     <label>Your email, so I can reply<input name="email" type="email" required autocomplete="email" maxlength="120"></label>
@@ -218,7 +221,7 @@ footer a.fbrand:hover{text-decoration:none}
 
 <article id="privacyView" hidden>
   <h2>Privacy</h2>
-  <p>Picture Words has no accounts, no sign-in and no ads, and I don't run analytics on it.</p>
+  <p>Recallio has no accounts, no sign-in and no ads, and I don't run analytics on it.</p>
   <ul>
     <li><b>Your words stay on your device.</b> Topics, cards, pictures you upload, your review marks and your light or dark choice are saved in your browser's local storage. I never receive them. Clearing your browser data removes them, so use "Back up my words" to keep a copy.</li>
     <li><b>Services the page loads.</b> Fonts come from Google Fonts and the pinyin library from jsDelivr, so those services can see your IP address as with any website. Pictures are looked up by the English word on Wikipedia and shown from Wikimedia.</li>
@@ -230,7 +233,7 @@ footer a.fbrand:hover{text-decoration:none}
 <article id="termsView" hidden>
   <h2>Terms &amp; Conditions</h2>
   <ul>
-    <li>Picture Words is a free personal project. It is provided "as is", with no promise that it will always be available or free of mistakes.</li>
+    <li>Recallio is a free personal project. It is provided "as is", with no promise that it will always be available or free of mistakes.</li>
     <li>Vocabulary, pinyin and pictures are added automatically and may be wrong. Please double-check anything you depend on.</li>
     <li>Pictures come from Wikipedia and Wikimedia and stay under their own licences. Downloaded cards are for your personal study. If you share them, please credit the original image sources.</li>
     <li>You keep ownership of the words and pictures you add. Only upload pictures you have the right to use.</li>
@@ -307,7 +310,7 @@ footer a.fbrand:hover{text-decoration:none}
 </div>
 <footer>
   <div class="fcols">
-    <a class="fbrand brand" id="fHome" href="#" aria-label="Picture Words, go to All cards"><span class="mark" aria-hidden="true">词</span><span class="fname"><span class="zh">看图识词</span><span class="en">Picture Words</span></span></a>
+    <a class="fbrand brand" id="fHome" href="#" aria-label="Recallio, go to All cards"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="11" cy="27" rx="10.5" ry="15" fill="#EA580C"/><ellipse cx="53" cy="27" rx="10.5" ry="15" fill="#EA580C"/><ellipse cx="12" cy="28" rx="6" ry="10" fill="#FDBA74"/><ellipse cx="52" cy="28" rx="6" ry="10" fill="#FDBA74"/><ellipse cx="32" cy="29" rx="19" ry="20" fill="#F97316"/><path d="M32 33v15c0 6 3 9 8 9 3 0 5-2 5-4.5" fill="none" stroke="#F97316" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 47.5h8M28.5 52h7.5" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23" cy="36" r="3.4" fill="#FB923C"/><circle cx="41" cy="36" r="3.4" fill="#FB923C"/><circle cx="24.5" cy="27" r="3" fill="#1A1A1A"/><circle cx="39.5" cy="27" r="3" fill="#1A1A1A"/><circle cx="25.4" cy="26" r="1" fill="#fff"/><circle cx="40.4" cy="26" r="1" fill="#fff"/></svg></span><span class="wordmark">Recallio</span></a>
     <div class="fcol"><h4>Explore</h4><a href="#" id="fCards">Cards</a><a href="#" id="fRevise">Revise</a></div>
     <div class="fcol"><h4>Legal</h4><a href="#privacy">Privacy</a><a href="#terms">Terms &amp; Conditions</a></div>
     <div class="fcol"><h4>Connect</h4><div class="social stack" id="footLinks"></div></div>
@@ -549,13 +552,13 @@ async function offer(filename,blob){
     else{const a=el('a',{href:URL.createObjectURL(blob),download:filename});document.body.append(a);a.click();a.remove()}
   }catch(e){say('Download was cancelled or blocked.')}
 }
-$('backup').onclick=()=>offer('picture-words-backup.json',new Blob([JSON.stringify(S)],{type:'application/json'}));
+$('backup').onclick=()=>offer('recallio-backup.json',new Blob([JSON.stringify(S)],{type:'application/json'}));
 $('restore').onclick=()=>$('jsonFile').click();
 $('jsonFile').onchange=async e=>{
   try{const s=JSON.parse(await e.target.files[0].text());if(!valid(s))throw 0;
     s.decks.forEach(d=>d.cards.forEach(c=>{if(!/^(data:image\/|https:\/\/upload\.wikimedia\.org\/)/.test(c.img||''))c.img=''}));
     s.seed=SEED;S=s;current=null;bag=[];save();render();say('Backup restored.')}
-  catch(x){say('That file is not a Picture Words backup.')}
+  catch(x){say('That file is not a Recallio backup.')}
   e.target.value='';
 };
 
@@ -580,11 +583,13 @@ async function cardPng(c){
       const m=28,sc=Math.min((720-2*m)/im.width,(520-2*m)/im.height);
       x.drawImage(im,400-im.width*sc/2,300-im.height*sc/2,im.width*sc,im.height*sc);x.restore();drawn=true}catch(e){x.restore?.()}
   }
-  if(!drawn){x.fillStyle='#8A96BC88';fit(x,c.zh,400,380,640,"700 #px 'Noto Sans SC', sans-serif",240)}
+  if(!drawn){x.fillStyle=v('--mute');x.globalAlpha=.4;fit(x,c.zh,400,380,640,"700 #px 'Noto Sans SC', sans-serif",240);x.globalAlpha=1}
   x.fillStyle=v('--ink');fit(x,c.zh,400,690,680,"700 #px 'Noto Sans SC', sans-serif",100);
   x.fillStyle=v('--py');fit(x,c.py,400,775,680,"700 #px 'Nunito Sans', sans-serif",56);
   x.fillStyle=v('--ink');fit(x,c.en,400,858,680,"700 #px 'Nunito Sans', sans-serif",60);
-  x.fillStyle=v('--mute');fit(x,'看图识词 · Picture Words',400,942,680,"600 #px 'Nunito Sans', 'Noto Sans SC', sans-serif",26);
+  x.font="700 34px 'Bricolage Grotesque', sans-serif";const tw=x.measureText('Recallio').width,lx=400-(tw+52)/2;
+  try{const lg=new Image();lg.src='data:image/svg+xml;utf8,'+encodeURIComponent(ALLO);await lg.decode();x.drawImage(lg,lx,908,42,42)}catch(e){}
+  x.textAlign='left';x.fillStyle=v('--mute');x.fillText('Recallio',lx+52,942);x.textAlign='center';
   return new Promise(r=>cv.toBlob(r,'image/png'));
 }
 let warned=0;
@@ -737,6 +742,7 @@ const route=()=>{const h=location.hash.slice(1),on=pages[h];
   for(const k of ['about','contact']){const l=$(k+'Link');if(h===k)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')}
   if(on)scrollTo(0,0)};
 addEventListener('hashchange',route);route();
+const ALLO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="11" cy="27" rx="10.5" ry="15" fill="#EA580C"/><ellipse cx="53" cy="27" rx="10.5" ry="15" fill="#EA580C"/><ellipse cx="12" cy="28" rx="6" ry="10" fill="#FDBA74"/><ellipse cx="52" cy="28" rx="6" ry="10" fill="#FDBA74"/><ellipse cx="32" cy="29" rx="19" ry="20" fill="#F97316"/><path d="M32 33v15c0 6 3 9 8 9 3 0 5-2 5-4.5" fill="none" stroke="#F97316" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 47.5h8M28.5 52h7.5" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23" cy="36" r="3.4" fill="#FB923C"/><circle cx="41" cy="36" r="3.4" fill="#FB923C"/><circle cx="24.5" cy="27" r="3" fill="#1A1A1A"/><circle cx="39.5" cy="27" r="3" fill="#1A1A1A"/><circle cx="25.4" cy="26" r="1" fill="#fff"/><circle cx="40.4" cy="26" r="1" fill="#fff"/></svg>';
 const ICON={
   GitHub:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
   LinkedIn:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
@@ -754,12 +760,12 @@ $('contactForm').onsubmit=async e=>{
   btn.disabled=true;st.replaceChildren('Sending…');
   try{
     const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({name:d.name,email:d.email,message:d.message,_replyto:d.email,_subject:'Picture Words message from '+d.name,_template:'table',_captcha:'false'})});
+      body:JSON.stringify({name:d.name,email:d.email,message:d.message,_replyto:d.email,_subject:'Recallio message from '+d.name,_template:'table',_captcha:'false'})});
     const j=await r.json();
     if(!r.ok||String(j.success)!=='true')throw new Error('failed');
     f.reset();st.replaceChildren('Thank you! Your message was sent.');
   }catch(x){
-    const href='mailto:'+MAIL+'?subject='+encodeURIComponent('Picture Words message from '+d.name)+'&body='+encodeURIComponent(d.message+'\n\n'+d.name+' <'+d.email+'>');
+    const href='mailto:'+MAIL+'?subject='+encodeURIComponent('Recallio message from '+d.name)+'&body='+encodeURIComponent(d.message+'\n\n'+d.name+' <'+d.email+'>');
     st.replaceChildren('Sorry, that did not send. ',el('a',{href,textContent:'Email me directly instead'}),'.');
   }
   btn.disabled=false;
@@ -772,7 +778,7 @@ function setTheme(t,keep){
   if(!keep)try{localStorage.setItem('picture-words-theme',t)}catch(e){}
   $('theme').innerHTML=t==='dark'?SUN:MOON;
   $('theme').setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
-  document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0A0F20':'#F3F6FF';
+  document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0B0B0B':'#F4F4F4';
 }
 $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 setTheme(document.documentElement.dataset.theme,true);

@@ -1,6 +1,6 @@
-# 看图识词 Picture Words
+# Recallio
 
-A picture vocabulary website for learning Mandarin: https://iffhrzl.github.io/picture-vocab/
+A picture vocabulary website for learning Mandarin, with Allo the elephant as its mascot: https://iffhrzl.github.io/picture-vocab/
 
 ## Why I made this
 
@@ -13,11 +13,11 @@ Making those slides by hand was slow. I had to:
 - put each card together
 - add the words one by one
 
-So I made Picture Words. I paste a list of words, the pinyin and pictures are added for me, and I can revise them as flashcards. I'm starting with Mandarin and will build from there.
+So I made Recallio. I paste a list of words, the pinyin and pictures are added for me, and I can revise them as flashcards. I'm starting with Mandarin and will build from there.
 
 ## What it does
 
-- A dark blue look, with All cards as the home page
+- An orange look (light grey in light mode, black in dark mode), with All cards as the home page
 - Add many words at once, one per line: `机场` or `机场, airport`
 - Fills in pinyin and, for most topics, a picture from Wikipedia
 - Card or table view
