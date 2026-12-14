@@ -393,6 +393,12 @@ th{background:var(--ts);color:var(--ink)}
 .numbers+.small{margin-top:16px}
 :root[data-theme=light] .herobg{opacity:.9}
 @media(max-width:900px){.step{box-shadow:4px 4px 0 var(--ol)}.step .shot{box-shadow:3px 3px 0 var(--ol)}}
+
+/* highlighter marker */
+.mk{--hi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath fill='%23FFE45C' d='M1.5 5.5C8 2.5 26 5 48 3.2S88 2 99 4.6L97.8 15.6C82 18.4 62 14.8 42 17.4S12 17.6 2.4 15.2Z'/%3E%3Cpath fill='%23FFD21F' fill-opacity='.55' d='M3 9.5C22 7.5 46 10.5 68 8.6S92 9.5 98.6 8.8L98 12.2C84 14 60 11.6 38 13.4S10 13.8 3.6 12.6Z'/%3E%3C/svg%3E");color:#181C24;padding:.04em .2em;margin:0 -.1em;background:var(--hi) no-repeat 0 50%/100% 122%;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:3px}
+html[lang=en] .land h2.big .mk{font-style:normal}
+@keyframes mkdraw{from{background-size:0% 122%}to{background-size:100% 122%}}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.mk{animation:mkdraw linear both;animation-timeline:view();animation-range:entry 15% cover 32%}}}
 </style>
 </head>
 <body>
@@ -475,10 +481,10 @@ th{background:var(--ts);color:var(--ink)}
     </div>
   </div>
   <section class="band" id="how" aria-labelledby="howT">
-    <div class="howwrap" id="howwrap"><div class="howstick"><div class="howhead"><h3 id="howT">From a plain list of words to a deck you can revise in seconds.</h3></div><div class="howbody"><div class="steps" id="steps"></div></div></div></div>
+    <div class="howwrap" id="howwrap"><div class="howstick"><div class="howhead"><h3 id="howT">From a plain list of words to a deck you can revise <span class="mk">in seconds</span>.</h3></div><div class="howbody"><div class="steps" id="steps"></div></div></div></div>
   </section>
   <section class="band" aria-labelledby="featT">
-    <h3 id="featT">Made for remembering</h3>
+    <h3 id="featT">Made for <span class="mk">remembering</span></h3>
     <p class="sub">Small things that make revising easier.</p>
     <div class="feats" id="feats"></div>
   </section>
@@ -642,8 +648,8 @@ const ZH={
 'Picture every word':'为每个词配上<span class="hl">图片</span>',
 'Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.':'短小精悍的闪卡，把汉字、读音和词义整合在一个清爽的画面里。没有多余的花哨，只有更聪明的记忆。',
 'Start learning':'开始学习','See how it works':'了解使用方法','How it works':'使用方法',
-'From a plain list of words to a deck you can revise in seconds.':'从一份简单的单词清单，到几秒就能复习的卡组。',
-'Made for remembering':'为记忆而设计','Small things that make revising easier.':'让复习更轻松的小功能。',
+'From a plain list of words to a deck you can revise in seconds.':'从一份简单的单词清单，到<span class="mk">几秒就能复习</span>的卡组。',
+'Made for remembering':'为<span class="mk">记忆</span>而设计','Small things that make revising easier.':'让复习更轻松的小功能。',
 'starter words':'入门单词','topics':'主题','words':'单词','need review':'需复习',
 'The starter words come from my own Mandarin pocket vocabulary slides.':'入门单词来自我自己的中文口袋词汇幻灯片。',
 'Meet Allo':'认识 Allo','The elephant who never forgets (almost).':'那只过目不忘（差不多）的大象。','Ready to recall?':'准备好回忆了吗？',
@@ -749,9 +755,9 @@ function applyStatic(){
     if(key&&zh===undefined&&['P','LI','LABEL'].includes(e.tagName)){const z=ZHP.find(([p])=>key.startsWith(p));if(z)zh=z[1]}
     if(key&&zh!==undefined){
       if(!e.children.length){const o=e.textContent;e.textContent=zh;I18N_UNDO.push(()=>{e.textContent=o})}
-      else if(zh.includes('<')){const o=e.innerHTML;e.innerHTML=zh;I18N_UNDO.push(()=>{e.innerHTML=o})}
-      else{const tn=[...e.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());if(tn){const o=tn.nodeValue;tn.nodeValue=zh;I18N_UNDO.push(()=>{tn.nodeValue=o})}else return}
-      hit=true;
+      else if(zh.includes('<')&&[...e.children].every(c=>c.tagName==='SPAN')){const o=e.innerHTML;e.innerHTML=zh;I18N_UNDO.push(()=>{e.innerHTML=o});hit=true}
+      else if(!zh.includes('<')){const tn=[...e.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());if(tn){const o=tn.nodeValue;tn.nodeValue=zh;I18N_UNDO.push(()=>{tn.nodeValue=o});hit=true}else return}
+      if(!hit&&!e.children.length)hit=true;
     }
     if(!hit)for(const c of [...e.children])walk(c);
   };
