@@ -121,16 +121,22 @@ td .pic{width:76px;height:58px;border-radius:8px}
 td .tools{gap:4px;white-space:nowrap;margin:0}
 .revise{display:flex;gap:18px;align-items:flex-start}
 .stage{flex:1;min-width:0;max-width:506px;margin:0 auto;text-align:center;overflow-x:clip;padding:8px 22px 6px}
-.flash{position:relative;border:1px solid var(--line);border-radius:26px;padding:22px;height:440px;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:linear-gradient(170deg,var(--panel2),var(--panel));margin-bottom:26px;box-shadow:0 12px 24px var(--sh),0 14px 0 -6px var(--edge),0 15px 0 -6px var(--line)}
+.flash{position:relative;height:440px;border-radius:26px;overflow-wrap:anywhere;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-bottom:26px;perspective:1400px}
+.fl-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.1,.2,1)}
+.flash.flipped .fl-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(170deg,var(--panel2),var(--panel));box-shadow:0 12px 24px var(--sh),0 14px 0 -6px var(--edge),0 15px 0 -6px var(--line);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.face.back{transform:rotateY(180deg);background:linear-gradient(170deg,var(--flip1),var(--flip2));border-color:var(--p)}
+.flash .py{font-size:22px;color:var(--py);margin-bottom:4px}
+.flash b.lg{font-size:40px;margin:0}
+@media(prefers-reduced-motion:reduce){.fl-in{transition:none}}
 .flash img{pointer-events:none}
 .flash .big{width:100%;height:200px;background:var(--tile);border-radius:16px;padding:8px;color:#555;display:flex;align-items:center;justify-content:center;font-size:15px}
 .flash .zh{font:700 46px 'Noto Sans SC',sans-serif;margin:6px 0}
 .flash b{font:700 28px 'Bricolage Grotesque',sans-serif;margin-top:12px}
 .flash .tip{font-size:13px;color:var(--mute);margin:16px 0 0}
-.flash.flipped{background:linear-gradient(170deg,var(--flip1),var(--flip2));border-color:var(--p)}
 .flash.turn{animation:turn .25s ease-out}
 @keyframes turn{from{transform:rotateY(90deg)}to{transform:none}}
-.stamp{position:absolute;top:14px;padding:4px 10px;border:3px solid;border-radius:10px;font-weight:700;opacity:0;background:var(--stampbg)}
+.stamp{z-index:3;position:absolute;top:14px;padding:4px 10px;border:3px solid;border-radius:10px;font-weight:700;opacity:0;background:var(--stampbg)}
 .stamp.yes{left:14px;color:var(--green)}
 .stamp.no{right:14px;color:var(--amber)}
 .stage .row{justify-content:center;margin-top:34px;position:relative;z-index:1}
@@ -164,6 +170,7 @@ footer a:hover,.social a:hover{color:var(--ink);text-decoration:underline}
 .social svg{width:18px;height:18px;flex:none}
 article .social a{color:var(--link)}
 .copy{margin:14px 0 0}
+.fbottom{flex-wrap:wrap}.fright{flex:none;display:flex;align-items:center;gap:10px}.langwrap{position:relative}.langbtn{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 14px}.langbtn svg{width:18px;height:18px}.langbtn .chev{width:14px;height:14px;opacity:.7}.pop.up{top:auto;bottom:calc(100% + 6px);right:0;min-width:150px}.pop [aria-checked=true]{color:var(--p);background:var(--hov)}
 button.icon{border:0;background:none;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;color:var(--mute);border-radius:50%}
 button.icon:hover:not(:disabled){color:var(--ink);background:var(--hov)}
 button.icon svg{width:22px;height:22px}
@@ -414,7 +421,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;background-ima
 
 <section id="reviseView" hidden>
   <div class="row" style="justify-content:center">
-    <label>Show me first <select id="prompt"><option value="pic">picture with English hint</option><option value="zh">the Chinese</option></select></label>
+
   </div>
   <div class="revise">
     <div class="stage" id="study"></div>
@@ -436,7 +443,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;background-ima
   </div>
   <div class="fbottom">
     <p class="small copy">2026 · A project by <a href="https://iffahrezali.framer.website" target="_blank" rel="noopener">Iffah Rezali</a></p>
-    <button id="theme" class="icon" aria-label="Switch to light mode"></button>
+    <div class="fright"><div class="langwrap" id="langwrap"><button id="lang" class="langbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="langLabel">English</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="pop up" id="langMenu" role="menu" aria-label="Language" hidden><button role="menuitemradio" data-lang="en" aria-checked="true">English</button><button role="menuitemradio" data-lang="zh" aria-checked="false">中文</button></div></div><button id="theme" class="icon" aria-label="Switch to light mode"></button></div>
   </div>
 </footer>
 </main>
@@ -494,10 +501,141 @@ const everything=()=>({id:'all',title:'All cards',all:true,nopic:true,cards:S.de
 const deck=()=>S.cur==='all'?everything():S.decks.find(d=>d.id===S.cur)||S.decks[0];
 const topicOf=c=>S.decks.find(d=>d.cards.includes(c));
 const remove=c=>S.decks.forEach(d=>d.cards=d.cards.filter(x=>x!==c));
-const say=t=>$('status').textContent=t;
+const say=t=>$('status').textContent=T(t);
 // ignores tones, spaces and capitals, so "di tie", "ditie" and "dìtiě" all match
 const plain=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f\s'’-]/g,'').toLowerCase();
-const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+/* ---- i18n ---- */
+let LANG='en';try{LANG=localStorage.getItem('recallio-lang')==='zh'?'zh':'en'}catch(e){}
+const ZH={
+'Cards':'卡片','Revise':'复习','About':'关于','Contact':'联系','Explore':'探索','Legal':'法律','Connect':'关注我','Privacy':'隐私政策','Terms & Conditions':'条款与条件',
+'2026 · A project by Iffah Rezali':'2026 · 由 <a href="https://iffahrezali.framer.website" target="_blank" rel="noopener">Iffah Rezali</a> 制作的项目',
+'Recallio, go to the home page':'Recallio，返回首页',
+'Mandarin picture flashcards':'中文图片闪卡',
+'Pictures make words stick.':'图片让单词<span class="hl">更好记</span>。',
+'Paste your Mandarin words. Recallio finds the pinyin and a picture for each one, then helps you revise by flipping and swiping. Allo the elephant never forgets, and now neither will you.':'粘贴你的中文单词，Recallio 会为每个词找到拼音和图片，再通过翻卡和滑动帮你复习。大象 Allo 从不忘事，现在你也不会。',
+'Start learning':'开始学习','See how it works':'了解使用方法','How it works':'使用方法',
+'From a plain list of words to a deck you can revise in seconds.':'从一份简单的单词清单，到几秒就能复习的卡组。',
+'Made for remembering':'为记忆而设计','Small things that make revising easier.':'让复习更轻松的小功能。',
+'starter words':'入门单词','topics':'主题','words':'单词','need review':'需复习',
+'The starter words come from my own Mandarin pocket vocabulary slides.':'入门单词来自我自己的中文口袋词汇幻灯片。',
+'Meet Allo':'认识 Allo','The elephant who never forgets (almost).':'那只过目不忘（差不多）的大象。','Ready to recall?':'准备好回忆了吗？',
+'Try me! Tap the card, then swipe it.':'试试我！点一下卡片，再滑动它。',
+'+ New topic':'+ 新建主题','Revise everything →':'复习全部 →','+ Add cards':'+ 添加卡片','⤮ Shuffle':'⤮ 打乱','Original order':'原始顺序','Done':'完成',
+'Edit':'编辑','Done editing':'完成编辑','Download cards (PNG)':'下载卡片 (PNG)','Back up my words':'备份我的单词','Restore backup':'恢复备份',
+'Cancel':'取消','Select all':'全选','Clear':'清除','Download':'下载','Practise only these':'只练习这些','Need review':'需复习','Mastered':'已掌握',
+'← Need review':'← 需复习','Mastered →':'已掌握 →','Undo':'撤销','Delete':'删除','Save':'保存',
+'Add many words at once':'一次添加多个单词','Add cards':'添加卡片',
+'One per line: <code>机场</code> or <code>机场, airport</code>':'每行一个：<code>机场</code> 或 <code>机场, airport</code>',
+'No words match your search in this topic.':'此主题中没有匹配的单词。','No words match your search.':'没有匹配的单词。',
+'Search Chinese, pinyin or English':'搜索中文、拼音或英文','Search all topics: Chinese, pinyin or English':'搜索全部主题：中文、拼音或英文',
+'Search this topic':'搜索此主题','Search all topics':'搜索全部主题','Table view':'表格视图','Switch between cards and table':'在卡片和表格之间切换',
+'Switch to light mode':'切换到浅色模式','Switch to dark mode':'切换到深色模式','Shuffle the order of the cards':'打乱卡片顺序',
+'More actions':'更多操作','Download cards':'下载卡片','Topics':'主题','Topic name':'主题名称','e.g. 食物 Food':'例如：食物 Food','Language':'语言',
+'Try a sample flashcard':'试玩示例闪卡','Recallio in numbers':'Recallio 数字一览',
+'Your name':'你的姓名','Your email, so I can reply':'你的邮箱（方便我回复）','Message':'留言','Send message':'发送消息',
+'Got a comment, a bug report or an idea for Recallio? Send me a message and it goes straight to my email.':'对 Recallio 有意见、错误报告或想法吗？给我留言，会直接发到我的邮箱。',
+'Sending…':'发送中…','Thank you! Your message was sent.':'谢谢！你的消息已发送。','Sorry, that did not send. ':'抱歉，没有发送成功。','Email me directly instead':'改为直接给我发邮件',
+'Why I made this':'我为什么做这个','Say hi':'打个招呼',
+'I keep all the Mandarin vocabulary I learn in a slide deck. I need pictures to remember words, so each slide looks like a page from a picture vocabulary book: the Chinese characters, the pinyin and the English meaning, with a picture.':'我把学到的所有中文词汇都放在一份幻灯片里。我需要图片来记单词，所以每张幻灯片都像图画词典的一页：汉字、拼音和英文意思，再配上一张图。',
+'Making those slides by hand was slow. I had to:':'手工制作这些幻灯片太慢了。我得：',
+'draw the rectangles':'画出一个个方框','find pictures':'找图片','put each card together':'把每张卡片拼起来','add the words one by one':'一个一个地添加单词',
+'So I made Recallio. I paste a list of words, the pinyin and pictures are added for me, and I can revise them as flashcards. I\'m starting with Mandarin and will build from there.':'于是我做了 Recallio。我粘贴一串单词，拼音和图片就自动加好，还能用闪卡来复习。我先从中文开始，再慢慢扩展。',
+'Pictures come from Wikipedia and may not always match the word.':'图片来自维基百科，不一定总是与单词相符。',
+'Allo is the elephant who keeps Recallio\'s memory. Elephants never forget, and with a little help from Allo, neither will you.':'Allo 是替 Recallio 保管记忆的大象。大象从不忘事，有了 Allo 的一点帮助，你也不会。',
+'I\'m Iffah Rezali, a UX/UI designer with a QA background. See more of my work or get in touch:':'我是 Iffah Rezali，一名有测试背景的 UX/UI 设计师。欢迎查看我的更多作品，或与我联系：',
+'Recallio has no accounts, no sign-in and no ads, and I don\'t run analytics on it.':'Recallio 没有账号、没有登录、没有广告，我也不做数据分析。',
+'Messages you send from the Contact page (your name, email and message) are delivered to my email through the FormSubmit service and aren\'t stored by this site. Or email me directly using the link in the footer.':'你在联系页面发送的消息（姓名、邮箱和留言）会通过 FormSubmit 服务发送到我的邮箱，本网站不会保存。你也可以用页脚的链接直接给我发邮件。',
+'Cards or table':'卡片或表格','Flip and swipe':'翻卡与滑动','Download cards':'下载卡片',
+'See your words as picture cards, or switch to a table to edit them quickly.':'以图片卡片查看单词，或切换到表格快速编辑。',
+'Revise with flashcards. Words you miss come back sooner.':'用闪卡复习。答错的单词会更早回来。',
+'Save any cards as PNG images to print or share.':'把任意卡片保存为 PNG 图片，方便打印或分享。',
+'Paste your words':'粘贴你的单词','Pictures appear':'图片自动出现','Revise by swiping':'滑动复习',
+'Type or paste Chinese words, one per line. Add the English if you like.':'输入或粘贴中文单词，每行一个。想的话可以加上英文。',
+'Pinyin and a picture are added for every word. No hunting for images.':'每个单词都会自动加上拼音和图片，不用再到处找图。',
+'Flip the card, then swipe right if you know it and left if you do not.':'翻开卡片，认识就向右滑，不认识就向左滑。',
+'Elephants never forget.':'大象从不忘事。','But Allo forgot how to say airport in Mandarin.':'但 Allo 忘了“机场”用中文怎么说。',
+'So Allo paired every word with a picture.':'于是 Allo 给每个单词配了一张图。','Now Allo remembers it all. Your turn!':'现在 Allo 全都记得了。轮到你啦！',
+'Add some words first.':'请先添加一些单词。','Backup restored.':'备份已恢复。','That file is not a Recallio backup.':'这个文件不是 Recallio 备份。',
+'Download was cancelled or blocked.':'下载已取消或被阻止。','Could not save here. Use "Back up my words".':'无法在此保存。请使用“备份我的单词”。',
+'Pictures cannot load on this Claude page. They appear on your own website.':'此 Claude 页面无法加载图片，图片会在你自己的网站上显示。',
+'Could not load a picture. Check your connection and tap "Next".':'无法加载图片。请检查网络连接后重试。',
+'That image could not be read. Try a JPG or PNG.':'无法读取这张图片。请试试 JPG 或 PNG。',
+'Finding meanings…':'正在查找释义…','Done. Check the meanings.':'完成。请检查释义。','Could not fill in the meanings. Type them on the cards.':'无法自动填写释义，请在卡片上手动输入。','Added.':'已添加。',
+'All cards':'全部卡片','New topic':'新建主题','Add topic':'添加主题','Edit topic':'编辑主题','Delete topic?':'删除主题？',
+'This topic is mostly abstract words, so pictures are not added automatically. Press Edit, then tap a picture box to upload your own.':'此主题多为抽象词汇，因此不会自动添加图片。点“编辑”，再点图片框即可上传自己的图片。',
+'Pictures are added from the English word. Press Edit to change words or upload your own picture.':'图片根据英文单词自动添加。点“编辑”可修改单词或上传自己的图片。',
+'Picture':'图片','Chinese':'中文','Pinyin':'拼音','English':'英文','Topic':'主题','No picture yet':'暂无图片',
+'Tap cards to select them':'点按卡片即可选择',
+'Words you mark "Need review" show up here.':'标为“需复习”的单词会显示在这里。',
+'This topic has no words yet.':'此主题还没有单词。',
+'Swipe left for "Need review", right for "Mastered", or use the arrow keys.':'向左滑为“需复习”，向右滑为“已掌握”，也可以使用方向键。',
+'Tap or press [Space] to flip':'点按或按 [空格] 翻面','Press [Space] or click to flip':'点按或按 [空格] 翻面','Swipe right if you know it, left if not':'认识就向右滑，不认识向左滑',
+'Press [Space] or click to flip back':'点按或按 [空格] 翻回','No English meaning yet':'暂无英文释义',
+'Play':'播放','Press [Space] or click to flip & see answer':'点按或按 [空格] 翻面查看答案'
+};
+const ZP=[
+[/^Finding a picture for (.+)…$/,m=>`正在为“${m[1]}”寻找图片…`],
+[/^No picture found for "(.+)"\. Tap the picture box to upload one\.$/,m=>`没有找到“${m[1]}”的图片。点图片框可自行上传。`],
+[/^Added\. (\d+) new word\(s\) need a meaning\.$/,m=>`已添加。有 ${m[1]} 个新单词需要释义。`],
+[/^Every word from all your topics \((\d+)\)\. Open a topic to add words\.$/,m=>`来自所有主题的全部单词（${m[1]}）。打开某个主题即可添加单词。`],
+[/^That is (\d+) separate files\. Tap Download again to continue\.$/,m=>`这将是 ${m[1]} 个单独的文件。再点一次“下载”继续。`],
+[/^Saving (\d+) of (\d+)…$/,m=>`正在保存 ${m[1]} / ${m[2]}…`],
+[/^Saved (\d+) cards?\.$/,m=>`已保存 ${m[1]} 张卡片。`],
+[/^(\d+) selected$/,m=>`已选 ${m[1]} 张`],
+[/^Download (\d+) cards?$/,m=>`下载 ${m[1]} 张卡片`],
+[/^"(.+)" and its (\d+) word\(s\) will be removed\.$/,m=>`“${m[1]}”及其 ${m[2]} 个单词将被删除。`],
+[/^Options for (.+)$/,m=>`${m[1]} 的选项`],
+[/^(Chinese|Pinyin|English) for (.+)$/,m=>`${ZH[m[1]]}：${m[2]}`],
+[/^Upload a picture for (.+)$/,m=>`为 ${m[1]} 上传图片`],[/^Picture of (.+)$/,m=>`${m[1]} 的图片`],
+[/^Delete (.+)$/,m=>`删除 ${m[1]}`],[/^Hear (.+)$/,m=>`听 ${m[1]}`],[/^Mark (.+) as mastered$/,m=>`把 ${m[1]} 标为已掌握`],
+[/^Flashcard for (.+)\. Press Space to flip, left or right arrow to mark it\.$/,m=>`${m[1]} 的闪卡。按空格翻面，按左右方向键标记。`],
+[/^Mastered (\d+) · Need review (\d+)$/,m=>`已掌握 ${m[1]} · 需复习 ${m[2]}`],
+[/^(.+) \(opens in a new tab\)$/,m=>`${m[1]}（在新标签页打开）`],
+[/^Email Iffah$/,()=>'给 Iffah 发邮件']
+];
+const T=s=>{if(LANG!=='zh'||typeof s!=='string')return s;if(Object.prototype.hasOwnProperty.call(ZH,s))return ZH[s];for(const [r,f] of ZP){const m=r.exec(s);if(m)return f(m)}return s};
+const ZHP=[ // long paragraphs matched by their first words (P, LI, LABEL)
+['Your words stay on your device.','<b>你的单词留在你的设备上。</b>主题、卡片、你上传的图片、复习标记以及浅色或深色的选择都保存在浏览器的本地存储中，我不会收到这些数据。清除浏览器数据会删除它们，所以请用“备份我的单词”留一份副本。'],
+['Services the page loads.','<b>页面加载的服务。</b>字体来自 Google Fonts，拼音库来自 jsDelivr，所以和任何网站一样，这些服务可以看到你的 IP 地址。图片会根据英文单词在维基百科查找，并从维基媒体显示。'],
+['Hosting.','<b>托管。</b>本网站托管在 GitHub Pages 上，它可能会保留标准的服务器日志。'],
+['Recallio is a free personal project.','Recallio 是一个免费的个人项目，按“现状”提供，不保证始终可用或没有错误。'],
+['Vocabulary, pinyin and pictures are added automatically','词汇、拼音和图片都是自动添加的，可能有误。请对你依赖的内容再次核对。'],
+['Pictures come from Wikipedia and Wikimedia','图片来自维基百科和维基媒体，仍受其各自许可协议约束。下载的卡片仅供个人学习使用；如果分享，请注明原图来源。'],
+['You keep ownership of the words','你保留自己添加的单词和图片的所有权。请只上传你有权使用的图片。'],
+['Your data lives in your browser.','你的数据保存在你的浏览器中，请自行备份。数据丢失我不承担责任。'],
+['I may change or remove features','我可能随时更改或移除功能。'],
+['Your first ','你的前 <span id="ctaCount">692</span> 个单词正在等你。']
+];
+let I18N_UNDO=[];
+function applyStatic(){
+  for(const f of I18N_UNDO)f();I18N_UNDO=[];
+  document.documentElement.lang=LANG==='zh'?'zh-Hans':'en';
+  document.title='Recallio';
+  if(LANG!=='zh')return;
+  const SKIP=new Set(['SCRIPT','STYLE','svg','SVG','TEXTAREA']);
+  const SKIPID=['grid','study','topics','reviewList','demo','steps','feats','story','status','contactStatus','dlgHead','dlgText','dlgOk','title','pickCount','pickGo','langwrap'];
+  const walk=e=>{
+    if(SKIP.has(e.tagName)||SKIPID.includes(e.id))return;
+    for(const a of ['aria-label','title','placeholder']){const v=e.getAttribute&&e.getAttribute(a);if(v&&ZH[v]!==undefined&&!e.closest('#grid,#study')){e.setAttribute(a,ZH[v]);I18N_UNDO.push(()=>e.setAttribute(a,v))}}
+    const key=e.textContent.trim().replace(/\s+/g,' ');
+    let zh=ZH[key],hit=false;
+    if(key&&zh===undefined&&['P','LI','LABEL'].includes(e.tagName)){const z=ZHP.find(([p])=>key.startsWith(p));if(z)zh=z[1]}
+    if(key&&zh!==undefined){
+      if(!e.children.length){const o=e.textContent;e.textContent=zh;I18N_UNDO.push(()=>{e.textContent=o})}
+      else if(zh.includes('<')){const o=e.innerHTML;e.innerHTML=zh;I18N_UNDO.push(()=>{e.innerHTML=o})}
+      else{const tn=[...e.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());if(tn){const o=tn.nodeValue;tn.nodeValue=zh;I18N_UNDO.push(()=>{tn.nodeValue=o})}else return}
+      hit=true;
+    }
+    if(!hit)for(const c of [...e.children])walk(c);
+  };
+  walk(document.querySelector('main'));document.querySelectorAll('dialog').forEach(walk);
+}
+
+const el=(tag,props={},...kids)=>{
+  if(LANG==='zh'){props={...props};for(const k of ['textContent','ariaLabel','placeholder','title'])if(typeof props[k]==='string')props[k]=T(props[k]);kids=kids.map(T)}
+  const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+const raw=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;return n};
+
 
 const picture=c=>c.img?el('img',{src:c.img,alt:'',loading:'lazy'}):'No picture yet';
 const inClaude=!!window.claude?.use;
@@ -557,15 +695,15 @@ let rank=null; // shuffled display order (kept until reload or 'Original order')
 function render(){
   const d=deck();
   topics();
-  $('title').textContent=d.all?'All cards':d.title;
+  $('title').textContent=d.all?T('All cards'):d.title;
   $('hero').hidden=!d.all;
   if(d.all){$('sWords').textContent=d.cards.length;$('sTopics').textContent=S.decks.length;$('sReview').textContent=d.cards.filter(c=>c.review).length}
   $('addCards').hidden=!!d.all;
   document.body.classList.toggle('selecting',selecting);$('png').hidden=selecting;
-  $('search').placeholder=d.all?'Search all topics: Chinese, pinyin or English':'Search Chinese, pinyin or English';
-  $('search').setAttribute('aria-label',d.all?'Search all topics':'Search this topic');
-  $('hint').textContent=d.all?`Every word from all your topics (${d.cards.length}). Open a topic to add words.`:d.nopic?'This topic is mostly abstract words, so pictures are not added automatically. Press Edit, then tap a picture box to upload your own.':'Pictures are added from the English word. Press Edit to change words or upload your own picture.';
-  $('edit').textContent=editing?'Done editing':'Edit';$('done').hidden=!editing;
+  $('search').placeholder=T(d.all?'Search all topics: Chinese, pinyin or English':'Search Chinese, pinyin or English');
+  $('search').setAttribute('aria-label',T(d.all?'Search all topics':'Search this topic'));
+  $('hint').textContent=T(d.all?`Every word from all your topics (${d.cards.length}). Open a topic to add words.`:d.nopic?'This topic is mostly abstract words, so pictures are not added automatically. Press Edit, then tap a picture box to upload your own.':'Pictures are added from the English word. Press Edit to change words or upload your own picture.');
+  $('edit').textContent=T(editing?'Done editing':'Edit');$('done').hidden=!editing;
   const table=S.view==='table';
   $('view').setAttribute('aria-checked',table);
   const parts=c=>{
@@ -591,7 +729,7 @@ function render(){
   if(rank)list=[...list].sort((a,b)=>(rank.get(a)??0)-(rank.get(b)??0));
   shownList=list;$('unshuffle').hidden=!rank;
   $('noMatch').hidden=!q||list.length>0;
-  $('noMatch').textContent=d.all?'No words match your search.':'No words match your search in this topic.';
+  $('noMatch').textContent=T(d.all?'No words match your search.':'No words match your search in this topic.');
   if(table){
     $('grid').replaceChildren(el('table',{},
       el('thead',{},el('tr',{},...[...(selecting?['']:[]),'Picture','Chinese','Pinyin','English',...(d.all?['Topic']:[]),''].map(h=>el('th',{textContent:h})))),
@@ -631,8 +769,8 @@ $('addForm').onsubmit=async e=>{
 $('view').onclick=()=>{S.view=S.view==='table'?'cards':'table';save();render()};
 let editing=false,menuFor=null,dlgDone=null;
 function dialog(head,ok,{name,text},done){
-  $('dlgHead').textContent=head;$('dlgOk').textContent=ok;
-  $('dlgText').textContent=text||'';$('dlgText').hidden=!text;
+  $('dlgHead').textContent=T(head);$('dlgOk').textContent=T(ok);
+  $('dlgText').textContent=T(text||'');$('dlgText').hidden=!text;
   $('dlgName').hidden=name===undefined;$('dlgName').required=name!==undefined;$('dlgName').value=name||'';
   dlgDone=done;$('dlg').showModal();
 }
@@ -725,8 +863,8 @@ let warned=0;
 function pickBar(){
   const n=picked.size;warned=0;
   $('pickBar').hidden=!selecting;
-  $('pickCount').textContent=n?`${n} selected`:'Tap cards to select them';
-  $('pickGo').textContent=n?`Download ${n} card${n>1?'s':''}`:'Download';
+  $('pickCount').textContent=T(n?`${n} selected`:'Tap cards to select them');
+  $('pickGo').textContent=T(n?`Download ${n} card${n>1?'s':''}`:'Download');
   $('pickGo').disabled=!n;
 }
 $('png').onclick=()=>{if(!deck().cards.length){say('Add some words first.');return}editing=false;selecting=true;picked.clear();say('');render()};
@@ -765,7 +903,7 @@ const pool=()=>{
   return $('only').checked?r:deck().cards;
 };
 const focusCard=()=>$('study').querySelector('.flash')?.focus({preventScroll:true});
-function flip(){shown=!shown;turned=true;study();focusCard()}
+function flip(){shown=!shown;const c=$('study').querySelector('.flash');if(c)c.classList.toggle('flipped',shown);else study();focusCard()}
 let leaving=false;
 function mark(known){
   const c=current;if(!c||leaving)return;
@@ -829,20 +967,26 @@ function swipeable(card){
   };
   card.onpointercancel=reset;
 }
+
+// a card has two faces and turns around: English UI = picture+English in front, Chinese+pinyin behind; Chinese UI is the other way round
+function faceSet(c,pic,demoPic){
+  const P=pic||null;
+  if(LANG==='zh')return{front:[raw('div','zh',c.zh),raw('div','py',c.py)],back:[c.en?raw('b','lg',c.en):raw('div','small',T('No English meaning yet'))]};
+  const front=[];if(P)front.push(P);if(c.en)front.push(raw('b','',c.en));if(!front.length)front.push(raw('div','zh',c.zh));
+  return{front,back:[raw('div','zh',c.zh),raw('div','py',c.py)]};
+}
+function flashCard({front,back},{cls='',attrs={},tipF='Press [Space] or click to flip & see answer',tipB='Press [Space] or click to flip back',flipped=shown}){
+  const face=(k,nodes,tip)=>el('div',{className:'face '+k},...nodes,el('p',{className:'tip',textContent:tip}));
+  return el('div',{className:'flash '+cls+(flipped?' flipped':''),tabIndex:0,...attrs},
+    el('span',{className:'stamp yes',textContent:'Mastered'}),el('span',{className:'stamp no',textContent:'Need review'}),
+    el('div',{className:'fl-in'},face('front',front,tipF),face('back',back,tipB)));
+}
 function study(){
   const box=$('study'),cards=pool();
   if(!cards.includes(current)){current=draw();shown=false}
   reviewList();
   if(!current){box.replaceChildren(el('p',{textContent:'This topic has no words yet.'}));return}
-  const c=current,mode=$('prompt').value;
-  const pic=el('div',{className:'big'},picture(c)),zh=el('div',{className:'zh',textContent:c.zh}),py=el('div',{textContent:c.py}),en=el('b',{textContent:c.en});
-  pic.hidden=!c.img;pic.classList.toggle('ghosted',!shown&&mode!=='pic');
-  zh.classList.toggle('ghosted',!shown&&mode!=='zh'&&!(mode==='pic'&&!c.img&&!c.en));
-  py.classList.toggle('ghosted',!shown);en.classList.toggle('ghosted',!shown&&mode!=='pic');
-  const card=el('div',{className:'flash'+(shown?' flipped':'')+(turned?' turn':''),tabIndex:0},
-    el('span',{className:'stamp yes',textContent:'Mastered'}),el('span',{className:'stamp no',textContent:'Need review'}),
-    pic,en,zh,py,
-    el('p',{className:'tip',textContent:shown?'Press [Space] or click to flip back':'Press [Space] or click to flip & see answer'}));
+  const c=current,card=flashCard(faceSet(c,c.img?el('div',{className:'big'},picture(c)):null),{});
   turned=false;
   swipeable(card);
   const extra=[];
@@ -852,7 +996,6 @@ function study(){
     el('p',{className:'small',textContent:'Swipe left for "Need review", right for "Mastered", or use the arrow keys.'}),
     el('div',{className:'row'},...extra));
 }
-$('prompt').onchange=()=>{shown=false;study()};
 $('only').onchange=()=>{bag=[];current=null;study()};
 $('search').oninput=()=>render();
 document.addEventListener('keydown',e=>{
@@ -888,7 +1031,7 @@ const ICON={
   Behance:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg>',
   Email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>'};
 const LINKS=[['GitHub','https://github.com/iffhrzl'],['LinkedIn','https://linkedin.com/in/iffahrezali'],['Behance','https://behance.net/iffahrezali'],['Email','mailto:iffahrezali841@gmail.com']];
-for(const id of ['aboutLinks','footLinks'])$(id).replaceChildren(...LINKS.map(([t,h])=>el('a',{innerHTML:(id==='aboutLinks'?ICON[t]:'')+'<span>'+t+'</span>',href:h,...(h.startsWith('http')?{target:'_blank',rel:'noopener'}:{}),ariaLabel:t==='Email'?'Email Iffah':t+' (opens in a new tab)'})));
+const buildLinks=()=>{for(const id of ['aboutLinks','footLinks'])$(id).replaceChildren(...LINKS.map(([t,h])=>el('a',{innerHTML:(id==='aboutLinks'?ICON[t]:'')+'<span>'+t+'</span>',href:h,...(h.startsWith('http')?{target:'_blank',rel:'noopener'}:{}),ariaLabel:t==='Email'?'Email Iffah':t+' (opens in a new tab)'})));};buildLinks();
 for(const id of ['fCards','navCards'])$(id).onclick=e=>{e.preventDefault();openDeck('all');go('cards')};
 for(const id of ['fRevise','navRevise'])$(id).onclick=e=>{e.preventDefault();go('revise')};
 const MAIL='iffahrezali841@gmail.com';
@@ -896,16 +1039,16 @@ $('contactForm').onsubmit=async e=>{
   e.preventDefault();
   const f=e.target,st=$('contactStatus'),btn=$('sendBtn'),d=Object.fromEntries(new FormData(f));
   if(d._honey)return;
-  btn.disabled=true;st.replaceChildren('Sending…');
+  btn.disabled=true;st.replaceChildren(T('Sending…'));
   try{
     const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({name:d.name,email:d.email,message:d.message,_replyto:d.email,_subject:'Recallio message from '+d.name,_template:'table',_captcha:'false'})});
     const j=await r.json();
     if(!r.ok||String(j.success)!=='true')throw new Error('failed');
-    f.reset();st.replaceChildren('Thank you! Your message was sent.');
+    f.reset();st.replaceChildren(T('Thank you! Your message was sent.'));
   }catch(x){
     const href='mailto:'+MAIL+'?subject='+encodeURIComponent('Recallio message from '+d.name)+'&body='+encodeURIComponent(d.message+'\n\n'+d.name+' <'+d.email+'>');
-    st.replaceChildren('Sorry, that did not send. ',el('a',{href,textContent:'Email me directly instead'}),'.');
+    st.replaceChildren(T('Sorry, that did not send. '),el('a',{href,textContent:'Email me directly instead'}),LANG==='zh'?'':'.');
   }
   btn.disabled=false;
 };
@@ -916,7 +1059,7 @@ function setTheme(t,keep){
   document.documentElement.dataset.theme=t;
   if(!keep)try{localStorage.setItem('picture-words-theme',t)}catch(e){}
   $('theme').innerHTML=t==='dark'?SUN:MOON;
-  $('theme').setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
+  $('theme').setAttribute('aria-label',T(t==='dark'?'Switch to light mode':'Switch to dark mode'));
   document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0B0B0B':'#F4F4F4';
 }
 $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
@@ -960,12 +1103,9 @@ function buildDemo(){
   };
   function show(keepFocus){
     const c=order[i],had=keepFocus&&document.activeElement?.classList?.contains('demo-card');
-    const yesS=el('span',{className:'stamp yes',textContent:'Mastered'}),noS=el('span',{className:'stamp no',textContent:'Need review'});
-    const zh=el('div',{className:'zh'+(shown?'':' ghosted'),textContent:c.zh}),py=el('div',{className:shown?'':'ghosted',textContent:c.py});
-    const card=el('div',{className:'flash demo-card'+(shown?' flipped':''),tabIndex:0,role:'button',ariaLabel:'Flashcard for '+c.en+'. Press Space to flip, left or right arrow to mark it.'},
-      yesS,noS,el('div',{className:'big',innerHTML:demoPic(c)}),el('b',{textContent:c.en}),zh,py,
-      el('p',{className:'tip',textContent:shown?'Swipe right if you know it, left if not':'Tap or press [Space] to flip'}));
-    const flip=()=>{shown=!shown;show(true)};
+    const card=flashCard(faceSet(c,el('div',{className:'big',innerHTML:demoPic(c)})),{cls:'demo-card',flipped:shown,tipF:'Tap or press [Space] to flip',tipB:'Swipe right if you know it, left if not',attrs:{role:'button',ariaLabel:T('Flashcard for '+c.en+'. Press Space to flip, left or right arrow to mark it.')}});
+    const yesS=card.querySelector('.stamp.yes'),noS=card.querySelector('.stamp.no');
+    const flip=()=>{shown=!shown;card.classList.toggle('flipped',shown)};
     let x0=null,y0=0,dx=0,moved=false;
     const reset=()=>{x0=null;card.style.transform='';yesS.style.opacity=noS.style.opacity=0};
     card.onpointerdown=e=>{if(busy)return;x0=e.clientX;y0=e.clientY;dx=0;moved=false;card.setPointerCapture(e.pointerId)};
@@ -976,7 +1116,7 @@ function buildDemo(){
     card.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}else if(e.key==='ArrowRight'){e.preventDefault();mark(true,card)}else if(e.key==='ArrowLeft'){e.preventDefault();mark(false,card)}};
     const row=el('div',{className:'row'},el('button',{className:'no',textContent:'← Need review',onclick:()=>mark(false,card)}),el('button',{className:'yes',textContent:'Mastered →',onclick:()=>mark(true,card)}));
     slot.replaceChildren(card,row);
-    tally.textContent=`Mastered ${yes} · Need review ${no}`;
+    tally.textContent=T(`Mastered ${yes} · Need review ${no}`);
     if(had)card.focus({preventScroll:true});
   }
   box.replaceChildren(hint,slot,tally);show(false);
@@ -1002,12 +1142,12 @@ function buildLanding(){
     ['paste','Paste your words','Type or paste Chinese words, one per line. Add the English if you like.'],
     ['pics','Pictures appear','Pinyin and a picture are added for every word. No hunting for images.'],
     ['swipe','Revise by swiping','Flip the card, then swipe right if you know it and left if you do not.']
-  ].map(([k,t,d])=>el('div',{className:'step',innerHTML:art(k)+`<h4>${t}</h4><p>${d}</p>`})));
+  ].map(([k,t,d])=>el('div',{className:'step',innerHTML:art(k)+`<h4>${T(t)}</h4><p>${T(d)}</p>`})));
   $('feats').replaceChildren(...[
     [fi('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>'),'Cards or table','See your words as picture cards, or switch to a table to edit them quickly.'],
     [fi('<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>'),'Flip and swipe','Revise with flashcards. Words you miss come back sooner.'],
     [fi('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'),'Download cards','Save any cards as PNG images to print or share.']
-  ].map(([ic,t,d])=>el('div',{className:'feat',innerHTML:`<div class="fi">${ic}</div><h4>${t}</h4><p>${d}</p>`})));
+  ].map(([ic,t,d])=>el('div',{className:'feat',innerHTML:`<div class="fi">${ic}</div><h4>${T(t)}</h4><p>${T(d)}</p>`})));
   const V=window.VOCAB||[];
   const words=V.reduce((n,t)=>n+t.words.length,0);
   $('nWords').dataset.n=words;$('nTopics').dataset.n=V.length;
@@ -1022,7 +1162,7 @@ function buildLanding(){
   $('story').replaceChildren(...[
     ['proud','Elephants never forget.'],['forgot','But Allo forgot how to say airport in Mandarin.'],
     ['pair','So Allo paired every word with a picture.'],['happy','Now Allo remembers it all. Your turn!']
-  ].map(([k,t])=>el('div',{className:'panel2',innerHTML:art(k)+`<p>${t}</p>`})));
+  ].map(([k,t])=>el('div',{className:'panel2',innerHTML:art(k)+`<p>${T(t)}</p>`})));
   $('ctaArt').innerHTML=art('cta');
   const start=()=>{openDeck('all');go('cards')};
   $('lStart').onclick=$('lStart2').onclick=start;
@@ -1039,6 +1179,24 @@ $('tabCards').onclick=()=>go('cards');
 $('tabRevise').onclick=()=>go('revise');
 render();
 fill();
+
+function setLang(l,keep){
+  LANG=l==='zh'?'zh':'en';
+  if(!keep)try{localStorage.setItem('recallio-lang',LANG)}catch(e){}
+  $('langLabel').textContent=LANG==='zh'?'中文':'English';
+  $('lang').setAttribute('aria-label',T('Language'));
+  document.querySelectorAll('#langMenu [data-lang]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.lang===LANG)));
+  applyStatic();buildLinks();buildLanding();setTheme(document.documentElement.dataset.theme,true);
+  $('contactStatus').textContent='';
+  render();
+}
+{const m=$('langMenu'),b=$('lang');
+ const open=v=>{m.hidden=!v;b.setAttribute('aria-expanded',String(v))};
+ b.onclick=()=>open(m.hidden);
+ m.addEventListener('click',e=>{const x=e.target.closest('[data-lang]');if(x){open(false);setLang(x.dataset.lang)}});
+ document.addEventListener('click',e=>{if(!m.hidden&&!$('langwrap').contains(e.target))open(false)});
+ $('langwrap').addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);b.focus()}});}
+if(LANG==='zh')setLang('zh',true);
 </script>
 </body>
 </html>
