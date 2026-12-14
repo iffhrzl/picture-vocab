@@ -43,7 +43,15 @@ header .brand{justify-self:center}
 .hnav a{font-weight:700;color:var(--mute);text-decoration:none;padding:8px 14px;border-radius:10px}
 .hnav a:hover,.hnav a[aria-current=page]{color:var(--ink)}
 .hnav a[aria-current=page]{background:var(--hov)}
-@media(max-width:700px){header{grid-template-columns:1fr 1fr;gap:8px 6px;grid-template-areas:'b b' 'l r'}header .brand{grid-area:b}.hnav.hl{grid-area:l}.hnav.hr{grid-area:r}.hnav a{padding:8px 10px}}
+.burger{display:none;justify-self:end}
+.mnav{display:none}
+@media(max-width:700px){header{grid-template-columns:1fr auto;padding-bottom:10px}header .brand{justify-self:start}.hnav{display:none}.burger{display:inline-flex}
+.mnav:not([hidden]){display:flex;flex-direction:column;position:fixed;inset:0;z-index:60;background:var(--bg);padding:18px 20px;overflow:auto;animation:mnavIn .25s ease-out}
+.mnav .mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.mnav .mlinks{display:flex;flex-direction:column}
+.mnav .mlinks a{font:700 38px/1.1 'Bricolage Grotesque',sans-serif;color:var(--ink);text-decoration:none;padding:18px 0;border-bottom:1px solid var(--div)}
+.mnav .mlinks a[aria-current=page]{color:var(--p)}}
+@keyframes mnavIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 a{color:var(--link)}
 .layout{display:flex;gap:22px;align-items:flex-start}
 aside{width:250px;flex:none;position:sticky;top:14px;max-height:calc(100vh - 28px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
@@ -169,6 +177,7 @@ footer a:hover,.social a:hover{color:var(--ink);text-decoration:underline}
 .social a{display:inline-flex;align-items:center;gap:8px}
 .social svg{width:18px;height:18px;flex:none}
 article .social a{color:var(--link)}
+#aboutLinks{flex-direction:column;align-items:flex-start;gap:12px}
 .copy{margin:14px 0 0}
 .fbottom{flex-wrap:wrap}.fright{flex:none;display:flex;align-items:center;gap:10px}.langwrap{position:relative}.langbtn{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 14px}.langbtn svg{width:18px;height:18px}.langbtn .chev{width:14px;height:14px;opacity:.7}.pop.up{top:auto;bottom:calc(100% + 6px);right:0;min-width:150px}.pop [aria-checked=true]{color:var(--p);background:var(--hov)}
 button.icon{border:0;background:none;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;color:var(--mute);border-radius:50%}
@@ -207,7 +216,7 @@ footer a.fbrand:hover{text-decoration:none}
 .social.stack{flex-direction:column;align-items:flex-start;gap:8px}
 .fbottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
 .fbottom .copy{margin:0}
-@media(max-width:700px){.fcols{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}.fbrand{grid-column:1/-1}}
+@media(max-width:700px){.fcols{grid-template-columns:1fr;gap:22px}}
 /* landing */
 .land{max-width:1120px;margin:0 auto}
 .hero2{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:28px 0 12px}
@@ -240,7 +249,10 @@ button.lg{padding:14px 26px;font-size:16px;border-radius:14px}
 .band>h3{font-size:clamp(28px,4vw,40px);text-align:center;margin:0 0 8px}
 .band>.sub{text-align:center;color:var(--mute);margin:0 auto 32px;max-width:560px}
 .howwrap{height:300vh;position:relative}
-.howstick{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:84px minmax(0,1fr);gap:32px;align-items:center}
+.howstick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.howhead h3{font-size:clamp(28px,4vw,40px);text-align:center;margin:0 0 8px}
+.howhead .sub{text-align:center;color:var(--mute);margin:0 auto;max-width:560px}
+.howbody{display:grid;grid-template-columns:84px minmax(0,1fr);gap:32px;align-items:center}
 .hownums{display:flex;flex-direction:column;align-items:center;gap:0;position:relative}
 .hownums button{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;padding:0;font:700 22px 'Bricolage Grotesque',sans-serif;background:var(--panel);border:2px solid var(--line);color:var(--mute);transition:background .3s,color .3s,border-color .3s,transform .3s}
 .hownums button+button{margin-top:34px}
@@ -284,7 +296,7 @@ button.lg{padding:14px 26px;font-size:16px;border-radius:14px}
 .a-line{fill:none;stroke:var(--p);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .a-yes{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .a-no{fill:none;stroke:var(--amber);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:900px){.howwrap{height:260vh}.howstick{grid-template-columns:1fr;gap:18px;align-content:center}.hownums{flex-direction:row;justify-content:center}.hownums button{width:46px;height:46px;font-size:18px}.hownums button+button{margin:0 0 0 30px}.hownums button+button::before{left:auto;right:100%;bottom:auto;top:50%;width:30px;height:2px;margin:-1px 0 0}.step{grid-template-columns:1fr;gap:12px;padding:22px;text-align:center}.step .st{text-align:center}.step .art{max-width:210px}.hero2{grid-template-columns:1fr;gap:28px}.story{grid-template-columns:repeat(2,1fr)}.numbers{gap:12px}.land h2.big{text-align:center}.hcopy{text-align:center}.lead{margin-left:auto;margin-right:auto}.cta-row{justify-content:center}.band{margin-top:64px}}
+@media(max-width:900px){.howwrap{height:260vh}.howstick{gap:18px}.howhead h3{font-size:28px}.howbody{grid-template-columns:48px minmax(0,1fr);gap:12px}.hownums button{width:44px;height:44px;font-size:18px}.hownums button+button{margin-top:18px}.hownums button+button::before{display:none}.step{grid-template-columns:1fr;gap:12px;padding:20px 16px;text-align:center}.step .st{text-align:center}.step .art{max-width:190px}.hero2{grid-template-columns:1fr;gap:28px}.story{grid-template-columns:repeat(2,1fr)}.numbers{gap:12px}.land h2.big{text-align:center}.hcopy{text-align:center}.lead{margin-left:auto;margin-right:auto}.cta-row{justify-content:center}.band{margin-top:64px}}
 @media(max-width:480px){.story{grid-template-columns:1fr}}
 button.ghost{border-color:transparent;background:none}
 button.ghost:hover:not(:disabled){background:var(--hov);border-color:transparent}
@@ -298,6 +310,11 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;background-ima
   <div class="hnav hl"><a id="navCards" href="#cards">Cards</a><a id="navRevise" href="#revise">Revise</a></div>
   <a id="home" class="brand" href="#home" aria-label="Recallio, go to the home page"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="11" cy="27" rx="10.5" ry="15" fill="#EA580C"/><ellipse cx="53" cy="27" rx="10.5" ry="15" fill="#EA580C"/><ellipse cx="12" cy="28" rx="6" ry="10" fill="#FDBA74"/><ellipse cx="52" cy="28" rx="6" ry="10" fill="#FDBA74"/><ellipse cx="32" cy="29" rx="19" ry="20" fill="#F97316"/><path d="M32 33v15c0 6 3 9 8 9 3 0 5-2 5-4.5" fill="none" stroke="#F97316" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 47.5h8M28.5 52h7.5" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23" cy="36" r="3.4" fill="#FB923C"/><circle cx="41" cy="36" r="3.4" fill="#FB923C"/><circle cx="24.5" cy="27" r="3" fill="#1A1A1A"/><circle cx="39.5" cy="27" r="3" fill="#1A1A1A"/><circle cx="25.4" cy="26" r="1" fill="#fff"/><circle cx="40.4" cy="26" r="1" fill="#fff"/></svg></span><h1 class="wordmark">Recallio</h1></a>
   <div class="hnav hr"><a id="aboutLink" href="#about">About</a><a id="contactLink" href="#contact">Contact</a></div>
+  <button id="burger" class="icon burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="mtop"><a class="brand" id="mHome" href="#home" aria-label="Recallio, go to the home page"><span class="mark" id="mMark"></span><span class="wordmark">Recallio</span></a><button id="mclose" class="icon" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <nav class="mlinks" aria-label="Menu"><a href="#cards" data-t="navCards">Cards</a><a href="#revise" data-t="navRevise">Revise</a><a href="#about" data-t="about">About</a><a href="#contact" data-t="contact">Contact</a></nav>
+  </div>
 </header>
 
 <article id="aboutView" hidden>
@@ -361,9 +378,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;background-ima
     <div class="demo" id="demo" aria-label="Try a sample flashcard"></div>
   </div>
   <section class="band" id="how" aria-labelledby="howT">
-    <h3 id="howT">How it works</h3>
-    <p class="sub">From a plain list of words to a deck you can revise in seconds.</p>
-    <div class="howwrap" id="howwrap"><div class="howstick"><div class="hownums" id="hownums" role="group" aria-label="Steps"></div><div class="steps" id="steps"></div></div></div>
+    <div class="howwrap" id="howwrap"><div class="howstick"><div class="howhead"><h3 id="howT">How it works</h3><p class="sub">From a plain list of words to a deck you can revise in seconds.</p></div><div class="howbody"><div class="hownums" id="hownums" role="group" aria-label="Steps"></div><div class="steps" id="steps"></div></div></div></div>
   </section>
   <section class="band" aria-labelledby="featT">
     <h3 id="featT">Made for remembering</h3>
@@ -591,7 +606,7 @@ const ZH={
 'Swipe left for "Need review", right for "Mastered", or use the arrow keys.':'向左滑为“需复习”，向右滑为“已掌握”，也可以使用方向键。',
 'Tap or press [Space] to flip':'点按或按 [空格] 翻面','Press [Space] or click to flip':'点按或按 [空格] 翻面','Swipe right if you know it, left if not':'认识就向右滑，不认识向左滑',
 'Press [Space] or click to flip back':'点按或按 [空格] 翻回','No English meaning yet':'暂无英文释义',
-'Play':'播放','Step':'步骤','Steps':'步骤','Press [Space] or click to flip & see answer':'点按或按 [空格] 翻面查看答案'
+'Play':'播放','Open menu':'打开菜单','Close menu':'关闭菜单','Menu':'菜单','Step':'步骤','Steps':'步骤','Press [Space] or click to flip & see answer':'点按或按 [空格] 翻面查看答案'
 };
 const ZP=[
 [/^Finding a picture for (.+)…$/,m=>`正在为“${m[1]}”寻找图片…`],
@@ -1244,6 +1259,16 @@ function setLang(l,keep){
  document.addEventListener('click',e=>{if(!m.hidden&&!$('langwrap').contains(e.target))open(false)});
  $('langwrap').addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);b.focus()}});}
 if(LANG==='zh')setLang('zh',true);
+
+{const m=$('mnav'),bu=$('burger');
+ $('mMark').innerHTML=$('home').querySelector('.mark').innerHTML;
+ const set=v=>{m.hidden=!v;bu.setAttribute('aria-expanded',String(v));document.body.style.overflow=v?'hidden':'';
+   if(v){const h=location.hash.slice(1);m.querySelectorAll('.mlinks a').forEach(a=>{const on=a.getAttribute('href').slice(1)===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$('mclose').focus()}else if(document.activeElement&&m.contains(document.activeElement))bu.focus()};
+ bu.onclick=()=>set(true);$('mclose').onclick=()=>set(false);
+ $('mHome').onclick=e=>{e.preventDefault();set(false);go('home')};
+ m.querySelectorAll('.mlinks a').forEach(a=>a.onclick=e=>{e.preventDefault();set(false);const t=a.dataset.t;if(t==='navCards'||t==='navRevise')$(t).click();else go(a.getAttribute('href').slice(1))});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)set(false)});
+ matchMedia('(min-width:701px)').addEventListener('change',e=>{if(e.matches&&!m.hidden)set(false)});}
 </script>
 </body>
 </html>
