@@ -121,7 +121,7 @@ td .pic{width:76px;height:58px;border-radius:8px}
 td .tools{gap:4px;white-space:nowrap;margin:0}
 .revise{display:flex;gap:18px;align-items:flex-start}
 .stage{flex:1;min-width:0;max-width:506px;margin:0 auto;text-align:center;overflow-x:clip;padding:8px 22px 6px}
-.flash{position:relative;border:1px solid var(--line);border-radius:26px;padding:22px;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:linear-gradient(170deg,var(--panel2),var(--panel));margin-bottom:26px;box-shadow:0 12px 24px var(--sh),0 14px 0 -6px var(--edge),0 15px 0 -6px var(--line)}
+.flash{position:relative;border:1px solid var(--line);border-radius:26px;padding:22px;height:440px;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:linear-gradient(170deg,var(--panel2),var(--panel));margin-bottom:26px;box-shadow:0 12px 24px var(--sh),0 14px 0 -6px var(--edge),0 15px 0 -6px var(--line)}
 .flash img{pointer-events:none}
 .flash .big{width:100%;height:200px;background:var(--tile);border-radius:16px;padding:8px;color:#555;display:flex;align-items:center;justify-content:center;font-size:15px}
 .flash .zh{font:700 46px 'Noto Sans SC',sans-serif;margin:6px 0}
@@ -214,7 +214,7 @@ button.lg{padding:14px 26px;font-size:16px;border-radius:14px}
 .demo .hint{align-self:flex-start;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--mute);margin:0 0 8px}
 .demo .hint .mark{width:40px;height:40px}
 .demo .bubble{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px 12px;font-size:14px}
-.demo .flash{width:100%;min-height:340px}
+.demo .flash{width:100%;height:400px}
 .demo .flash .big{height:170px}
 .big svg{width:100%;height:100%;display:block}
 .demo .row{width:100%;margin-top:26px}
@@ -235,9 +235,9 @@ button.lg{padding:14px 26px;font-size:16px;border-radius:14px}
 .feat .fi svg{width:24px;height:24px}
 .feat h4{margin:0 0 4px;font:700 18px 'Bricolage Grotesque',sans-serif}
 .feat p{margin:0;color:var(--mute);font-size:14.5px}
-.numbers{margin:84px 0 0;display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(135deg,var(--p),var(--p2));color:var(--onp);border-radius:24px;padding:34px 20px;text-align:center}
-.numbers b{display:block;font:700 clamp(40px,6vw,64px)/1 'Bricolage Grotesque',sans-serif}
-.numbers span{display:block;font-weight:700;margin-top:6px}
+.numbers{margin:84px auto 0;max-width:640px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:30px 12px;text-align:center;border-top:1px solid var(--div);border-bottom:1px solid var(--div)}
+.numbers b{display:block;color:var(--p);font:700 clamp(44px,7vw,72px)/1 'Bricolage Grotesque',sans-serif;font-variant-numeric:tabular-nums}
+.numbers span{display:block;font-weight:700;margin-top:8px;color:var(--soft)}
 .numbers+.small{text-align:center;margin:10px 0 0}
 .story{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .panel2{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:12px 12px 18px;text-align:center}
@@ -256,8 +256,12 @@ button.lg{padding:14px 26px;font-size:16px;border-radius:14px}
 .a-line{fill:none;stroke:var(--p);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .a-yes{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .a-no{fill:none;stroke:var(--amber);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:900px){.hero2{grid-template-columns:1fr;gap:28px}.steps{grid-template-columns:1fr}.story{grid-template-columns:repeat(2,1fr)}.numbers{grid-template-columns:1fr;gap:22px}.land h2.big{text-align:center}.hcopy{text-align:center}.lead{margin-left:auto;margin-right:auto}.cta-row{justify-content:center}.band{margin-top:64px}}
+@media(max-width:900px){.hero2{grid-template-columns:1fr;gap:28px}.steps{grid-template-columns:1fr}.story{grid-template-columns:repeat(2,1fr)}.numbers{gap:12px}.land h2.big{text-align:center}.hcopy{text-align:center}.lead{margin-left:auto;margin-right:auto}.cta-row{justify-content:center}.band{margin-top:64px}}
 @media(max-width:480px){.story{grid-template-columns:1fr}}
+button.ghost{border-color:transparent;background:none}
+button.ghost:hover:not(:disabled){background:var(--hov);border-color:transparent}
+select{-webkit-appearance:none;appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px;cursor:pointer}
+.ghosted{visibility:hidden}
 </style>
 </head>
 <body>
@@ -340,9 +344,8 @@ button.lg{padding:14px 26px;font-size:16px;border-radius:14px}
     <div class="feats" id="feats"></div>
   </section>
   <section class="numbers" aria-label="Recallio in numbers">
-    <div><b id="nWords">0</b><span>starter words</span></div>
-    <div><b id="nTopics">0</b><span>topics</span></div>
-    <div><b>0</b><span>accounts needed</span></div>
+    <div><b id="nWords" data-n="0">0</b><span>starter words</span></div>
+    <div><b id="nTopics" data-n="0">0</b><span>topics</span></div>
   </section>
   <p class="small">The starter words come from my own Mandarin pocket vocabulary slides.</p>
   <section class="band" aria-labelledby="alloT">
@@ -353,7 +356,7 @@ button.lg{padding:14px 26px;font-size:16px;border-radius:14px}
   <section class="cta">
     <div id="ctaArt"></div>
     <h3>Ready to recall?</h3>
-    <p>Your first 692 words are waiting.</p>
+    <p>Your first <span id="ctaCount">692</span> words are waiting.</p>
     <button class="main lg" id="lStart2">Start learning</button>
   </section>
 </section>
@@ -402,8 +405,8 @@ button.lg{padding:14px 26px;font-size:16px;border-radius:14px}
   <p id="noMatch" hidden>No words match your search in this topic.</p>
   <div id="pickBar" hidden role="region" aria-label="Download cards">
     <span class="count" id="pickCount" role="status"></span>
-    <button id="pickAll">Select all</button><button id="pickNone">Clear</button>
-    <button class="main" id="pickGo">Download</button><button id="pickCancel">Cancel</button>
+    <button id="pickCancel" class="ghost">Cancel</button><button id="pickAll">Select all</button><button id="pickNone">Clear</button>
+    <button class="main" id="pickGo">Download</button>
   </div>
   <input type="file" id="imgFile" accept="image/*" hidden>
   <input type="file" id="jsonFile" accept=".json,application/json" hidden>
@@ -833,9 +836,9 @@ function study(){
   if(!current){box.replaceChildren(el('p',{textContent:'This topic has no words yet.'}));return}
   const c=current,mode=$('prompt').value;
   const pic=el('div',{className:'big'},picture(c)),zh=el('div',{className:'zh',textContent:c.zh}),py=el('div',{textContent:c.py}),en=el('b',{textContent:c.en});
-  pic.hidden=(!shown&&mode!=='pic')||!c.img;
-  zh.hidden=!shown&&mode!=='zh'&&!(mode==='pic'&&!c.img&&!c.en);
-  py.hidden=!shown;en.hidden=!shown&&mode!=='pic';
+  pic.hidden=!c.img;pic.classList.toggle('ghosted',!shown&&mode!=='pic');
+  zh.classList.toggle('ghosted',!shown&&mode!=='zh'&&!(mode==='pic'&&!c.img&&!c.en));
+  py.classList.toggle('ghosted',!shown);en.classList.toggle('ghosted',!shown&&mode!=='pic');
   const card=el('div',{className:'flash'+(shown?' flipped':'')+(turned?' turn':''),tabIndex:0},
     el('span',{className:'stamp yes',textContent:'Mastered'}),el('span',{className:'stamp no',textContent:'Need review'}),
     pic,en,zh,py,
@@ -920,6 +923,21 @@ $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?
 setTheme(document.documentElement.dataset.theme,true);
 /* ---------- landing page ---------- */
 const ALLOI=ALLO.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+const ALLOBASE=ALLOI.slice(0,ALLOI.indexOf('<circle cx="24.5"'));
+const K='#1A1A1A',eyeO=`<circle cx="24.5" cy="27" r="3" fill="${K}"/><circle cx="39.5" cy="27" r="3" fill="${K}"/><circle cx="25.4" cy="26" r="1" fill="#fff"/><circle cx="40.4" cy="26" r="1" fill="#fff"/>`;
+const arc=x=>`<path d="M${x} 28q3.5-5 7 0" fill="none" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>`;
+const star=x=>`<path d="M${x} 21.5l1.3 4.2 4.2 1.3-4.2 1.3-1.3 4.2-1.3-4.2-4.2-1.3 4.2-1.3z" fill="${K}"/>`;
+const EYES={
+  normal:eyeO,
+  happy:arc(21)+arc(36),
+  wink:eyeO.replace(/<circle cx="39.5"[^>]*\/>/,'').replace(/<circle cx="40.4"[^>]*\/>/,'')+arc(36),
+  stars:star(24.5)+star(39.5),
+  worried:eyeO+`<path d="M20.5 21l8 2.5M43.5 21l-8 2.5" stroke="${K}" stroke-width="2.2" stroke-linecap="round"/><path d="M52 12c3 4 4.5 6.5 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2 1.5-4.5 4.5-8.5z" fill="#93C5FD"/>`,
+  think:`<circle cx="25.5" cy="25" r="3" fill="${K}"/><circle cx="40.5" cy="25" r="3" fill="${K}"/><circle cx="26.4" cy="24" r="1" fill="#fff"/><circle cx="41.4" cy="24" r="1" fill="#fff"/><path d="M35.5 18.5q4.5-3 9-.5" fill="none" stroke="${K}" stroke-width="2.2" stroke-linecap="round"/>`,
+  glasses:eyeO+`<g fill="none" stroke="#7C2D12" stroke-width="1.8"><circle cx="24.5" cy="27" r="6.2"/><circle cx="39.5" cy="27" r="6.2"/><path d="M30.7 26.5h2.6"/></g>`
+};
+const allo=v=>ALLOBASE+(EYES[v]||EYES.normal);
+const alloSvg=v=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">${allo(v)}</svg>`;
 const DEMO=[
  {en:'hotel',zh:'酒店',py:'jiǔ diàn',art:'<rect x="62" y="22" width="76" height="98" rx="6" fill="#FDBA74"/><rect x="62" y="22" width="76" height="16" rx="6" fill="#F97316"/><text x="100" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="sans-serif">HOTEL</text><g fill="#fff"><rect x="72" y="48" width="14" height="14" rx="2"/><rect x="93" y="48" width="14" height="14" rx="2"/><rect x="114" y="48" width="14" height="14" rx="2"/><rect x="72" y="70" width="14" height="14" rx="2"/><rect x="93" y="70" width="14" height="14" rx="2"/><rect x="114" y="70" width="14" height="14" rx="2"/></g><rect x="90" y="94" width="20" height="26" rx="3" fill="#EA580C"/><rect x="30" y="120" width="140" height="6" rx="3" fill="#D4D4D4"/>'},
  {en:'subway',zh:'地铁',py:'dì tiě',art:'<rect x="55" y="22" width="90" height="84" rx="18" fill="#F97316"/><rect x="66" y="34" width="68" height="34" rx="8" fill="#fff"/><rect x="66" y="76" width="68" height="6" rx="3" fill="#EA580C"/><circle cx="76" cy="92" r="6" fill="#FDE68A"/><circle cx="124" cy="92" r="6" fill="#FDE68A"/><path d="M62 106L50 124M138 106L150 124" stroke="#9CA3AF" stroke-width="5" stroke-linecap="round"/><rect x="30" y="124" width="140" height="5" rx="2.5" fill="#D4D4D4"/>'},
@@ -932,7 +950,7 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ra
 
 function buildDemo(){
   const box=$('demo');let order=shuf(DEMO),i=0,shown=false,busy=false,yes=0,no=0;
-  const hint=el('div',{className:'hint'},el('span',{className:'mark',innerHTML:ALLO}),el('span',{className:'bubble',textContent:'Try me! Tap the card, then swipe it.'}));
+  const hint=el('div',{className:'hint'},el('span',{className:'mark',innerHTML:alloSvg('wink')}),el('span',{className:'bubble',textContent:'Try me! Tap the card, then swipe it.'}));
   const slot=el('div',{style:'width:100%'}),tally=el('p',{className:'small tally',role:'status'});
   const next=()=>{i++;if(i>=order.length){const last=order[order.length-1];order=shuf(DEMO);if(order[0]===last)order.push(order.shift());i=0}shown=false;show(true)};
   const mark=(ok,card)=>{
@@ -943,7 +961,7 @@ function buildDemo(){
   function show(keepFocus){
     const c=order[i],had=keepFocus&&document.activeElement?.classList?.contains('demo-card');
     const yesS=el('span',{className:'stamp yes',textContent:'Mastered'}),noS=el('span',{className:'stamp no',textContent:'Need review'});
-    const zh=el('div',{className:'zh',textContent:c.zh,hidden:!shown}),py=el('div',{textContent:c.py,hidden:!shown});
+    const zh=el('div',{className:'zh'+(shown?'':' ghosted'),textContent:c.zh}),py=el('div',{className:shown?'':'ghosted',textContent:c.py});
     const card=el('div',{className:'flash demo-card'+(shown?' flipped':''),tabIndex:0,role:'button',ariaLabel:'Flashcard for '+c.en+'. Press Space to flip, left or right arrow to mark it.'},
       yesS,noS,el('div',{className:'big',innerHTML:demoPic(c)}),el('b',{textContent:c.en}),zh,py,
       el('p',{className:'tip',textContent:shown?'Swipe right if you know it, left if not':'Tap or press [Space] to flip'}));
@@ -968,13 +986,14 @@ const G=(inner,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${inner}
 const spark=(x,y,s=1)=>`<path class="a-p" transform="translate(${x} ${y}) scale(${s})" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2z"/>`;
 function art(kind){
   let b='';
-  if(kind==='paste')b=G(ALLOI,4,44,.95)+`<rect class="a-card" x="82" y="14" width="88" height="102" rx="10"/><text class="a-ink" x="94" y="42" font-size="14">酒店, hotel</text><text class="a-ink" x="94" y="64" font-size="14">地铁, subway</text><text class="a-ink" x="94" y="86" font-size="14">机场, airport</text><rect class="a-p" x="94" y="98" width="22" height="3" rx="1.5"/>`;
-  else if(kind==='pics')b=G(ALLOI,4,44,.95)+`<rect class="a-card" x="76" y="10" width="98" height="110" rx="10"/><rect class="a-tile" x="84" y="18" width="82" height="62" rx="6"/>`+G(DEMO[0].art,88,22,.4)+`<text class="a-p" x="125" y="98" text-anchor="middle" font-size="13">jiǔ diàn</text><text class="a-ink" x="125" y="115" text-anchor="middle" font-size="14">酒店</text>`+spark(72,16,.9)+spark(172,10,.7);
-  else if(kind==='swipe')b=G(ALLOI,2,46,.9)+`<g transform="rotate(9 118 66)"><rect class="a-card" x="78" y="18" width="80" height="92" rx="10"/><rect class="a-tile" x="85" y="25" width="66" height="42" rx="6"/>`+G(DEMO[0].art,89,27,.33)+`<text class="a-ink" x="118" y="92" text-anchor="middle" font-size="18">酒店</text></g><path class="a-yes" d="M150 118h22m-6-6 6 6-6 6"/><path class="a-no" d="M70 118H48m6-6-6 6 6 6"/>`;
-  else if(kind==='proud')b=G(ALLOI,42,22,1.5)+spark(26,34)+spark(152,44,.8)+spark(146,104,.6);
-  else if(kind==='forgot')b=G(ALLOI,14,54,1)+`<circle class="a-card" cx="86" cy="64" r="3"/><circle class="a-card" cx="94" cy="52" r="5"/><rect class="a-card" x="98" y="8" width="76" height="44" rx="22"/><text class="a-ink" x="136" y="37" text-anchor="middle" font-size="18">机场?</text>`;
-  else if(kind==='pair')b=G(ALLOI,4,52,.95)+`<rect class="a-card" x="70" y="12" width="104" height="108" rx="10"/><rect class="a-tile" x="78" y="20" width="88" height="62" rx="6"/>`+G(DEMO[2].art,82,22,.42)+`<text class="a-ink" x="122" y="102" text-anchor="middle" font-size="16">机场</text><text class="a-mute" x="122" y="115" text-anchor="middle" font-size="11">airport</text>`;
-  else if(kind==='happy')b=G(ALLOI,48,30,1.25)+`<circle fill="var(--green)" cx="140" cy="36" r="15"/><path d="M133 36l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`+spark(30,34)+spark(36,104,.7)+spark(156,96,.8);
+  if(kind==='paste')b=G(allo('glasses'),4,44,.95)+`<rect class="a-card" x="82" y="14" width="88" height="102" rx="10"/><text class="a-ink" x="94" y="42" font-size="14">酒店, hotel</text><text class="a-ink" x="94" y="64" font-size="14">地铁, subway</text><text class="a-ink" x="94" y="86" font-size="14">机场, airport</text><rect class="a-p" x="94" y="98" width="22" height="3" rx="1.5"/>`;
+  else if(kind==='pics')b=G(allo('stars'),4,44,.95)+`<rect class="a-card" x="76" y="10" width="98" height="110" rx="10"/><rect class="a-tile" x="84" y="18" width="82" height="62" rx="6"/>`+G(DEMO[0].art,88,22,.4)+`<text class="a-p" x="125" y="98" text-anchor="middle" font-size="13">jiǔ diàn</text><text class="a-ink" x="125" y="115" text-anchor="middle" font-size="14">酒店</text>`+spark(72,16,.9)+spark(172,10,.7);
+  else if(kind==='swipe')b=G(allo('wink'),2,46,.9)+`<g transform="rotate(9 118 66)"><rect class="a-card" x="78" y="18" width="80" height="92" rx="10"/><rect class="a-tile" x="85" y="25" width="66" height="42" rx="6"/>`+G(DEMO[0].art,89,27,.33)+`<text class="a-ink" x="118" y="92" text-anchor="middle" font-size="18">酒店</text></g><path class="a-yes" d="M150 118h22m-6-6 6 6-6 6"/><path class="a-no" d="M70 118H48m6-6-6 6 6 6"/>`;
+  else if(kind==='proud')b=G(allo('normal'),42,22,1.5)+spark(26,34)+spark(152,44,.8)+spark(146,104,.6);
+  else if(kind==='forgot')b=G(allo('worried'),14,54,1)+`<circle class="a-card" cx="86" cy="64" r="3"/><circle class="a-card" cx="94" cy="52" r="5"/><rect class="a-card" x="98" y="8" width="76" height="44" rx="22"/><text class="a-ink" x="136" y="37" text-anchor="middle" font-size="18">机场?</text>`;
+  else if(kind==='pair')b=G(allo('think'),4,52,.95)+`<rect class="a-card" x="70" y="12" width="104" height="108" rx="10"/><rect class="a-tile" x="78" y="20" width="88" height="62" rx="6"/>`+G(DEMO[2].art,82,22,.42)+`<text class="a-ink" x="122" y="102" text-anchor="middle" font-size="16">机场</text><text class="a-mute" x="122" y="115" text-anchor="middle" font-size="11">airport</text>`;
+  else if(kind==='cta')b=G(allo('wink'),44,24,1.4)+spark(28,34)+spark(150,44,.8)+spark(144,104,.6);
+  else if(kind==='happy')b=G(allo('happy'),48,30,1.25)+`<circle fill="var(--green)" cx="140" cy="36" r="15"/><path d="M133 36l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`+spark(30,34)+spark(36,104,.7)+spark(156,96,.8);
   return `<svg class="art" viewBox="0 0 180 130" aria-hidden="true">${b}</svg>`;
 }
 const fi=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -987,17 +1006,24 @@ function buildLanding(){
   $('feats').replaceChildren(...[
     [fi('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>'),'Cards or table','See your words as picture cards, or switch to a table to edit them quickly.'],
     [fi('<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>'),'Flip and swipe','Revise with flashcards. Words you miss come back sooner.'],
-    [fi('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'),'Download cards','Save any cards as PNG images to print or share.'],
-    [SUN.replace('aria-hidden="true">','aria-hidden="true">'),'Light and dark','Switch themes with one tap. Recallio remembers your choice.'],
-    [fi('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'),'Stays on your device','No account needed. Your words are saved in your own browser.']
+    [fi('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'),'Download cards','Save any cards as PNG images to print or share.']
   ].map(([ic,t,d])=>el('div',{className:'feat',innerHTML:`<div class="fi">${ic}</div><h4>${t}</h4><p>${d}</p>`})));
   const V=window.VOCAB||[];
-  $('nWords').textContent=V.reduce((n,t)=>n+t.words.length,0);$('nTopics').textContent=V.length;
+  const words=V.reduce((n,t)=>n+t.words.length,0);
+  $('nWords').dataset.n=words;$('nTopics').dataset.n=V.length;
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,counters=[$('nWords'),$('nTopics')];
+  const setN=(e,v)=>{e.textContent=Math.round(v)};
+  if(still||!('IntersectionObserver' in window))counters.forEach(e=>setN(e,+e.dataset.n));
+  else new IntersectionObserver((es,o)=>{for(const x of es)if(x.isIntersecting){
+    o.disconnect();const t0=performance.now(),D=1400;
+    const tick=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);counters.forEach(c=>setN(c,+c.dataset.n*e));if(k<1)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);break}},{threshold:.5}).observe($('nWords').closest('.numbers'));
+  $('ctaCount').textContent=words;
   $('story').replaceChildren(...[
     ['proud','Elephants never forget.'],['forgot','But Allo forgot how to say airport in Mandarin.'],
     ['pair','So Allo paired every word with a picture.'],['happy','Now Allo remembers it all. Your turn!']
   ].map(([k,t])=>el('div',{className:'panel2',innerHTML:art(k)+`<p>${t}</p>`})));
-  $('ctaArt').innerHTML=art('proud');
+  $('ctaArt').innerHTML=art('cta');
   const start=()=>{openDeck('all');go('cards')};
   $('lStart').onclick=$('lStart2').onclick=start;
   $('lHow').onclick=()=>$('how').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
