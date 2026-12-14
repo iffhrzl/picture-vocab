@@ -74,6 +74,9 @@ nav .tab[aria-selected=true]{background:var(--p);color:#06122B}
 .card:hover{transform:translateY(-3px);border-color:var(--p);box-shadow:0 12px 28px #0007}
 .pic{width:100%;height:130px;border:0;border-radius:0;padding:0;font-size:13px;font-weight:600;color:var(--mute);background:var(--panel2);display:flex;align-items:center;justify-content:center}
 .pic.has{background:var(--tile)}
+.pic:disabled{opacity:1;cursor:default;color:var(--mute)}
+.pic.edit{cursor:pointer;outline:2px dashed var(--p);outline-offset:-4px}
+.card input[readonly],td input[readonly]{cursor:default;pointer-events:none}
 .pic img,.big img{max-width:100%;max-height:100%;object-fit:contain}
 .card input{width:calc(100% - 16px);margin:0 8px;text-align:center;border-color:transparent;background:transparent;padding:1px 4px}
 .card input:hover,.card input:focus{border-color:var(--line);background:#0D1530}
@@ -332,19 +335,19 @@ function render(){
   $('addCards').hidden=$('png').hidden=!!d.all;
   $('search').placeholder=d.all?'Search all topics: Chinese, pinyin or English':'Search Chinese, pinyin or English';
   $('search').setAttribute('aria-label',d.all?'Search all topics':'Search this topic');
-  $('hint').textContent=d.all?`Every word from all your topics (${d.cards.length}). Open a topic to add words.`:d.nopic?'This topic is mostly abstract words, so pictures are not added automatically. Tap a picture box to upload your own.':'Pictures are added from the English word. Tap a picture to upload your own.';
+  $('hint').textContent=d.all?`Every word from all your topics (${d.cards.length}). Open a topic to add words.`:d.nopic?'This topic is mostly abstract words, so pictures are not added automatically. Press Edit, then tap a picture box to upload your own.':'Pictures are added from the English word. Press Edit to change words or upload your own picture.';
   $('edit').textContent=editing?'Done':'Edit';$('edit').setAttribute('aria-pressed',editing);
   const table=S.view==='table';
   $('view').setAttribute('aria-checked',table);
   const parts=c=>{
-    const field=(k,label)=>el('input',{value:c[k]||'',className:k,placeholder:label,ariaLabel:label+' for '+c.zh,onchange:e=>{
+    const field=(k,label)=>el('input',{value:c[k]||'',readOnly:!editing,tabIndex:editing?0:-1,className:k,placeholder:label,ariaLabel:label+' for '+c.zh,onchange:e=>{
       c[k]=e.target.value.trim();if(k==='zh'){c.py=pinyin(c.zh);render()}save();if(k==='en'&&!c.own){c.img='';render();fill()}}});
-    const pic=el('button',{className:c.img?'pic has':'pic',ariaLabel:'Upload a picture for '+c.zh,onclick:()=>{target=c;$('imgFile').click()}},picture(c));
+    const pic=el('button',{className:(c.img?'pic has':'pic')+(editing?' edit':''),disabled:!editing,ariaLabel:editing?'Upload a picture for '+c.zh:'Picture of '+c.en,onclick:()=>{target=c;$('imgFile').click()}},picture(c));
     const tools=el('div',{className:'tools'});
     if(editing)tools.append(el('button',{textContent:'✕',ariaLabel:'Delete '+c.zh,onclick:()=>{remove(c);save();render()}}));
     return{pic,tools,fields:[field('zh','Chinese'),field('py','pinyin'),field('en','English')]};
   };
-  const drop=(node,c)=>{node.ondragover=e=>e.preventDefault();node.ondrop=e=>{e.preventDefault();upload(c,e.dataTransfer.files[0])};return node};
+  const drop=(node,c)=>{node.ondragover=e=>e.preventDefault();node.ondrop=e=>{e.preventDefault();if(editing)upload(c,e.dataTransfer.files[0])};return node};
   $('grid').className=table?'wrap':'';
   const q=plain($('search').value);
   let list=d.cards.filter(c=>!q||[c.zh,c.py,c.en].some(v=>plain(v).includes(q)));
