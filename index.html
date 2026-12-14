@@ -854,6 +854,27 @@ async function findPicture(c,next){
     save();render();say('');
   }catch(e){say('Could not load a picture. Check your connection and tap "Next".')}
 }
+
+// In the All cards view, load pictures only for cards as they scroll into view
+let lazyIO=null,lazyQ=[],lazyRun=0;
+function lazyPics(){
+  if(inClaude||!('IntersectionObserver' in window))return;
+  if(lazyIO)lazyIO.disconnect();
+  lazyIO=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;lazyIO.unobserve(e.target);
+    const c=e.target._c,dk=c&&S.decks.find(x=>x.cards.includes(c));
+    if(!c||c.img||!c.en||(dk&&dk.nopic)||tried.has(c.id+c.en))return;
+    tried.add(c.id+c.en);lazyQ.push({c,n:e.target});lazyGo()}),{rootMargin:'300px'});
+  document.querySelectorAll('#grid .card').forEach(n=>lazyIO.observe(n));
+}
+async function lazyGo(){
+  while(lazyRun<3&&lazyQ.length){
+    const {c,n}=lazyQ.shift();lazyRun++;
+    (async()=>{try{const u=await search(c);if(u.length&&!c.img){c.img=u[0];c.own=false;save();
+      const pb=n.querySelector('.pic');if(pb&&n.isConnected){pb.classList.add('has');pb.replaceChildren(picture(c))}}}catch(e){}
+      lazyRun--;lazyGo()})();
+  }
+}
 let filling=false;
 const tried=new Set();
 async function fill(){
@@ -920,7 +941,8 @@ function render(){
       el('thead',{},el('tr',{},...[...(selecting?['']:[]),'Picture','Chinese','Pinyin','English',...(d.all?['Topic']:[]),''].map(h=>el('th',{textContent:h})))),
       el('tbody',{},...list.map(c=>{const p=parts(c);return drop(el('tr',{},...[...(selecting?[el('span',{className:'pk'},tick())]:[]),p.pic,...p.fields,...(d.all?[topicOf(c)?.title||'']:[]),p.tools].map(x=>el('td',{className:x.className==='pk'?'pk':''},x))),c)}))));
   }else{
-    $('grid').replaceChildren(...list.map(c=>{const p=parts(c);return drop(el('div',{className:'card'},tick(),p.pic,...p.fields,...(d.all?[el('div',{className:'small',textContent:topicOf(c)?.title||''})]:[]),p.tools),c)}));
+    $('grid').replaceChildren(...list.map(c=>{const p=parts(c);const n=drop(el('div',{className:'card'},tick(),p.pic,...p.fields,...(d.all?[el('div',{className:'small',textContent:topicOf(c)?.title||''})]:[]),p.tools),c);n._c=c;return n}));
+    if(d.all)lazyPics();
   }
   pickBar();
   study();
