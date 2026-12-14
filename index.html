@@ -1230,7 +1230,8 @@ function route(){
   for(const k of ['about','contact']){const l=$(k+'Link');if(h===k)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')}
   if(app)tab(h==='revise');
   navState();
-  if(!app||h==='revise')scrollTo(0,0);
+  if(!app||h==='revise'||!window._wasApp)scrollTo(0,0);
+  window._wasApp=app;
   if(h==='revise')focusCard();
 }
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
