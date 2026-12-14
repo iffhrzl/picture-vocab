@@ -1,4 +1,4 @@
-# 看图识词 Picture Words `work-in-progress`
+# 看图识词 Picture Words
 
 A picture vocabulary website for learning Mandarin: https://iffhrzl.github.io/picture-vocab/
 
