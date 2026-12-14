@@ -449,6 +449,10 @@ html .land h2.big .hl.cjk{font-style:normal;font-family:'Noto Sans SC','Bricolag
 .herocards.landed .mini:hover .mflip{transform:rotateY(180deg)}
 .herocards.landed .mini:hover .mflip.sb{transform:rotateY(0)}
 @media(prefers-reduced-motion:reduce){.mflip{transition:none}}
+
+.mf.pf .mzh{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.mf.pf .mzh .zh{font-size:clamp(16px,calc(var(--gw,160px)*.15),26px)}
+.mf.pf .mzh .py{font-size:clamp(11px,calc(var(--gw,160px)*.085),15px)}
 </style>
 </head>
 <body>
@@ -1151,7 +1155,7 @@ function swipeable(card){
 // a card has two faces and turns around: English UI = picture+English in front, Chinese+pinyin behind; Chinese UI is the other way round
 function faceSet(c,pic,demoPic){
   const P=pic||null;
-  if(LANG==='zh')return{front:[raw('div','zh',c.zh),raw('div','py',c.py)],back:[c.en?raw('b','lg',c.en):raw('div','small',T('No English meaning yet'))]};
+  if(LANG==='zh')return{front:[...(P?[P]:[]),raw('div','zh',c.zh),raw('div','py',c.py)],back:[c.en?raw('b','lg',c.en):raw('div','small',T('No English meaning yet'))]};
   const front=[];if(P)front.push(P);if(c.en)front.push(raw('b','',c.en));if(!front.length)front.push(raw('div','zh',c.zh));
   return{front,back:[raw('div','zh',c.zh),raw('div','py',c.py)]};
 }
@@ -1283,7 +1287,7 @@ function buildSide(){
     if(c.img){const im=el('img',{src:c.img,alt:''});im.onerror=()=>{d.textContent=c.zh};d.append(im)}else d.textContent=c.zh;return d};
   const out=spec.map(([x,y,r,sc],i)=>{
     const c=WORDS[i],startBack=i%2===1;let ff,bf,pf=false;
-    if(LANG==='zh'){const fs=faceSet(c,null);ff=fs.front;bf=fs.back}
+    if(LANG==='zh'){const fs=faceSet(c,null);ff=[picNode(c),el('div',{className:'mzh'},...fs.front)];bf=fs.back;pf=true}
     else{ff=[picNode(c),raw('b','',c.en)];bf=[raw('div','zh',c.zh),raw('div','py',c.py)];pf=true}
     const m=el('div',{className:'mini'},el('div',{className:'mflip'+(startBack?' sb':'')},
       el('div',{className:'mf front'+(pf?' pf':'')},...ff),el('div',{className:'mf back'},...bf)));
