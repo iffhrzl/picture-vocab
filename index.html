@@ -168,21 +168,25 @@ article form button{margin-top:16px}
 tr.picked td{background:var(--hov2)}
 td.pk{width:44px}
 td.pk .tick{display:flex;position:static}
-.fcols{display:grid;grid-template-columns:auto auto 1fr;gap:24px 72px}
+.fcols{display:grid;grid-template-columns:1fr repeat(3,minmax(0,170px));gap:24px 32px;align-items:start}
+.fbrand{align-self:start}
+.fname{display:flex;flex-direction:column;line-height:1.1}
+.fname .zh{font:700 24px 'Noto Sans SC',sans-serif;color:var(--ink)}
+.fname .en{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:3px;font-weight:700}
+footer a.fbrand:hover{text-decoration:none}
 .fcol{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .fcol.right{align-items:flex-end;text-align:right}
 .fcol h4{margin:0 0 4px;font:700 12px 'Nunito Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);opacity:.8}
-.social.stack{flex-direction:column;align-items:flex-end;gap:10px}
+.social.stack{flex-direction:column;align-items:flex-start;gap:8px}
 .fbottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
 .fbottom .copy{margin:0}
-@media(max-width:700px){.fcols{grid-template-columns:1fr 1fr;gap:24px}.fcol.right{grid-column:1/-1}}
+@media(max-width:700px){.fcols{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}.fbrand{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <main>
 <header>
-  <div class="hl"><a id="home" class="brand" href="#" aria-label="Picture Words, go to All cards"><span class="mark" aria-hidden="true">词</span><h1><span class="zh">看图识词</span><span class="en">Picture Words</span></h1></a>
-  <span class="tag">work-in-progress</span></div>
+  <div class="hl"><a id="home" class="brand" href="#" aria-label="Picture Words, go to All cards"><span class="mark" aria-hidden="true">词</span><h1><span class="zh">看图识词</span><span class="en">Picture Words</span></h1></a></div>
   <div class="topnav"><a id="contactLink" href="#contact">Contact</a><a id="aboutLink" href="#about">About</a></div>
 </header>
 
@@ -303,9 +307,10 @@ td.pk .tick{display:flex;position:static}
 </div>
 <footer>
   <div class="fcols">
+    <a class="fbrand brand" id="fHome" href="#" aria-label="Picture Words, go to All cards"><span class="mark" aria-hidden="true">词</span><span class="fname"><span class="zh">看图识词</span><span class="en">Picture Words</span></span></a>
     <div class="fcol"><h4>Explore</h4><a href="#" id="fCards">Cards</a><a href="#" id="fRevise">Revise</a></div>
     <div class="fcol"><h4>Legal</h4><a href="#privacy">Privacy</a><a href="#terms">Terms &amp; Conditions</a></div>
-    <div class="fcol right"><h4>Connect</h4><div class="social stack" id="footLinks"></div></div>
+    <div class="fcol"><h4>Connect</h4><div class="social stack" id="footLinks"></div></div>
   </div>
   <div class="fbottom">
     <p class="small copy">2026 · A project by <a href="https://iffahrezali.framer.website" target="_blank" rel="noopener">Iffah Rezali</a></p>
@@ -738,7 +743,7 @@ const ICON={
   Behance:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg>',
   Email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>'};
 const LINKS=[['GitHub','https://github.com/iffhrzl'],['LinkedIn','https://linkedin.com/in/iffahrezali'],['Behance','https://behance.net/iffahrezali'],['Email','mailto:iffahrezali841@gmail.com']];
-for(const id of ['aboutLinks','footLinks'])$(id).replaceChildren(...LINKS.map(([t,h])=>el('a',{innerHTML:ICON[t]+'<span>'+t+'</span>',href:h,...(h.startsWith('http')?{target:'_blank',rel:'noopener'}:{}),ariaLabel:t==='Email'?'Email Iffah':t+' (opens in a new tab)'})));
+for(const id of ['aboutLinks','footLinks'])$(id).replaceChildren(...LINKS.map(([t,h])=>el('a',{innerHTML:(id==='aboutLinks'?ICON[t]:'')+'<span>'+t+'</span>',href:h,...(h.startsWith('http')?{target:'_blank',rel:'noopener'}:{}),ariaLabel:t==='Email'?'Email Iffah':t+' (opens in a new tab)'})));
 const goApp=revise=>e=>{e.preventDefault();if(location.hash)history.pushState(null,'',location.pathname+location.search);route();tab(revise);scrollTo(0,0);if(revise)focusCard()};
 $('fCards').onclick=goApp(false);$('fRevise').onclick=goApp(true);
 const MAIL='iffahrezali841@gmail.com';
@@ -773,7 +778,7 @@ $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?
 setTheme(document.documentElement.dataset.theme,true);
 $('shuffle').onclick=()=>{const w=new WeakMap();deck().cards.forEach(c=>w.set(c,Math.random()));rank=w;render()};
 $('unshuffle').onclick=()=>{rank=null;render()};
-$('home').onclick=e=>{e.preventDefault();location.hash='';openDeck('all');tab(false)};
+$('home').onclick=$('fHome').onclick=e=>{e.preventDefault();location.hash='';openDeck('all');tab(false);scrollTo(0,0)};
 $('goRevise').onclick=()=>{tab(true);focusCard()};
 $('tabCards').onclick=()=>tab(false);
 $('tabRevise').onclick=()=>{tab(true);focusCard()};
