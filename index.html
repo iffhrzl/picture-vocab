@@ -370,7 +370,13 @@ tr.picked td{background:var(--tw)}
 th{background:var(--ts);color:var(--ink)}
 /* revise flashcards: crisp border + stacked edge */
 .flash{isolation:isolate}
-.flash::before{content:"";position:absolute;inset:0;z-index:-1;border:2.5px solid var(--ol);border-radius:26px;background:var(--ts);transform:translate(8px,8px)}
+.deckbox{position:relative;margin-bottom:30px}
+.deckbox .flash{margin-bottom:0}
+.under{position:absolute;inset:0;border:2.5px solid var(--ol);border-radius:26px;background:var(--ts);pointer-events:none}
+.under.u1{transform:translate(8px,8px)}
+.under.u2{transform:translate(16px,16px);background:var(--panel2)}
+#reviewList{padding:4px 8px 8px 2px}
+.band>h3.bigt{font-size:clamp(26px,4.2vw,48px);line-height:1.1;letter-spacing:-.03em;text-align:center;margin:0 auto 40px;max-width:860px}
 .face{box-shadow:none}
 .face{border:2.5px solid var(--ol);background:var(--panel)}
 .face.back{background:var(--tw);border-color:var(--ol)}
@@ -486,8 +492,7 @@ html[lang=en] .land h2.big .mk{font-style:normal}
     <div class="howwrap" id="howwrap"><div class="howstick"><div class="howhead"><h3 id="howT">From a plain list of words to a deck you can revise <span class="mk">in seconds</span>.</h3></div><div class="howbody"><div class="steps" id="steps"></div></div></div></div>
   </section>
   <section class="band" aria-labelledby="featT">
-    <h3 id="featT">Made for <span class="mk">remembering</span></h3>
-    <p class="sub">Small things that make revising easier.</p>
+    <h3 id="featT" class="bigt">Browse your deck, <span class="mk">flip to revise</span>, and download cards to keep.</h3>
     <div class="feats" id="feats"></div>
   </section>
   <section class="numbers" aria-label="Recallio in numbers">
@@ -651,7 +656,7 @@ const ZH={
 'Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.':'短小精悍的闪卡，把汉字、读音和词义整合在一个清爽的画面里。没有多余的花哨，只有更聪明的记忆。',
 'Start learning':'开始学习','See how it works':'了解使用方法','How it works':'使用方法',
 'From a plain list of words to a deck you can revise in seconds.':'从一份简单的单词清单，到<span class="mk">几秒就能复习</span>的卡组。',
-'Made for remembering':'为<span class="mk">记忆</span>而设计','Small things that make revising easier.':'让复习更轻松的小功能。',
+'Browse your deck, flip to revise, and download cards to keep.':'浏览卡组，<span class="mk">翻转复习</span>，下载卡片留存。',
 'starter words':'入门单词','topics':'主题','words':'单词','need review':'需复习',
 'The starter words come from my own Mandarin pocket vocabulary slides.':'入门单词来自我自己的中文口袋词汇幻灯片。',
 'Meet Allo':'认识 Allo','The elephant who never forgets (almost).':'那只过目不忘（差不多）的大象。','Ready to recall?':'准备好回忆了吗？',
@@ -1125,7 +1130,8 @@ function study(){
   swipeable(card);
   const extra=[];
   if(undo&&deck().cards.includes(undo.c))extra.push(el('button',{textContent:'Undo',onclick:()=>{undo.c.review=undo.review;bag=undo.bag;current=last=undo.c;undo=null;shown=false;$('only').checked=false;save();study()}}));
-  box.replaceChildren(card,
+  const deckbox=el('div',{className:'deckbox'},el('i',{className:'under u2'}),el('i',{className:'under u1'}),card);
+  box.replaceChildren(deckbox,
     el('div',{className:'row'},el('button',{className:'no',textContent:'← Need review',onclick:()=>mark(false)}),el('button',{className:'yes',textContent:'Mastered →',onclick:()=>mark(true)})),
     el('p',{className:'small',textContent:'Swipe left for "Need review", right for "Mastered", or use the arrow keys.'}),
     el('div',{className:'row'},...extra));
