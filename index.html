@@ -221,7 +221,16 @@ button.lg{padding:14px 26px;font-size:16px;border-radius:14px}
 .demo .hint{align-self:flex-start;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--mute);margin:0 0 8px}
 .demo .hint .mark{width:40px;height:40px}
 .demo .bubble{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px 12px;font-size:14px}
-.demo .flash{width:100%;height:400px}
+.deck{position:relative;width:100%;height:470px;animation:floaty 6s ease-in-out infinite}
+.deck .flash{position:absolute;top:0;left:0;right:0;width:auto;height:400px;margin:0;transition:transform .4s cubic-bezier(.3,.1,.2,1),opacity .4s;touch-action:pan-y}
+.deck .flash[data-k="1"]{transform:translateY(36px) scale(.94) rotate(-2.5deg)}
+.deck .flash[data-k="2"]{transform:translateY(68px) scale(.88) rotate(2.5deg)}
+.deck .flash[data-k="3"]{transform:translateY(84px) scale(.84);opacity:0}
+.deck .flash:not([data-k="0"]){pointer-events:none}
+.deck .flash:not([data-k="0"]) .tip{visibility:hidden}
+.deck .flash:not([data-k="0"]) .face{box-shadow:0 8px 18px var(--sh)}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-10px) rotate(.4deg)}}
+@media(prefers-reduced-motion:reduce){.deck{animation:none}}
 .demo .flash .big{height:170px}
 .big svg{width:100%;height:100%;display:block}
 .demo .row{width:100%;margin-top:26px}
@@ -934,7 +943,6 @@ function reviewList(){
   $('only').disabled=!r.length;
   $('reviewList').replaceChildren(...(r.length?r.map(c=>el('li',{},
     el('span',{},el('b',{textContent:c.zh}),el('div',{textContent:c.py+' · '+c.en})),
-    el('button',{textContent:'Play',ariaLabel:'Hear '+c.zh,onclick:()=>speak(c.zh)}),
     el('button',{textContent:'✓',ariaLabel:'Mark '+c.zh+' as mastered',onclick:()=>{c.review=false;save();study()}})))
     :[el('li',{textContent:'Words you mark "Need review" show up here.'})]));
 }
@@ -1092,34 +1100,48 @@ const demoPic=d=>`<svg viewBox="0 0 200 140" aria-hidden="true">${d.art}</svg>`;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 function buildDemo(){
-  const box=$('demo');let order=shuf(DEMO),i=0,shown=false,busy=false,yes=0,no=0;
+  const box=$('demo');const order=shuf(DEMO);let n=0,shown=false,busy=false,yes=0,no=0,nodes=[];
   const hint=el('div',{className:'hint'},el('span',{className:'mark',innerHTML:alloSvg('wink')}),el('span',{className:'bubble',textContent:'Try me! Tap the card, then swipe it.'}));
-  const slot=el('div',{style:'width:100%'}),tally=el('p',{className:'small tally',role:'status'});
-  const next=()=>{i++;if(i>=order.length){const last=order[order.length-1];order=shuf(DEMO);if(order[0]===last)order.push(order.shift());i=0}shown=false;show(true)};
-  const mark=(ok,card)=>{
+  const deck=el('div',{className:'deck'}),tally=el('p',{className:'small tally',role:'status'});
+  const bigOf=c=>{const d=el('div',{className:'big'});d.dataset.w=c.en;
+    if(c.img){const im=picture(c);im.onerror=()=>{d.innerHTML=demoPic(c)};d.append(im)}else d.innerHTML=demoPic(c);return d};
+  const make=idx=>{const c=order[idx%order.length];
+    return flashCard(faceSet(c,bigOf(c)),{cls:'demo-card',flipped:false,tipF:'Tap or press [Space] to flip',tipB:'Swipe right if you know it, left if not',attrs:{ariaLabel:T('Flashcard for '+c.en+'. Press Space to flip, left or right arrow to mark it.')}})};
+  const layout=()=>nodes.forEach((nd,k)=>{nd.dataset.k=k;nd.tabIndex=k?-1:0;nd.style.zIndex=3-k;
+    k?nd.setAttribute('aria-hidden','true'):nd.removeAttribute('aria-hidden');k?nd.removeAttribute('role'):nd.setAttribute('role','button')});
+  const mark=ok=>{
     if(busy)return;busy=true;ok?yes++:no++;
-    card.style.transition='transform .22s ease-in,opacity .22s';card.style.transform=`translateX(${ok?520:-520}px) rotate(${ok?18:-18}deg)`;card.style.opacity=0;
-    setTimeout(()=>{busy=false;next()},200);
+    const card=nodes[0],had=document.activeElement===card;
+    card.style.transition='transform .25s ease-in,opacity .25s';card.style.transform=`translateX(${ok?520:-520}px) rotate(${ok?18:-18}deg)`;card.style.opacity=0;
+    tally.textContent=T(`Mastered ${yes} · Need review ${no}`);
+    setTimeout(()=>{
+      card.remove();nodes.shift();n++;shown=false;
+      const nw=make(n+2);nw.dataset.k=3;deck.append(nw);nodes.push(nw);
+      requestAnimationFrame(()=>{layout();bind(nodes[0]);busy=false;if(had)nodes[0].focus({preventScroll:true})});
+    },230);
   };
-  function show(keepFocus){
-    const c=order[i],had=keepFocus&&document.activeElement?.classList?.contains('demo-card');
-    const card=flashCard(faceSet(c,el('div',{className:'big',innerHTML:demoPic(c)})),{cls:'demo-card',flipped:shown,tipF:'Tap or press [Space] to flip',tipB:'Swipe right if you know it, left if not',attrs:{role:'button',ariaLabel:T('Flashcard for '+c.en+'. Press Space to flip, left or right arrow to mark it.')}});
+  const flip=()=>{if(busy)return;shown=!shown;nodes[0].classList.toggle('flipped',shown)};
+  function bind(card){
     const yesS=card.querySelector('.stamp.yes'),noS=card.querySelector('.stamp.no');
-    const flip=()=>{shown=!shown;card.classList.toggle('flipped',shown)};
     let x0=null,y0=0,dx=0,moved=false;
-    const reset=()=>{x0=null;card.style.transform='';yesS.style.opacity=noS.style.opacity=0};
-    card.onpointerdown=e=>{if(busy)return;x0=e.clientX;y0=e.clientY;dx=0;moved=false;card.setPointerCapture(e.pointerId)};
+    const reset=()=>{x0=null;card.style.transition='';card.style.transform='';yesS.style.opacity=noS.style.opacity=0};
+    card.onpointerdown=e=>{if(busy)return;x0=e.clientX;y0=e.clientY;dx=0;moved=false;card.style.transition='none';card.setPointerCapture(e.pointerId)};
     card.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>8||Math.abs(e.clientY-y0)>8)moved=true;
       card.style.transform=`translateX(${dx}px) rotate(${dx/25}deg)`;yesS.style.opacity=Math.max(0,Math.min(1,dx/45));noS.style.opacity=Math.max(0,Math.min(1,-dx/45))};
-    card.onpointerup=()=>{if(x0===null)return;const d=dx,tap=!moved;reset();if(d>45)mark(true,card);else if(d<-45)mark(false,card);else if(tap)flip()};
+    card.onpointerup=()=>{if(x0===null)return;const d=dx,tap=!moved;
+      if(d>45){x0=null;mark(true)}else if(d<-45){x0=null;mark(false)}else{reset();if(tap)flip()}};
     card.onpointercancel=reset;
-    card.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}else if(e.key==='ArrowRight'){e.preventDefault();mark(true,card)}else if(e.key==='ArrowLeft'){e.preventDefault();mark(false,card)}};
-    const row=el('div',{className:'row'},el('button',{className:'no',textContent:'← Need review',onclick:()=>mark(false,card)}),el('button',{className:'yes',textContent:'Mastered →',onclick:()=>mark(true,card)}));
-    slot.replaceChildren(card,row);
-    tally.textContent=T(`Mastered ${yes} · Need review ${no}`);
-    if(had)card.focus({preventScroll:true});
+    card.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}else if(e.key==='ArrowRight'){e.preventDefault();mark(true)}else if(e.key==='ArrowLeft'){e.preventDefault();mark(false)}};
   }
-  box.replaceChildren(hint,slot,tally);show(false);
+  nodes=[make(0),make(1),make(2)];deck.append(...nodes.slice().reverse());layout();bind(nodes[0]);
+  const row=el('div',{className:'row'},el('button',{className:'no',textContent:'← Need review',onclick:()=>mark(false)}),el('button',{className:'yes',textContent:'Mastered →',onclick:()=>mark(true)}));
+  tally.textContent=T(`Mastered ${yes} · Need review ${no}`);
+  box.replaceChildren(hint,deck,row,tally);
+  // real pictures from Wikipedia, same lookup as the cards; the drawings stay as a fallback
+  if(!inClaude)DEMO.forEach(async d=>{
+    try{if(!d.img){const u=await search({zh:d.zh,en:d.en});if(!u.length)return;d.img=u[0]}
+      document.querySelectorAll('.demo .big[data-w="'+d.en+'"]').forEach(b=>{const im=picture(d);im.onerror=()=>{b.innerHTML=demoPic(d)};b.replaceChildren(im)})}catch(e){}
+  });
 }
 
 const G=(inner,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
