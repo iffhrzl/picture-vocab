@@ -1472,13 +1472,13 @@ function setLang(l,keep){
 /* "Ready to recall?" built from tiny squares; they assemble on scroll-in and change colour on hover */
 (function(){
   const cv=document.getElementById('pix');if(!cv)return;
-  const ctx=cv.getContext('2d'),PAL=['#FF7A1A','#FFE45C','#FFC29B','#F43F5E','#34D399','#60A5FA'];
+  const ctx=cv.getContext('2d'),PAL=['#FF7A1A','#FF9A4D','#FFB066','#E8620C','#FFC29B','#FF8A33','#D2540A','#FFA94D'];
   let sq=[],W=0,H=0,cell=8,mx=-999,my=-999,raf=0,t0=0,seen=false,dpr=1;
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function build(){
     const txt=document.querySelector('.ctaT').textContent.trim();
     const cw=Math.min(cv.parentElement.clientWidth||innerWidth,1400);if(!cw)return;
-    cell=cw<520?4:cw<900?6:8;dpr=Math.min(2,devicePixelRatio||1);
+    cell=cw<520?2:3;dpr=Math.min(2,devicePixelRatio||1);
     const cols=Math.floor(cw/cell),han=/[\u4e00-\u9fff]/.test(txt);
     const lines=(!han&&cw<700)?[txt.replace(/ (recall)/,'\n$1')][0].split('\n'):[txt];
     const tmp=document.createElement('canvas'),tc=tmp.getContext('2d');
@@ -1492,7 +1492,7 @@ function setLang(l,keep){
     const d=tc.getImageData(0,0,cols,rows).data;sq=[];
     for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(d[(y*cols+x)*4+3]>110){
       const a=Math.random()*6.283,r=120+Math.random()*320;
-      sq.push({x:x*cell,y:y*cell,sx:Math.cos(a)*r,sy:Math.sin(a)*r-60,dl:Math.random()*.35+(x/cols)*.35,h:0,c:0})}
+      sq.push({x:x*cell,y:y*cell,sx:Math.cos(a)*r,sy:Math.sin(a)*r-60,dl:Math.random()*.35+(x/cols)*.35,h:0,c:(Math.random()*PAL.length)|0})}
     W=cols*cell;H=rows*cell;cv.width=W*dpr;cv.height=H*dpr;cv.style.aspectRatio=W+'/'+H;
     t0=0;draw(performance.now())
   }
@@ -1501,16 +1501,15 @@ function setLang(l,keep){
     const ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#E9E6DF';
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     if(!t0&&seen)t0=now;let busy=false;const el=seen?(now-t0)/1000:0;
-    const g=Math.max(1,cell-1);
+    const g=cell-1,R=cell*20;
     for(const q of sq){
       let k=reduce?1:Math.min(1,Math.max(0,(el-q.dl)/.9));k=ease(k);if(k<1)busy=true;
-      const dx=mx-(q.x+cell/2),dy=my-(q.y+cell/2),n=dx*dx+dy*dy,R=cell*7;
-      if(n<R*R){q.h=1;q.c=((q.c+1)%PAL.length)}else if(q.h>0){q.h=Math.max(0,q.h-.012);busy=true}
+      const dx=mx-(q.x+cell/2),dy=my-(q.y+cell/2),n=dx*dx+dy*dy;
+      if(n<R*R)q.h=1;else if(q.h>0)q.h=Math.max(0,q.h-.02);
       if(q.h>0)busy=true;
-      ctx.globalAlpha=seen?Math.min(1,k*1.4):0;
-      ctx.fillStyle=q.h>0?PAL[(q.c+((q.x/cell/6)|0))%PAL.length]:ink;
-      if(q.h>0&&q.h<1)ctx.globalAlpha*=.35+q.h*.65;
-      ctx.fillRect(q.x+q.sx*(1-k),q.y+q.sy*(1-k),g,g)}
+      const px=q.x+q.sx*(1-k),py=q.y+q.sy*(1-k),al=seen?Math.min(1,k*1.4):0;
+      ctx.globalAlpha=al;ctx.fillStyle=ink;ctx.fillRect(px,py,g,g);
+      if(q.h>0){ctx.globalAlpha=al*q.h;ctx.fillStyle=PAL[q.c];ctx.fillRect(px,py,g,g)}}
     ctx.globalAlpha=1;
     raf=busy||mx>-900?requestAnimationFrame(draw):0;
   }
