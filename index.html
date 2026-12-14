@@ -235,6 +235,7 @@ footer a.fbrand:hover{text-decoration:none}
 .eyebrow{display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:99px;background:var(--hov);border:1px solid var(--line);color:var(--link);font-weight:700;font-size:13px}
 .land h2.big{font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em;margin:0 0 18px;text-align:center}
 .land h2.big .hl{color:var(--p);position:relative;white-space:nowrap}
+html[lang=en] .land h2.big .hl{font-style:italic;margin-right:-.03em}
 .lead{font-size:18px;line-height:1.6;color:var(--soft);max-width:520px;margin:0 0 26px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
 button.lg{padding:14px 26px;font-size:16px;border-radius:14px}
@@ -375,7 +376,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;background-ima
 <section id="landing" class="land" hidden>
   <div class="hero2">
     <div class="hcopy">
-      <h2 class="big">Pictures make words <span class="hl">stick</span>.</h2>
+      <h2 class="big">Picture every <span class="hl">word</span>.</h2>
       <p class="lead">Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.</p>
       <div class="cta-row"><button class="main lg" id="lStart">Start learning</button><button class="lg" id="lHow">See how it works</button></div>
     </div>
@@ -543,7 +544,7 @@ const ZH={
 '2026 · A project by Iffah Rezali':'2026 · 由 <a href="https://iffahrezali.framer.website" target="_blank" rel="noopener">Iffah Rezali</a> 制作的项目',
 'Recallio, go to the home page':'Recallio，返回首页',
 'Mandarin picture flashcards':'中文图片闪卡',
-'Pictures make words stick.':'图片让单词<span class="hl">更好记</span>。',
+'Picture every word.':'为每个词配上<span class="hl">图片</span>。',
 'Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.':'短小精悍的闪卡，把汉字、读音和词义整合在一个清爽的画面里。没有多余的花哨，只有更聪明的记忆。',
 'Start learning':'开始学习','See how it works':'了解使用方法','How it works':'使用方法',
 'From a plain list of words to a deck you can revise in seconds.':'从一份简单的单词清单，到几秒就能复习的卡组。',
@@ -1127,8 +1128,8 @@ function buildSide(){
     const big=el('div',{className:'big',innerHTML:demoPic(c)});
     const fs=faceSet(c,big),nodes=face==='back'?fs.back:fs.front;
     const m=el('div',{className:'mini '+face});m.setAttribute('style',css);m.append(...nodes);return m}));
-  spec('sideL',[['hotel','front','left:4%;top:2%;--r:-8deg;--dl:-1s'],['coffee','back','left:46%;top:30%;--r:5deg;--dl:-3s'],['apple','front','left:6%;top:58%;--r:-4deg;--dl:-5s']]);
-  spec('sideR',[['subway','back','right:4%;top:6%;--r:7deg;--dl:-2s'],['airport','front','right:42%;top:48%;--r:-6deg;--dl:-4s']]);
+  spec('sideL',[['hotel','front','left:4%;top:-9%;--r:-8deg;--dl:-1s'],['coffee','back','left:46%;top:18%;--r:5deg;--dl:-3s'],['apple','front','left:6%;top:44%;--r:-4deg;--dl:-5s']]);
+  spec('sideR',[['subway','back','right:4%;top:-6%;--r:7deg;--dl:-2s'],['airport','front','right:42%;top:34%;--r:-6deg;--dl:-4s']]);
 }
 function buildDemo(){
   const box=$('demo');const order=shuf(DEMO);let n=0,shown=false,busy=false,yes=0,no=0,nodes=[];
@@ -1167,7 +1168,7 @@ function buildDemo(){
   nodes=[make(0),make(1),make(2)];deck.append(...nodes.slice().reverse());layout();bind(nodes[0]);
   const row=el('div',{className:'row'},el('button',{className:'no',textContent:'← Need review',onclick:()=>mark(false)}),el('button',{className:'yes',textContent:'Mastered →',onclick:()=>mark(true)}));
   tally.textContent=T(`Mastered ${yes} · Need review ${no}`);
-  box.replaceChildren(hint,deck,row,tally);
+  box.replaceChildren(deck,row,tally);
   // real pictures from Wikipedia, same lookup as the cards; the drawings stay as a fallback
   if(!inClaude)DEMO.forEach(async d=>{
     try{if(!d.img){const u=await search({zh:d.zh,en:d.en});if(!u.length)return;d.img=u[0]}
