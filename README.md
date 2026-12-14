@@ -1,6 +1,6 @@
 # Recallio
 
-A picture vocabulary website for learning Mandarin, with Allo the elephant as its mascot: https://iffhrzl.github.io/picture-vocab/
+A picture vocabulary website for learning Mandarin: https://iffhrzl.github.io/picture-vocab/
 
 ## Why I made this
 
@@ -28,7 +28,7 @@ So I made Recallio. I paste a list of words, the pinyin and pictures are added f
 - Topics you can add, rename and delete
 - Select cards and download them as individual PNG images (in the current light or dark theme), and back up or restore your words
 - A Contact page that emails feedback to me
-- A landing page with a live demo flashcard, a how-it-works section and Allo the mascot
+- A landing page with a live demo flashcard, a how-it-works section
 - Light and dark themes (the sun or moon button in the footer)
 
 ## Files
