@@ -436,6 +436,19 @@ html[lang=en] .land h2.big .mk{font-style:normal}
 
 .land h2.big .hl{display:inline-block;transform-origin:50% 62%}
 html .land h2.big .hl.cjk{font-style:normal;font-family:'Noto Sans SC','Bricolage Grotesque',sans-serif;font-weight:700}
+
+/* hover-flip for the hero cards */
+.mini{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:block;perspective:900px}
+.mflip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.mflip.sb{transform:rotateY(180deg)}
+.mf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;border:2px solid var(--ol);background:var(--panel);box-shadow:3px 3px 0 var(--ol);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center}
+.mf.pf{justify-content:flex-start;padding:8px;gap:8px}
+.mf.pf b{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.mf.back{background:var(--tw);transform:rotateY(180deg)}
+.herocards.landed .mini{pointer-events:auto;cursor:pointer}
+.herocards.landed .mini:hover .mflip{transform:rotateY(180deg)}
+.herocards.landed .mini:hover .mflip.sb{transform:rotateY(0)}
+@media(prefers-reduced-motion:reduce){.mflip{transition:none}}
 </style>
 </head>
 <body>
@@ -1269,10 +1282,11 @@ function buildSide(){
   const picNode=c=>{const d=el('div',{className:'pic'});d.dataset.w=c.en;
     if(c.img){const im=el('img',{src:c.img,alt:''});im.onerror=()=>{d.textContent=c.zh};d.append(im)}else d.textContent=c.zh;return d};
   const out=spec.map(([x,y,r,sc],i)=>{
-    const c=WORDS[i],face=i%2?'back':'front';let m;
-    if(LANG==='zh'){const fs=faceSet(c,null);m=el('div',{className:'mini '+face});m.append(...(face==='back'?fs.back:fs.front))}
-    else if(face==='front'){m=el('div',{className:'mini front pf'},picNode(c),raw('b','',c.en))}
-    else m=el('div',{className:'mini back'},raw('div','zh',c.zh),raw('div','py',c.py));
+    const c=WORDS[i],startBack=i%2===1;let ff,bf,pf=false;
+    if(LANG==='zh'){const fs=faceSet(c,null);ff=fs.front;bf=fs.back}
+    else{ff=[picNode(c),raw('b','',c.en)];bf=[raw('div','zh',c.zh),raw('div','py',c.py)];pf=true}
+    const m=el('div',{className:'mini'},el('div',{className:'mflip'+(startBack?' sb':'')},
+      el('div',{className:'mf front'+(pf?' pf':'')},...ff),el('div',{className:'mf back'},...bf)));
     m.style.setProperty('--dl',`-${(i*.9).toFixed(1)}s`);
     const pos=el('div',{className:'mpos'},m);pos._s={x,y,r,sc};return pos});
   // real pictures from Wikipedia, same lookup as the Cards page
@@ -1295,7 +1309,7 @@ function buildSide(){
     const gw=sl[0].width,hr=hc.getBoundingClientRect(),Hr=hr.bottom-pr.top-20;
     const gfTop=gf.getBoundingClientRect().top+scrollY,end=Math.max(220,gfTop-innerHeight*.12);
     const p=cl(scrollY/end);
-    box.style.setProperty('--gw',gw+'px');pin.style.setProperty('--f',(1-p).toFixed(2));
+    box.style.setProperty('--gw',gw+'px');box.classList.toggle('landed',p>=.98);pin.style.setProperty('--f',(1-p).toFixed(2));
     out.forEach((c,i)=>{
       const q=ease(cl((p-.04-i*.02)/.6)),S=c._s,T=c._t,r=sl[T.row*5+T.col];
       const sx=S.x/100*W,sy=S.y/100*Hr,tx=r.left-pr.left,ty=r.top-pr.top;
