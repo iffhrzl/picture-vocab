@@ -222,15 +222,17 @@ footer a.fbrand:hover{text-decoration:none}
 .hero2{display:block;padding:28px 0 12px;position:relative}
 .herofx{position:absolute;top:-40px;bottom:0;left:50%;width:100vw;margin-left:-50vw;pointer-events:none;overflow:hidden;z-index:0}
 .herobg{position:absolute;inset:0;background:radial-gradient(55% 42% at 50% 22%,color-mix(in srgb,var(--p) 30%,transparent),transparent 72%),radial-gradient(38% 38% at 10% 48%,color-mix(in srgb,#f43f5e 16%,transparent),transparent 72%),radial-gradient(38% 38% at 92% 30%,color-mix(in srgb,#fbbf24 20%,transparent),transparent 72%),radial-gradient(45% 30% at 50% 78%,color-mix(in srgb,var(--p) 14%,transparent),transparent 75%);-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-.herocards{position:absolute;inset:0;--w:clamp(120px,14vw,190px);user-select:none}
-.herotop,.herostage{z-index:1}
+.herocards{position:absolute;top:0;left:50%;width:100vw;margin-left:-50vw;height:0;z-index:1;pointer-events:none;user-select:none}
+.herotop{z-index:3}
+.herostage{position:relative;z-index:1}
+.herostage .demo{position:relative;z-index:2}
 .hcopy{text-align:center;margin-bottom:34px}
 .hcopy .lead{margin:0 auto 26px;max-width:540px}
 .hcopy .cta-row{justify-content:center}
 .herotop{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:80px 0 100px}
 .herotop .hcopy{margin:0;position:relative;z-index:1}
 .herostage{display:flex;justify-content:center;margin-top:10px}
-.mini{position:absolute;width:var(--w);height:calc(var(--w)*1.2);border-radius:20px;border:1px solid var(--line);background:linear-gradient(170deg,var(--panel2),var(--panel));box-shadow:0 12px 24px var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;animation:miniFloat 7s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.mini{position:absolute;aspect-ratio:1/1.22;border-radius:20px;border:1px solid var(--line);background:linear-gradient(170deg,var(--panel2),var(--panel));box-shadow:0 12px 24px var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;animation:miniFloat 7s ease-in-out infinite;animation-delay:var(--dl,0s)}
 .mini.back{background:linear-gradient(170deg,var(--flip1),var(--flip2));border-color:var(--p)}
 .mini .big{width:52%;aspect-ratio:1;margin-bottom:6px}.mini .big svg{width:100%;height:100%}
 .mini b{font-size:clamp(15px,1.4vw,20px)}.mini .zh{font:700 clamp(30px,3.2vw,44px) 'Noto Sans SC',sans-serif}.mini .py{color:var(--py);font-size:clamp(14px,1.3vw,18px)}.mini b.lg{font-size:clamp(20px,2vw,28px)}
@@ -380,13 +382,13 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;background-ima
 
 <section id="landing" class="land" hidden>
   <div class="hero2">
-    <div class="herofx" aria-hidden="true"><div class="herobg"></div><div class="herocards" id="herocards"></div></div>
+    <div class="herofx" aria-hidden="true"><div class="herobg"></div></div>
     <div class="herotop"><div class="hcopy">
       <h2 class="big">Picture every <span class="hl">word</span></h2>
       <p class="lead">Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.</p>
       <div class="cta-row"><button class="main lg" id="lStart">Start learning</button><button class="lg" id="lHow">See how it works</button></div>
     </div></div>
-    <div class="herostage"><div class="demo" id="demo" aria-label="Try a sample flashcard"></div></div>
+    <div class="herostage"><div class="herocards" id="herocards" aria-hidden="true"></div><div class="demo" id="demo" aria-label="Try a sample flashcard"></div></div>
   </div>
   <section class="band" id="how" aria-labelledby="howT">
     <div class="howwrap" id="howwrap"><div class="howstick"><div class="howhead"><h3 id="howT">From a plain list of words to a deck you can revise in seconds.</h3></div><div class="howbody"><div class="steps" id="steps"></div></div></div></div>
@@ -1129,13 +1131,16 @@ const demoPic=d=>`<svg viewBox="0 0 200 140" aria-hidden="true">${d.art}</svg>`;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 function buildSide(){
-  const items=[['hotel','front',2.8,9.5,6,1],['coffee','back',13.5,28.6,-6,1],['apple','front',-4,42.7,-15,1],['airport','back',14.3,50.7,14,1],
-    ['subway','back',79.8,11.9,-5,.78],['hotel','back',73.2,27.8,6,1],['coffee','front',69.2,50.7,-11,1],['apple','back',89.5,40,-16,1]];
-  $('herocards').replaceChildren(...items.map(([en,face,x,y,r,sc],i)=>{
-    const c=DEMO.find(d=>d.en===en)||DEMO[0];
+  // two curves of overlapping cards that sweep down towards the card stack, growing as they get closer
+  const n=7,out=[];
+  for(const side of ['L','R'])for(let i=0;i<n;i++){
+    const t=i/(n-1),k=side==='R'?1:0,c=DEMO[(i*2+k)%DEMO.length],face=(i+k)%2?'back':'front';
+    const x=-1.5+23.4*Math.pow(t,1.35),y=-282+250*Math.pow(t,1.25),w=11.1+7.8*t,rot=(side==='L'?1:-1)*13*Math.pow(1-t,1.2);
     const big=el('div',{className:'big',innerHTML:demoPic(c)});
-    const fs=faceSet(c,big),nodes=face==='back'?fs.back:fs.front;
-    const m=el('div',{className:'mini '+face});m.setAttribute('style',`left:${x}%;top:${y}%;--r:${r}deg;--s:${sc};--dl:-${(i*1.3).toFixed(1)}s`);m.append(...nodes);return m}));
+    const fs=faceSet(c,big),m=el('div',{className:'mini '+face});
+    m.setAttribute('style',`${side==='L'?'left':'right'}:${x.toFixed(2)}%;top:${y.toFixed(0)}px;width:clamp(90px,${w.toFixed(2)}vw,${(1.5*(140+98*t)).toFixed(0)}px);--r:${rot.toFixed(1)}deg;--dl:-${(i*.6).toFixed(2)}s;z-index:${i+1}`);
+    m.append(...(face==='back'?fs.back:fs.front));out.push(m)}
+  $('herocards').replaceChildren(...out);
 }
 function buildDemo(){
   const box=$('demo');const order=shuf(DEMO);let n=0,shown=false,busy=false,yes=0,no=0,nodes=[];
