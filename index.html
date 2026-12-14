@@ -43,9 +43,9 @@ header .brand{justify-self:center}
 .hnav a{font-weight:700;color:var(--mute);text-decoration:none;padding:8px 14px;border-radius:10px}
 .hnav a:hover,.hnav a[aria-current=page]{color:var(--ink)}
 .hnav a[aria-current=page]{background:var(--hov)}
-.burger{display:none;justify-self:end}
+.burger{display:none!important;justify-self:end}
 .mnav{display:none}
-@media(max-width:700px){header{grid-template-columns:1fr auto;padding-bottom:10px}header .brand{justify-self:start}.hnav{display:none}.burger{display:inline-flex}
+@media(max-width:700px){header{grid-template-columns:1fr auto;padding-bottom:10px}header .brand{justify-self:start}.hnav{display:none}.burger{display:inline-flex!important}
 .mnav:not([hidden]){display:flex;flex-direction:column;position:fixed;inset:0;z-index:60;background:var(--bg);padding:18px 20px;overflow:auto;animation:mnavIn .25s ease-out}
 .mnav .mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
 .mnav .mlinks{display:flex;flex-direction:column}
@@ -219,15 +219,27 @@ footer a.fbrand:hover{text-decoration:none}
 @media(max-width:700px){.fcols{grid-template-columns:1fr;gap:22px}}
 /* landing */
 .land{max-width:1120px;margin:0 auto}
-.hero2{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:28px 0 12px}
+.hero2{display:block;padding:28px 0 12px}
+.hcopy{text-align:center;margin-bottom:34px}
+.hcopy .lead{margin:0 auto 26px;max-width:640px}
+.hcopy .cta-row{justify-content:center}
+.herostage{display:grid;grid-template-columns:1fr minmax(0,420px) 1fr;gap:24px;align-items:center}
+.side{position:relative;height:470px;pointer-events:none;user-select:none}
+.mini{position:absolute;width:140px;height:190px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(170deg,var(--panel2),var(--panel));box-shadow:0 12px 24px var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;animation:miniFloat 7s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.mini.back{background:linear-gradient(170deg,var(--flip1),var(--flip2));border-color:var(--p)}
+.mini .big{width:84px;height:84px;margin-bottom:4px}.mini .big svg{width:100%;height:100%}
+.mini b{font-size:17px}.mini .zh{font:700 34px 'Noto Sans SC',sans-serif}.mini .py{color:var(--py);font-size:16px}.mini b.lg{font-size:24px}
+@keyframes miniFloat{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(calc(var(--r,0deg) + 2deg))}}
+@media(max-width:1000px){.side{display:none}.herostage{grid-template-columns:minmax(0,420px);justify-content:center}}
+@media(prefers-reduced-motion:reduce){.mini{animation:none;transform:rotate(var(--r,0deg))}}
 .eyebrow{display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:99px;background:var(--hov);border:1px solid var(--line);color:var(--link);font-weight:700;font-size:13px}
-.land h2.big{font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em;margin:0 0 18px;text-align:left}
+.land h2.big{font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em;margin:0 0 18px;text-align:center}
 .land h2.big .hl{color:var(--p);position:relative;white-space:nowrap}
 .lead{font-size:18px;line-height:1.6;color:var(--soft);max-width:520px;margin:0 0 26px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
 button.lg{padding:14px 26px;font-size:16px;border-radius:14px}
 .demo{display:flex;flex-direction:column;align-items:center;gap:0;max-width:420px;width:100%;justify-self:center}
-.demo .hint{align-self:flex-start;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--mute);margin:0 0 8px}
+.demo .hint{align-self:center;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--mute);margin:0 0 8px}
 .demo .hint .mark{width:40px;height:40px}
 .demo .bubble{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px 12px;font-size:14px}
 .deck{position:relative;width:100%;height:470px;animation:floaty 6s ease-in-out infinite}
@@ -364,10 +376,10 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;background-ima
   <div class="hero2">
     <div class="hcopy">
       <h2 class="big">Pictures make words <span class="hl">stick</span>.</h2>
-      <p class="lead">Paste your Mandarin words. Recallio finds the pinyin and a picture for each one, then helps you revise by flipping and swiping. Allo the elephant never forgets, and now neither will you.</p>
+      <p class="lead">Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.</p>
       <div class="cta-row"><button class="main lg" id="lStart">Start learning</button><button class="lg" id="lHow">See how it works</button></div>
     </div>
-    <div class="demo" id="demo" aria-label="Try a sample flashcard"></div>
+    <div class="herostage"><div class="side left" id="sideL" aria-hidden="true"></div><div class="demo" id="demo" aria-label="Try a sample flashcard"></div><div class="side right" id="sideR" aria-hidden="true"></div></div>
   </div>
   <section class="band" id="how" aria-labelledby="howT">
     <div class="howwrap" id="howwrap"><div class="howstick"><div class="howhead"><h3 id="howT">From a plain list of words to a deck you can revise in seconds.</h3></div><div class="howbody"><div class="steps" id="steps"></div></div></div></div>
@@ -382,11 +394,6 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;background-ima
     <div><b id="nTopics" data-n="0">0</b><span>topics</span></div>
   </section>
   <p class="small">The starter words come from my own Mandarin pocket vocabulary slides.</p>
-  <section class="band" aria-labelledby="alloT">
-    <h3 id="alloT">Meet Allo</h3>
-    <p class="sub">The elephant who never forgets (almost).</p>
-    <div class="story" id="story"></div>
-  </section>
   <section class="cta">
     <h3>Ready to recall?</h3>
     <button class="main lg" id="lStart2">Start learning</button>
@@ -537,7 +544,7 @@ const ZH={
 'Recallio, go to the home page':'Recallio，返回首页',
 'Mandarin picture flashcards':'中文图片闪卡',
 'Pictures make words stick.':'图片让单词<span class="hl">更好记</span>。',
-'Paste your Mandarin words. Recallio finds the pinyin and a picture for each one, then helps you revise by flipping and swiping. Allo the elephant never forgets, and now neither will you.':'粘贴你的中文单词，Recallio 会为每个词找到拼音和图片，再通过翻卡和滑动帮你复习。大象 Allo 从不忘事，现在你也不会。',
+'Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.':'短小精悍的闪卡，把汉字、读音和词义整合在一个清爽的画面里。没有多余的花哨，只有更聪明的记忆。',
 'Start learning':'开始学习','See how it works':'了解使用方法','How it works':'使用方法',
 'From a plain list of words to a deck you can revise in seconds.':'从一份简单的单词清单，到几秒就能复习的卡组。',
 'Made for remembering':'为记忆而设计','Small things that make revising easier.':'让复习更轻松的小功能。',
@@ -1114,6 +1121,15 @@ const DEMO=[
 const demoPic=d=>`<svg viewBox="0 0 200 140" aria-hidden="true">${d.art}</svg>`;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
+function buildSide(){
+  const spec=(box,items)=>$(box).replaceChildren(...items.map(([en,face,css])=>{
+    const c=DEMO.find(d=>d.en===en)||DEMO[0];
+    const big=el('div',{className:'big',innerHTML:demoPic(c)});
+    const fs=faceSet(c,big),nodes=face==='back'?fs.back:fs.front;
+    const m=el('div',{className:'mini '+face});m.setAttribute('style',css);m.append(...nodes);return m}));
+  spec('sideL',[['hotel','front','left:4%;top:2%;--r:-8deg;--dl:-1s'],['coffee','back','left:46%;top:30%;--r:5deg;--dl:-3s'],['apple','front','left:6%;top:58%;--r:-4deg;--dl:-5s']]);
+  spec('sideR',[['subway','back','right:4%;top:6%;--r:7deg;--dl:-2s'],['airport','front','right:42%;top:48%;--r:-6deg;--dl:-4s']]);
+}
 function buildDemo(){
   const box=$('demo');const order=shuf(DEMO);let n=0,shown=false,busy=false,yes=0,no=0,nodes=[];
   const hint=el('div',{className:'hint'},el('span',{className:'mark',innerHTML:alloSvg('wink')}),el('span',{className:'bubble',textContent:'Try me! Tap the card, then swipe it.'}));
@@ -1201,18 +1217,15 @@ function buildLanding(){
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches,counters=[$('nWords'),$('nTopics')];
   const setN=(e,v)=>{e.textContent=Math.round(v)};
   if(still||!('IntersectionObserver' in window))counters.forEach(e=>setN(e,+e.dataset.n));
-  else new IntersectionObserver((es,o)=>{for(const x of es)if(x.isIntersecting){
-    o.disconnect();const t0=performance.now(),D=1400;
-    const tick=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);counters.forEach(c=>setN(c,+c.dataset.n*e));if(k<1)requestAnimationFrame(tick)};
-    requestAnimationFrame(tick);break}},{threshold:.5}).observe($('nWords').closest('.numbers'));
-  $('story').replaceChildren(...[
-    ['proud','Elephants never forget.'],['forgot','But Allo forgot how to say airport in Mandarin.'],
-    ['pair','So Allo paired every word with a picture.'],['happy','Now Allo remembers it all. Your turn!']
-  ].map(([k,t])=>el('div',{className:'panel2',innerHTML:art(k)+`<p>${T(t)}</p>`})));
+  else{let raf=0;const box=$('nWords').closest('.numbers');
+    const run=()=>{cancelAnimationFrame(raf);const t0=performance.now(),D=2800;
+      const tick=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);counters.forEach(c=>setN(c,+c.dataset.n*e));if(k<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
+    counters.forEach(c=>setN(c,0));
+    new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting)run();else{cancelAnimationFrame(raf);counters.forEach(c=>setN(c,0))}}},{threshold:.5}).observe(box)}
   const start=()=>{openDeck('all');go('cards')};
   $('lStart').onclick=$('lStart2').onclick=start;
   $('lHow').onclick=()=>$('how').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-  buildDemo();
+  buildDemo();buildSide();
 }
 buildLanding();
 
