@@ -1448,14 +1448,21 @@ if(LANG==='zh')setLang('zh',true);
 // the #home hash targets the brand link, which then shows a focus ring on load; drop it
 const unfocusHome=()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.id==='home')a.blur()},0);addEventListener('hashchange',unfocusHome);addEventListener('load',unfocusHome);unfocusHome();
 
-// the word in the hero title keeps flipping: word -> 词 -> cí (zh: 图片 -> tú piàn -> picture)
-{let i=0;const find=()=>document.querySelector('#hcopy h2 .hl');
- window._hwReset=()=>{const sp=find();if(sp&&sp.dataset.base){sp.textContent=sp.dataset.base;delete sp.dataset.base;sp.classList.remove('cjk')}i=0};
+// the word in the hero title keeps flipping: word -> 词 -> cí (zh: 图片 -> tú piàn -> picture); "Picture every" stays put
+{let i=0;const find=()=>document.querySelector('#hcopy h2 .hl'),han=t=>/[\u4e00-\u9fff]/.test(t);
+ const cands=sp=>LANG==='zh'?[sp.dataset.base,'tú piàn','picture']:[sp.dataset.base,'词','cí'];
+ // reserve the width of the widest variant so the words in front never move
+ const fix=sp=>{if(!sp.dataset.base)sp.dataset.base=sp.textContent;sp.style.width='';
+  const m=sp.cloneNode(false);m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;width:auto;left:0;top:0';sp.parentNode.append(m);
+  let w=0;for(const t of cands(sp)){m.textContent=t;m.className='hl'+(han(t)?' cjk':'');w=Math.max(w,m.getBoundingClientRect().width)}
+  m.remove();sp.style.width=Math.ceil(w)+2+'px';sp.style.textAlign='left'};
+ const ensure=()=>{const sp=find();if(sp&&!$('landing').hidden)fix(sp)};
+ window._hwReset=()=>{const sp=find();if(sp&&sp.dataset.base){sp.textContent=sp.dataset.base;delete sp.dataset.base;sp.classList.remove('cjk');sp.style.width=''}i=0;setTimeout(ensure,120)};
  const tick=()=>{const sp=find();if(!sp||$('landing').hidden||document.hidden)return;
-  if(!sp.dataset.base)sp.dataset.base=sp.textContent;
-  const L=LANG==='zh'?[sp.dataset.base,'tú piàn','picture']:[sp.dataset.base,'词','cí'];
-  i=(i+1)%L.length;const t=L[i],f=(a,b)=>[{transform:`perspective(500px) rotateX(${a}deg)`,opacity:a?0:1},{transform:`perspective(500px) rotateX(${b}deg)`,opacity:b?0:1}];
-  sp.animate(f(0,-90),{duration:240,easing:'ease-in'}).onfinish=()=>{sp.textContent=t;sp.classList.toggle('cjk',/[\u4e00-\u9fff]/.test(t));sp.animate(f(90,0),{duration:320,easing:'ease-out'})}};
+  if(!sp.dataset.base||!sp.style.width)fix(sp);
+  const L=cands(sp);i=(i+1)%L.length;const t=L[i],f=(a,b)=>[{transform:`perspective(500px) rotateX(${a}deg)`,opacity:a?0:1},{transform:`perspective(500px) rotateX(${b}deg)`,opacity:b?0:1}];
+  sp.animate(f(0,-90),{duration:240,easing:'ease-in'}).onfinish=()=>{sp.textContent=t;sp.classList.toggle('cjk',han(t));sp.animate(f(90,0),{duration:320,easing:'ease-out'})}};
+ setTimeout(ensure,300);if(document.fonts)document.fonts.ready.then(ensure);addEventListener('resize',()=>{if(!i)ensure()});addEventListener('hashchange',()=>setTimeout(ensure,50));
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(tick,2400);}
 </script>
 </body>
