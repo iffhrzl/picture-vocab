@@ -426,6 +426,13 @@ html[lang=en] .land h2.big .mk{font-style:normal}
 .pin .hcopy{position:relative;left:auto;top:auto;transform:none;width:min(66%,900px);margin:0 auto;padding:64px 40px 88px;border:2.5px solid var(--ol);border-radius:28px;background:var(--panel);box-shadow:6px 6px 0 var(--ol);z-index:2}
 .gframe{position:relative;left:auto;top:auto;width:min(78%,1040px);margin:-48px auto 0;padding:16px;gap:16px;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--panel);pointer-events:none}
 @media(max-width:1100px){.scene{width:auto;margin-left:0}.pin{padding:70px 0 30px;overflow:visible}.pin .hcopy{width:auto;padding:34px 20px;box-shadow:5px 5px 0 var(--ol)}.gframe,.herocards{display:none}}
+
+/* hero box fills the screen under the navbar; the grid box only peeks above the fold */
+.pin{padding:0 0 70px}
+.pin .hcopy{width:calc(100vw - var(--sbw,0px) - 40px);min-height:calc(100svh - var(--navh,103px) - 24px);margin:0 auto;padding:40px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.pin .hcopy .cta-row{margin:0}
+.gframe{margin-top:-36px}
+@media(max-width:1100px){.pin{padding:70px 0 30px}.pin .hcopy{width:auto;min-height:0;display:block;padding:34px 20px}}
 </style>
 </head>
 <body>
@@ -1280,6 +1287,7 @@ function buildSide(){
     if($('landing').hidden)return;
     if(innerWidth<=1100)return;
     // everything scrolls normally; only the cards travel from around the title box into the grey slots below it
+    pin.style.setProperty('--sbw',Math.max(0,innerWidth-document.documentElement.clientWidth)+'px');pin.style.setProperty('--navh',(pin.getBoundingClientRect().top+scrollY)+'px');
     const pr=pin.getBoundingClientRect(),W=pr.width,gf=$('gframe'),sl=[...gf.children].map(e=>e.getBoundingClientRect());
     if(!sl.length||!sl[0].width)return;
     const gw=sl[0].width,hr=hc.getBoundingClientRect(),Hr=hr.bottom-pr.top-20;
