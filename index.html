@@ -250,25 +250,17 @@ button.lg{padding:14px 26px;font-size:16px;border-radius:14px}
 .band>.sub{text-align:center;color:var(--mute);margin:0 auto 32px;max-width:560px}
 .howwrap{height:300vh;position:relative}
 .howstick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:28px}
-.howhead h3{font-size:clamp(28px,4vw,40px);text-align:center;margin:0 0 8px}
-.howhead .sub{text-align:center;color:var(--mute);margin:0 auto;max-width:560px}
-.howbody{display:grid;grid-template-columns:84px minmax(0,1fr);gap:32px;align-items:center}
-.hownums{display:flex;flex-direction:column;align-items:center;gap:0;position:relative}
-.hownums button{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;padding:0;font:700 22px 'Bricolage Grotesque',sans-serif;background:var(--panel);border:2px solid var(--line);color:var(--mute);transition:background .3s,color .3s,border-color .3s,transform .3s}
-.hownums button+button{margin-top:34px}
-.hownums button+button::before{content:'';position:absolute;left:50%;bottom:100%;width:2px;height:34px;margin-left:-1px;background:var(--line);transition:background .3s}
-.hownums button.done+button::before,.hownums button.on::before{background:var(--p)}
-.hownums button.on{background:var(--p);border-color:var(--p);color:var(--onp);transform:scale(1.12)}
-.hownums button.done{border-color:var(--p);color:var(--p)}
+.howhead h3{font-size:clamp(26px,4.2vw,48px);line-height:1.1;letter-spacing:-.03em;text-align:center;margin:0 auto;max-width:860px}
+.howbody{display:grid;grid-template-columns:minmax(0,1fr);padding-top:64px}
 .steps{display:grid;grid-template-columns:minmax(0,1fr)}
-.step{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:36px;opacity:0;transform:translateY(40px);pointer-events:none;transition:opacity .5s,transform .5s}
+.step{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:36px;opacity:0;transform:translateY(120%);pointer-events:none;transition:opacity .5s,transform .7s cubic-bezier(.3,.1,.2,1);box-shadow:0 -10px 30px var(--sh)}
 .step.on{opacity:1;transform:none;pointer-events:auto}
-.step.past{transform:translateY(-40px)}
+.step.past{opacity:1;transform:translateY(calc(var(--d,1)*-24px)) scale(calc(1 - var(--d,1)*.045))}
 .step .st{text-align:left}
 .step .art{width:100%;max-width:320px;height:auto;display:block;margin:0 auto}
 .step h4{margin:0 0 10px;font:700 clamp(26px,3.4vw,38px)/1.1 'Bricolage Grotesque',sans-serif}
 .step p{margin:0;color:var(--mute);font-size:18px}
-@media(prefers-reduced-motion:reduce){.step,.hownums button{transition:none}}
+@media(prefers-reduced-motion:reduce){.step}
 .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
 .feat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
 .feat .fi{width:44px;height:44px;border-radius:12px;background:var(--hov2);color:var(--p);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
@@ -296,7 +288,7 @@ button.lg{padding:14px 26px;font-size:16px;border-radius:14px}
 .a-line{fill:none;stroke:var(--p);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .a-yes{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .a-no{fill:none;stroke:var(--amber);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:900px){.howwrap{height:260vh}.howstick{gap:18px}.howhead h3{font-size:28px}.howbody{grid-template-columns:48px minmax(0,1fr);gap:12px}.hownums button{width:44px;height:44px;font-size:18px}.hownums button+button{margin-top:18px}.hownums button+button::before{display:none}.step{grid-template-columns:1fr;gap:12px;padding:20px 16px;text-align:center}.step .st{text-align:center}.step .art{max-width:190px}.hero2{grid-template-columns:1fr;gap:28px}.story{grid-template-columns:repeat(2,1fr)}.numbers{gap:12px}.land h2.big{text-align:center}.hcopy{text-align:center}.lead{margin-left:auto;margin-right:auto}.cta-row{justify-content:center}.band{margin-top:64px}}
+@media(max-width:900px){.howwrap{height:260vh}.howstick{gap:18px}.howhead h3{font-size:26px}.howbody{padding-top:48px}.step{grid-template-columns:1fr;gap:12px;padding:20px 16px;text-align:center}.step .st{text-align:center}.step .art{max-width:190px}.hero2{grid-template-columns:1fr;gap:28px}.story{grid-template-columns:repeat(2,1fr)}.numbers{gap:12px}.land h2.big{text-align:center}.hcopy{text-align:center}.lead{margin-left:auto;margin-right:auto}.cta-row{justify-content:center}.band{margin-top:64px}}
 @media(max-width:480px){.story{grid-template-columns:1fr}}
 button.ghost{border-color:transparent;background:none}
 button.ghost:hover:not(:disabled){background:var(--hov);border-color:transparent}
@@ -378,7 +370,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;background-ima
     <div class="demo" id="demo" aria-label="Try a sample flashcard"></div>
   </div>
   <section class="band" id="how" aria-labelledby="howT">
-    <div class="howwrap" id="howwrap"><div class="howstick"><div class="howhead"><h3 id="howT">How it works</h3><p class="sub">From a plain list of words to a deck you can revise in seconds.</p></div><div class="howbody"><div class="hownums" id="hownums" role="group" aria-label="Steps"></div><div class="steps" id="steps"></div></div></div></div>
+    <div class="howwrap" id="howwrap"><div class="howstick"><div class="howhead"><h3 id="howT">From a plain list of words to a deck you can revise in seconds.</h3></div><div class="howbody"><div class="steps" id="steps"></div></div></div></div>
   </section>
   <section class="band" aria-labelledby="featT">
     <h3 id="featT">Made for remembering</h3>
@@ -396,9 +388,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;background-ima
     <div class="story" id="story"></div>
   </section>
   <section class="cta">
-    <div id="ctaArt"></div>
     <h3>Ready to recall?</h3>
-    <p>Your first <span id="ctaCount">692</span> words are waiting.</p>
     <button class="main lg" id="lStart2">Start learning</button>
   </section>
 </section>
@@ -638,8 +628,7 @@ const ZHP=[ // long paragraphs matched by their first words (P, LI, LABEL)
 ['Pictures come from Wikipedia and Wikimedia','图片来自维基百科和维基媒体，仍受其各自许可协议约束。下载的卡片仅供个人学习使用；如果分享，请注明原图来源。'],
 ['You keep ownership of the words','你保留自己添加的单词和图片的所有权。请只上传你有权使用的图片。'],
 ['Your data lives in your browser.','你的数据保存在你的浏览器中，请自行备份。数据丢失我不承担责任。'],
-['I may change or remove features','我可能随时更改或移除功能。'],
-['Your first ','你的前 <span id="ctaCount">692</span> 个单词正在等你。']
+['I may change or remove features','我可能随时更改或移除功能。']
 ];
 let I18N_UNDO=[];
 function applyStatic(){
@@ -1191,16 +1180,12 @@ function buildLanding(){
     ['pics','Pictures appear','Pinyin and a picture are added for every word. No hunting for images.'],
     ['swipe','Revise by swiping','Flip the card, then swipe right if you know it and left if you do not.']
   ].map(([k,t,d])=>el('div',{className:'step',innerHTML:art(k)+`<div class="st"><h4>${T(t)}</h4><p>${T(d)}</p></div>`})));
-  // "How it works": the steps are revealed one by one while scrolling; the numbers jump to a step
-  {const kids=[...$('steps').children],nums=$('hownums'),wrap=$('howwrap');
-   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // "How it works": the step cards stack on top of each other as you scroll
+  {const kids=[...$('steps').children],wrap=$('howwrap');
    const range=()=>wrap.offsetHeight-innerHeight;
-   const goStep=i=>scrollTo({top:wrap.getBoundingClientRect().top+scrollY+(i+.5)/kids.length*range(),behavior:reduce?'auto':'smooth'});
-   nums.replaceChildren(...kids.map((_,i)=>el('button',{textContent:String(i+1),ariaLabel:T('Step')+' '+(i+1),onclick:()=>goStep(i)})));
    let cur=-1;
    const setStep=i=>{if(i===cur)return;cur=i;
-     kids.forEach((k,j)=>{k.classList.toggle('on',j===i);k.classList.toggle('past',j<i);k.setAttribute('aria-hidden',String(j!==i))});
-     [...nums.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})};
+     kids.forEach((k,j)=>{k.style.zIndex=j+1;k.style.setProperty('--d',i-j);k.classList.toggle('on',j===i);k.classList.toggle('past',j<i);k.setAttribute('aria-hidden',String(j!==i))})};
    const onScroll=()=>{if($('landing').hidden)return;const pr=Math.max(0,Math.min(.9999,-wrap.getBoundingClientRect().top/Math.max(1,range())));setStep(Math.floor(pr*kids.length))};
    if(window._howScroll)removeEventListener('scroll',window._howScroll);
    window._howScroll=onScroll;addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
@@ -1220,12 +1205,10 @@ function buildLanding(){
     o.disconnect();const t0=performance.now(),D=1400;
     const tick=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);counters.forEach(c=>setN(c,+c.dataset.n*e));if(k<1)requestAnimationFrame(tick)};
     requestAnimationFrame(tick);break}},{threshold:.5}).observe($('nWords').closest('.numbers'));
-  $('ctaCount').textContent=words;
   $('story').replaceChildren(...[
     ['proud','Elephants never forget.'],['forgot','But Allo forgot how to say airport in Mandarin.'],
     ['pair','So Allo paired every word with a picture.'],['happy','Now Allo remembers it all. Your turn!']
   ].map(([k,t])=>el('div',{className:'panel2',innerHTML:art(k)+`<p>${T(t)}</p>`})));
-  $('ctaArt').innerHTML=art('cta');
   const start=()=>{openDeck('all');go('cards')};
   $('lStart').onclick=$('lStart2').onclick=start;
   $('lHow').onclick=()=>$('how').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
