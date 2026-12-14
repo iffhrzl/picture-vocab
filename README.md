@@ -27,6 +27,7 @@ So I made Picture Words. I paste a list of words, the pinyin and pictures are ad
 - An All cards view to browse, search and revise every topic together
 - Topics you can add, rename and delete
 - Select cards and download them as individual PNG images (in the current light or dark theme), and back up or restore your words
+- A Contact page that emails feedback to me
 - Light and dark themes (the sun or moon button in the footer)
 
 ## Files

@@ -36,8 +36,9 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
 .mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--cyan));color:#06122B;display:flex;align-items:center;justify-content:center;font:700 22px 'Noto Sans SC',sans-serif}
 .tag{background:var(--tagbg);color:var(--tagink);border:1px solid var(--tagline);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
-#aboutLink{margin-left:auto;font-weight:700;color:var(--mute);text-decoration:none;padding:8px 14px;border-radius:10px}
-#aboutLink:hover,#aboutLink[aria-current=page]{color:var(--ink)}
+.topnav{margin-left:auto;display:flex;gap:4px}
+.topnav a{font-weight:700;color:var(--mute);text-decoration:none;padding:8px 14px;border-radius:10px}
+.topnav a:hover,.topnav a[aria-current=page]{color:var(--ink)}
 a{color:var(--link)}
 .layout{display:flex;gap:22px;align-items:flex-start}
 aside{width:250px;flex:none;position:sticky;top:14px;max-height:calc(100vh - 28px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
@@ -102,8 +103,8 @@ td input:hover,td input:focus{border-color:var(--line);background:var(--inset)}
 td .pic{width:76px;height:58px;border-radius:8px}
 td .tools{gap:4px;white-space:nowrap;margin:0}
 .revise{display:flex;gap:18px;align-items:flex-start}
-.stage{flex:1;min-width:0;max-width:460px;margin:0 auto;text-align:center;overflow-x:clip}
-.flash{position:relative;border:1px solid var(--line);border-radius:26px;padding:22px;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:linear-gradient(170deg,var(--panel2),var(--panel));box-shadow:0 24px 50px var(--sh),0 14px 0 -6px var(--edge),0 15px 0 -6px var(--line)}
+.stage{flex:1;min-width:0;max-width:506px;margin:0 auto;text-align:center;overflow-x:clip;padding:8px 22px 6px}
+.flash{position:relative;border:1px solid var(--line);border-radius:26px;padding:22px;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:linear-gradient(170deg,var(--panel2),var(--panel));margin-bottom:26px;box-shadow:0 12px 24px var(--sh),0 14px 0 -6px var(--edge),0 15px 0 -6px var(--line)}
 .flash img{pointer-events:none}
 .flash .big{width:100%;height:200px;background:var(--tile);border-radius:16px;padding:8px;color:#3A4670;display:flex;align-items:center;justify-content:center;font-size:15px}
 .flash .zh{font:700 46px 'Noto Sans SC',sans-serif;margin:6px 0}
@@ -115,7 +116,7 @@ td .tools{gap:4px;white-space:nowrap;margin:0}
 .stamp{position:absolute;top:14px;padding:4px 10px;border:3px solid;border-radius:10px;font-weight:700;opacity:0;background:var(--stampbg)}
 .stamp.yes{left:14px;color:var(--green)}
 .stamp.no{right:14px;color:var(--amber)}
-.stage .row{justify-content:center;margin-top:26px}
+.stage .row{justify-content:center;margin-top:34px;position:relative;z-index:1}
 button.no{border-color:var(--noline);color:var(--amber);background:var(--nobg);min-height:52px;flex:1}
 button.yes{border-color:var(--green);background:var(--green);color:var(--onyes);min-height:52px;flex:1}
 .panel{width:250px;flex:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
@@ -125,7 +126,7 @@ button.yes{border-color:var(--green);background:var(--green);color:var(--onyes);
 #reviewList li span{flex:1;min-width:0;overflow-wrap:anywhere}
 #reviewList b{color:var(--ink);font-size:18px}
 #reviewList button{padding:3px 9px;font-size:12px}
-article{max-width:660px;line-height:1.7;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 26px 20px}
+article{max-width:660px;margin:0 auto;line-height:1.7;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 26px 20px}
 #paste{width:100%;min-height:130px;margin-top:8px}
 dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(360px,92vw);padding:20px;box-shadow:0 30px 80px var(--sh2)}
 #addDlg{width:min(460px,92vw)}
@@ -150,6 +151,12 @@ button.icon{border:0;background:none;width:40px;height:40px;padding:0;display:fl
 button.icon:hover:not(:disabled){color:var(--ink);background:var(--hov)}
 button.icon svg{width:22px;height:22px}
 article h3{margin:22px 0 4px}
+article h2{font-size:44px;text-align:center;margin:22px 0 18px}
+@media(max-width:700px){article h2{font-size:34px}}
+article label{display:block;font-weight:700;margin:14px 0 0}
+article label input,article label textarea{display:block;width:100%;margin-top:6px;font-weight:500}
+article form button{margin-top:16px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 #pickBar{position:sticky;bottom:12px;z-index:6;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--p);border-radius:16px;padding:10px 12px;margin-top:14px;box-shadow:0 12px 30px var(--sh)}
 #pickBar .count{flex:1 1 120px;font-weight:700}
 .selecting .pic{pointer-events:none}
@@ -161,6 +168,14 @@ article h3{margin:22px 0 4px}
 tr.picked td{background:var(--hov2)}
 td.pk{width:44px}
 td.pk .tick{display:flex;position:static}
+.fcols{display:grid;grid-template-columns:auto auto 1fr;gap:24px 72px}
+.fcol{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.fcol.right{align-items:flex-end;text-align:right}
+.fcol h4{margin:0 0 4px;font:700 12px 'Nunito Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);opacity:.8}
+.social.stack{flex-direction:column;align-items:flex-end;gap:10px}
+.fbottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.fbottom .copy{margin:0}
+@media(max-width:700px){.fcols{grid-template-columns:1fr 1fr;gap:24px}.fcol.right{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -168,12 +183,12 @@ td.pk .tick{display:flex;position:static}
 <header>
   <div class="hl"><a id="home" class="brand" href="#" aria-label="Picture Words, go to All cards"><span class="mark" aria-hidden="true">词</span><h1><span class="zh">看图识词</span><span class="en">Picture Words</span></h1></a>
   <span class="tag">work-in-progress</span></div>
-  <a id="aboutLink" href="#about">About</a>
+  <div class="topnav"><a id="contactLink" href="#contact">Contact</a><a id="aboutLink" href="#about">About</a></div>
 </header>
 
 <article id="aboutView" hidden>
-  <p><a href="#">← Back to my words</a></p>
-  <h2>Why I made this</h2>
+  <h2>About</h2>
+  <h3>Why I made this</h3>
   <p>I keep all the Mandarin vocabulary I learn in a slide deck. I need pictures to remember words, so each slide looks like a page from a picture vocabulary book: the Chinese characters, the pinyin and the English meaning, with a picture.</p>
   <p>Making those slides by hand was slow. I had to:</p>
   <ul><li>draw the rectangles</li><li>find pictures</li><li>put each card together</li><li>add the words one by one</li></ul>
@@ -184,8 +199,20 @@ td.pk .tick{display:flex;position:static}
   <p class="social" id="aboutLinks"></p>
 </article>
 
+<article id="contactView" hidden>
+  <h2>Contact</h2>
+  <p>Got a comment, a bug report or an idea for Picture Words? Send me a message and it goes straight to my email.</p>
+  <form id="contactForm">
+    <label>Your name<input name="name" required autocomplete="name" maxlength="80"></label>
+    <label>Your email, so I can reply<input name="email" type="email" required autocomplete="email" maxlength="120"></label>
+    <label>Message<textarea name="message" required rows="6" maxlength="3000"></textarea></label>
+    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="main" id="sendBtn">Send message</button>
+    <p id="contactStatus" role="status"></p>
+  </form>
+</article>
+
 <article id="privacyView" hidden>
-  <p><a href="#">← Back to my words</a></p>
   <h2>Privacy</h2>
   <p>Picture Words has no accounts, no sign-in and no ads, and I don't run analytics on it.</p>
   <ul>
@@ -193,11 +220,10 @@ td.pk .tick{display:flex;position:static}
     <li><b>Services the page loads.</b> Fonts come from Google Fonts and the pinyin library from jsDelivr, so those services can see your IP address as with any website. Pictures are looked up by the English word on Wikipedia and shown from Wikimedia.</li>
     <li><b>Hosting.</b> The site is hosted on GitHub Pages, which may keep standard server logs.</li>
   </ul>
-  <p class="small">Questions? Email me using the link at the bottom of the page.</p>
+  <p class="small">Messages you send from the Contact page (your name, email and message) are delivered to my email through the FormSubmit service and aren't stored by this site. Or email me directly using the link in the footer.</p>
 </article>
 
 <article id="termsView" hidden>
-  <p><a href="#">← Back to my words</a></p>
   <h2>Terms &amp; Conditions</h2>
   <ul>
     <li>Picture Words is a free personal project and a work in progress. It is provided "as is", with no promise that it will always be available or free of mistakes.</li>
@@ -276,12 +302,15 @@ td.pk .tick{display:flex;position:static}
 </div>
 </div>
 <footer>
-  <div class="frow">
-    <nav aria-label="Legal" class="legal"><a href="#privacy">Privacy</a><a href="#terms">Terms &amp; Conditions</a></nav>
-    <p class="social" id="footLinks"></p>
+  <div class="fcols">
+    <div class="fcol"><h4>Explore</h4><a href="#" id="fCards">Cards</a><a href="#" id="fRevise">Revise</a></div>
+    <div class="fcol"><h4>Legal</h4><a href="#privacy">Privacy</a><a href="#terms">Terms &amp; Conditions</a></div>
+    <div class="fcol right"><h4>Connect</h4><div class="social stack" id="footLinks"></div></div>
+  </div>
+  <div class="fbottom">
+    <p class="small copy">2026 · A project by <a href="https://iffahrezali.framer.website" target="_blank" rel="noopener">Iffah Rezali</a></p>
     <button id="theme" class="icon" aria-label="Switch to light mode"></button>
   </div>
-  <p class="small copy">2026 · A project by <a href="https://iffahrezali.framer.website" target="_blank" rel="noopener">Iffah Rezali</a></p>
 </footer>
 </main>
 
@@ -678,7 +707,6 @@ function study(){
   turned=false;
   swipeable(card);
   const extra=[];
-  if(shown)extra.push(el('button',{textContent:'Play',ariaLabel:'Hear it',onclick:()=>speak(c.zh)}));
   if(undo&&deck().cards.includes(undo.c))extra.push(el('button',{textContent:'Undo',onclick:()=>{undo.c.review=undo.review;bag=undo.bag;current=last=undo.c;undo=null;shown=false;$('only').checked=false;save();study()}}));
   box.replaceChildren(card,
     el('div',{className:'row'},el('button',{className:'no',textContent:'← Need review',onclick:()=>mark(false)}),el('button',{className:'yes',textContent:'Mastered →',onclick:()=>mark(true)})),
@@ -697,11 +725,11 @@ document.addEventListener('keydown',e=>{
   }else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(!e.repeat)mark(e.key==='ArrowRight')}
 });
 const tab=revise=>{$('cardsView').hidden=revise;$('reviseView').hidden=!revise;$('tabCards').setAttribute('aria-selected',!revise);$('tabRevise').setAttribute('aria-selected',revise);render()};
-const pages={about:'aboutView',privacy:'privacyView',terms:'termsView'};
+const pages={about:'aboutView',contact:'contactView',privacy:'privacyView',terms:'termsView'};
 const route=()=>{const h=location.hash.slice(1),on=pages[h];
   for(const k in pages)$(pages[k]).hidden=k!==h;
   $('appView').hidden=!!on;
-  if(h==='about')$('aboutLink').setAttribute('aria-current','page');else $('aboutLink').removeAttribute('aria-current');
+  for(const k of ['about','contact']){const l=$(k+'Link');if(h===k)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')}
   if(on)scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 const ICON={
@@ -711,6 +739,26 @@ const ICON={
   Email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>'};
 const LINKS=[['GitHub','https://github.com/iffhrzl'],['LinkedIn','https://linkedin.com/in/iffahrezali'],['Behance','https://behance.net/iffahrezali'],['Email','mailto:iffahrezali841@gmail.com']];
 for(const id of ['aboutLinks','footLinks'])$(id).replaceChildren(...LINKS.map(([t,h])=>el('a',{innerHTML:ICON[t]+'<span>'+t+'</span>',href:h,...(h.startsWith('http')?{target:'_blank',rel:'noopener'}:{}),ariaLabel:t==='Email'?'Email Iffah':t+' (opens in a new tab)'})));
+const goApp=revise=>e=>{e.preventDefault();if(location.hash)history.pushState(null,'',location.pathname+location.search);route();tab(revise);scrollTo(0,0);if(revise)focusCard()};
+$('fCards').onclick=goApp(false);$('fRevise').onclick=goApp(true);
+const MAIL='iffahrezali841@gmail.com';
+$('contactForm').onsubmit=async e=>{
+  e.preventDefault();
+  const f=e.target,st=$('contactStatus'),btn=$('sendBtn'),d=Object.fromEntries(new FormData(f));
+  if(d._honey)return;
+  btn.disabled=true;st.replaceChildren('Sending…');
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({name:d.name,email:d.email,message:d.message,_replyto:d.email,_subject:'Picture Words message from '+d.name,_template:'table',_captcha:'false'})});
+    const j=await r.json();
+    if(!r.ok||String(j.success)!=='true')throw new Error('failed');
+    f.reset();st.replaceChildren('Thank you! Your message was sent.');
+  }catch(x){
+    const href='mailto:'+MAIL+'?subject='+encodeURIComponent('Picture Words message from '+d.name)+'&body='+encodeURIComponent(d.message+'\n\n'+d.name+' <'+d.email+'>');
+    st.replaceChildren('Sorry, that did not send. ',el('a',{href,textContent:'Email me directly instead'}),'.');
+  }
+  btn.disabled=false;
+};
 const SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
 const SUN=SVG+'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const MOON=SVG+'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
