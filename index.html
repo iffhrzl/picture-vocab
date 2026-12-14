@@ -223,14 +223,17 @@ footer a.fbrand:hover{text-decoration:none}
 .hcopy{text-align:center;margin-bottom:34px}
 .hcopy .lead{margin:0 auto 26px;max-width:640px}
 .hcopy .cta-row{justify-content:center}
-.herostage{display:grid;grid-template-columns:1fr minmax(0,420px) 1fr;gap:24px;align-items:center}
-.side{position:relative;height:470px;pointer-events:none;user-select:none}
-.mini{position:absolute;width:140px;height:190px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(170deg,var(--panel2),var(--panel));box-shadow:0 12px 24px var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;animation:miniFloat 7s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.herotop{position:relative;display:flex;align-items:center;justify-content:center;min-height:calc(100svh - 240px);padding:20px 0}
+.herotop .hcopy{margin:0;position:relative;z-index:1}
+.herostage{display:flex;justify-content:center;margin-top:10px}
+.side{position:absolute;top:0;bottom:0;width:200px;pointer-events:none;user-select:none}
+.side.left{left:0}.side.right{right:0}
+.mini{position:absolute;width:128px;height:172px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(170deg,var(--panel2),var(--panel));box-shadow:0 12px 24px var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;animation:miniFloat 7s ease-in-out infinite;animation-delay:var(--dl,0s)}
 .mini.back{background:linear-gradient(170deg,var(--flip1),var(--flip2));border-color:var(--p)}
-.mini .big{width:84px;height:84px;margin-bottom:4px}.mini .big svg{width:100%;height:100%}
+.mini .big{width:76px;height:76px;margin-bottom:4px}.mini .big svg{width:100%;height:100%}
 .mini b{font-size:17px}.mini .zh{font:700 34px 'Noto Sans SC',sans-serif}.mini .py{color:var(--py);font-size:16px}.mini b.lg{font-size:24px}
 @keyframes miniFloat{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(calc(var(--r,0deg) + 2deg))}}
-@media(max-width:1000px){.side{display:none}.herostage{grid-template-columns:minmax(0,420px);justify-content:center}}
+@media(max-width:1100px){.side{display:none}.herotop{min-height:0}}
 @media(prefers-reduced-motion:reduce){.mini{animation:none;transform:rotate(var(--r,0deg))}}
 .eyebrow{display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:99px;background:var(--hov);border:1px solid var(--line);color:var(--link);font-weight:700;font-size:13px}
 .land h2.big{font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em;margin:0 0 18px;text-align:center}
@@ -375,12 +378,12 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;background-ima
 
 <section id="landing" class="land" hidden>
   <div class="hero2">
-    <div class="hcopy">
-      <h2 class="big">Picture every <span class="hl">word</span>.</h2>
+    <div class="herotop"><div class="side left" id="sideL" aria-hidden="true"></div><div class="hcopy">
+      <h2 class="big">Picture every <span class="hl">word</span></h2>
       <p class="lead">Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.</p>
       <div class="cta-row"><button class="main lg" id="lStart">Start learning</button><button class="lg" id="lHow">See how it works</button></div>
-    </div>
-    <div class="herostage"><div class="side left" id="sideL" aria-hidden="true"></div><div class="demo" id="demo" aria-label="Try a sample flashcard"></div><div class="side right" id="sideR" aria-hidden="true"></div></div>
+    </div><div class="side right" id="sideR" aria-hidden="true"></div></div>
+    <div class="herostage"><div class="demo" id="demo" aria-label="Try a sample flashcard"></div></div>
   </div>
   <section class="band" id="how" aria-labelledby="howT">
     <div class="howwrap" id="howwrap"><div class="howstick"><div class="howhead"><h3 id="howT">From a plain list of words to a deck you can revise in seconds.</h3></div><div class="howbody"><div class="steps" id="steps"></div></div></div></div>
@@ -544,7 +547,7 @@ const ZH={
 '2026 · A project by Iffah Rezali':'2026 · 由 <a href="https://iffahrezali.framer.website" target="_blank" rel="noopener">Iffah Rezali</a> 制作的项目',
 'Recallio, go to the home page':'Recallio，返回首页',
 'Mandarin picture flashcards':'中文图片闪卡',
-'Picture every word.':'为每个词配上<span class="hl">图片</span>。',
+'Picture every word':'为每个词配上<span class="hl">图片</span>',
 'Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.':'短小精悍的闪卡，把汉字、读音和词义整合在一个清爽的画面里。没有多余的花哨，只有更聪明的记忆。',
 'Start learning':'开始学习','See how it works':'了解使用方法','How it works':'使用方法',
 'From a plain list of words to a deck you can revise in seconds.':'从一份简单的单词清单，到几秒就能复习的卡组。',
@@ -1128,8 +1131,8 @@ function buildSide(){
     const big=el('div',{className:'big',innerHTML:demoPic(c)});
     const fs=faceSet(c,big),nodes=face==='back'?fs.back:fs.front;
     const m=el('div',{className:'mini '+face});m.setAttribute('style',css);m.append(...nodes);return m}));
-  spec('sideL',[['hotel','front','left:4%;top:-9%;--r:-8deg;--dl:-1s'],['coffee','back','left:46%;top:18%;--r:5deg;--dl:-3s'],['apple','front','left:6%;top:44%;--r:-4deg;--dl:-5s']]);
-  spec('sideR',[['subway','back','right:4%;top:-6%;--r:7deg;--dl:-2s'],['airport','front','right:42%;top:34%;--r:-6deg;--dl:-4s']]);
+  spec('sideL',[['hotel','front','left:0;top:4%;--r:-8deg;--dl:-1s'],['coffee','back','left:56px;top:36%;--r:5deg;--dl:-3s'],['apple','front','left:4px;top:66%;--r:-4deg;--dl:-5s']]);
+  spec('sideR',[['subway','back','right:0;top:10%;--r:7deg;--dl:-2s'],['airport','front','right:50px;top:52%;--r:-6deg;--dl:-4s']]);
 }
 function buildDemo(){
   const box=$('demo');const order=shuf(DEMO);let n=0,shown=false,busy=false,yes=0,no=0,nodes=[];
