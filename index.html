@@ -457,12 +457,13 @@ html .land h2.big .hl.cjk{font-style:normal;font-family:'Noto Sans SC','Bricolag
 .cta .ctaT{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;white-space:nowrap}
 .pix{display:block;width:min(100%,1400px);height:auto;margin:8px auto 14px;cursor:crosshair}
 
-/* ripped-paper footer edge that reveals the wordmark */
-.rip{--u:min(1400px,100vw);position:relative;height:calc(var(--u)*.2);background:var(--p);overflow:hidden;margin-top:-8px}
-.ripword{position:absolute;left:0;right:0;bottom:calc(var(--u)*.012);text-align:center;font-weight:900;font-size:calc(var(--u)*.215);line-height:.8;letter-spacing:-.045em;color:#181C24;white-space:nowrap;user-select:none}
-.ripedge{position:absolute;left:0;top:-1px;width:100%;height:calc(var(--u)*.115);overflow:visible;filter:drop-shadow(0 5px 6px rgba(0,0,0,.28))}
+/* ripped-paper footer edge: a corner of the wordmark peeks out at the bottom right */
+.rip{--u:min(1400px,100vw);position:relative;height:calc(var(--u)*.105);background:#181C24;overflow:hidden;margin-top:-6px}
+:root:not([data-theme=light]) .rip{background:#E9E6DF}
+.ripword{position:absolute;right:calc(var(--u)*.03);top:calc(var(--u)*.012);font-family:'Bricolage Grotesque','Lilita One',sans-serif;font-weight:700;font-size:calc(var(--u)*.16);line-height:1;letter-spacing:-.035em;color:#FF7A1A;white-space:nowrap;user-select:none}
+.ripedge{position:absolute;left:0;top:-1px;width:100%;height:calc(100% + 1px);overflow:visible;filter:drop-shadow(0 4px 5px rgba(0,0,0,.25))}
 .ripedge .pap{fill:var(--bg)}
-.ripedge .fib{fill:#fff}
+.ripedge .fib{fill:#E4E1DA}
 :root:not([data-theme=light]) .ripedge .fib{fill:#2E3544}
 </style>
 </head>
@@ -640,7 +641,7 @@ html .land h2.big .hl.cjk{font-style:normal;font-family:'Noto Sans SC','Bricolag
   </div>
 </footer>
 </main>
-<div class="rip" aria-hidden="true"><div class="ripword">Recallio</div><svg class="ripedge" preserveAspectRatio="none"><path class="fib"/><path class="pap"/></svg></div>
+<div class="rip" aria-hidden="true"><div class="ripword">Recallio</div><svg class="ripedge" preserveAspectRatio="none"><defs><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .22 0"/></filter><clipPath id="papclip"><path class="clip"/></clipPath></defs><path class="fib"/><path class="pap"/></svg></div>
 
 <dialog id="addDlg" aria-labelledby="addHead">
   <form id="addForm">
@@ -1480,27 +1481,23 @@ function setLang(l,keep){
 }
 
 
-/* torn paper edge */
+/* torn paper edge: diagonal tear rising to the right */
 (function(){
   const svg=document.querySelector('.ripedge');if(!svg)return;
-  const fib=svg.querySelector('.fib'),pap=svg.querySelector('.pap');
+  const fib=svg.querySelector('.fib'),pap=svg.querySelector('.pap'),clip=svg.querySelector('.clip');
   function seeded(n){let a=n;return()=>{a=(a*1664525+1013904223)%4294967296;return a/4294967296}}
-  function edge(w,h,base,amp,rnd,step){
-    const pts=[];let x=-10,drift=0;
-    while(x<w+10){
-      drift+=(rnd()-.5)*amp*.22;drift*=.9;
-      const y=base+Math.sin(x/(w/5.3)+1.2)*amp*.9+Math.sin(x/(w/17)+.4)*amp*.35+drift+(rnd()-.5)*amp*.16;
-      pts.push([x,Math.max(4,Math.min(h-4,y))]);x+=step*(.4+rnd()*1.2)}
-    return pts}
-  function d(pts,top){return 'M-10 '+top+' L'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' L'+(pts[pts.length-1][0])+' '+top+' Z'}
   function build(){
     const w=svg.clientWidth,h=svg.clientHeight;if(!w||!h)return;
     svg.setAttribute('viewBox','0 0 '+w+' '+h);
-    const u=Math.min(1400,w),amp=u*.014,step=Math.max(2,u*.0035);
-    const rnd=seeded(7),main=edge(w,h,h*.6,amp*2.4,rnd,step);
-    // fibrous lighter lip just below the paper edge
-    const lip=main.map(p=>[p[0]+(rnd()-.5)*step,Math.min(h-1,p[1]+u*.004+rnd()*u*.005)]);
-    fib.setAttribute('d',d(lip,-12));pap.setAttribute('d',d(main,-12))}
+    const u=Math.min(1400,w),rnd=seeded(11),step=Math.max(2,u*.003),amp=u*.0045;
+    const x0=w*.5,y0=h*1.04,x1=w,y1=h*.34;let drift=0;const main=[],lip=[];
+    for(let x=-10;x<=w+10;x+=step*(.4+rnd()*1.2)){
+      drift+=(rnd()-.5)*amp*.6;drift*=.88;
+      const t=Math.max(0,Math.min(1,(x-x0)/(x1-x0))),base=y0+(y1-y0)*Math.pow(t,.9);
+      const y=Math.min(h+6,base+Math.sin(x/(w/9))*amp*1.4+drift+(rnd()-.5)*amp*.6);
+      main.push([x,y]);lip.push([x+(rnd()-.5)*step,y+u*.003+rnd()*u*.0055])}
+    const d=pts=>'M-10 -12 L'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' L'+(w+10)+' -12 Z';
+    fib.setAttribute('d',d(lip));pap.setAttribute('d',d(main));clip.setAttribute('d',d(main))}
   build();addEventListener('resize',build);
 })();
 /* "Ready to recall?" built from tiny squares; they assemble on scroll-in and change colour on hover */
