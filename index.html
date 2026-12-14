@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Recallio</title>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('picture-words-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script>try{var _q=new URLSearchParams(location.search).get('theme');document.documentElement.dataset.theme=(_q==='light'||_q==='dark')?_q:(localStorage.getItem('picture-words-theme')==='light'?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <meta name="theme-color" content="#0B0B0B">
 <link rel="icon" type="image/svg+xml" href="r.svg">
 <meta name="claude:search" content="A Mandarin picture vocabulary maker and flashcard reviser with card and table views. Paste Chinese words to get entries with Wikipedia or uploaded pictures, pinyin and English, download them as slides, and revise with endless random flashcards. Topics are listed in a sidebar.">
@@ -690,7 +690,7 @@ const say=t=>$('status').textContent=T(t);
 // ignores tones, spaces and capitals, so "di tie", "ditie" and "dìtiě" all match
 const plain=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f\s'’-]/g,'').toLowerCase();
 /* ---- i18n ---- */
-let LANG='en';try{LANG=localStorage.getItem('recallio-lang')==='zh'?'zh':'en'}catch(e){}
+let LANG='en';try{const _l=new URLSearchParams(location.search).get('lang');LANG=(_l==='zh'||_l==='en')?_l:(localStorage.getItem('recallio-lang')==='zh'?'zh':'en')}catch(e){}
 const ZH={
 'The Add many words at once dialog with 你好 typed in':'“批量添加单词”对话框，已输入 你好',
 'A grid of cards, each with a picture, Mandarin, pinyin and English':'卡片网格，每张都有图片、中文、拼音和英文',

@@ -29,7 +29,7 @@ So I made Recallio. I paste a list of words, the pinyin and pictures are added f
 - Select cards and download them as individual PNG images (in the current light or dark theme), and back up or restore your words
 - A Contact page that emails feedback to me
 - A landing page with a live demo flashcard, a how-it-works section
-- Light and dark themes (the sun or moon button in the footer)
+- Light and dark themes (the sun or moon button in the footer). Add `?theme=light&lang=en` to the address to open it in that theme and language without saving the choice
 
 ## Files
 
