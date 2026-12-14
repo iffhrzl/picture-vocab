@@ -6,7 +6,7 @@
 <title>Recallio</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('picture-words-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <meta name="theme-color" content="#0B0B0B">
-<link rel="icon" type="image/svg+xml" href="allo.svg">
+<link rel="icon" type="image/svg+xml" href="r.svg">
 <meta name="claude:search" content="A Mandarin picture vocabulary maker and flashcard reviser with card and table views. Paste Chinese words to get entries with Wikipedia or uploaded pictures, pinyin and English, download them as slides, and revise with endless random flashcards. Topics are listed in a sidebar.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Nunito+Sans:wght@400;600;700&family=Noto+Sans+SC:wght@500;700&family=Lilita+One&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -341,8 +341,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid var(--p);outline-offse
 .card input,td input{border:2px solid transparent}
 .card input:hover,.card input:focus,td input:hover,td input:focus{border-color:var(--ol)}
 /* surfaces */
-header{border-bottom:2px solid var(--ol)}
-footer{border-top:2px solid var(--ol)}
+header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line)}
 nav{border-bottom:2px solid var(--ol)}
 nav .tab[aria-selected=true]{border-bottom:4px solid var(--p)}
 .hnav a[aria-current=page]{background:var(--tw);box-shadow:inset 0 0 0 2px var(--ol)}
@@ -408,13 +408,21 @@ th{background:var(--ts);color:var(--ink)}
 html[lang=en] .land h2.big .mk{font-style:normal}
 @keyframes mkdraw{from{background-size:0% 122%}to{background-size:100% 122%}}
 @supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.mk{animation:mkdraw linear both;animation-timeline:view();animation-range:entry 15% cover 32%}}}
+
+/* step cards: coloured image panel on the left, text aligned to the top */
+.step{padding:0;gap:0;align-items:stretch;overflow:hidden}
+.step .shotbox{display:flex;align-items:center;justify-content:center;padding:34px;border-right:2.5px solid var(--ol)}
+.step .shotbox.s1{background:#FF9A4D}.step .shotbox.s2{background:#FFE066}.step .shotbox.s3{background:#FFC29B}
+.step .st{align-self:start;padding:40px 44px}
+.step .shot{margin:0;width:min(100%,46vh);border-color:#181C24;box-shadow:4px 4px 0 #181C24}
+@media(max-width:900px){.step{gap:0}.step .shotbox{padding:22px;border-right:0;border-bottom:2.5px solid var(--ol)}.step .st{padding:22px 18px 26px}.step .shot{width:min(100%,32vh);box-shadow:3px 3px 0 #181C24}}
 </style>
 </head>
 <body>
 <main>
 <header>
   <div class="hnav hl"><a id="navCards" href="#cards">Cards</a><a id="navRevise" href="#revise">Revise</a></div>
-  <a id="home" class="brand" href="#home" aria-label="Recallio, go to the home page"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="11" cy="27" rx="10.5" ry="15" fill="#EA580C"/><ellipse cx="53" cy="27" rx="10.5" ry="15" fill="#EA580C"/><ellipse cx="12" cy="28" rx="6" ry="10" fill="#FDBA74"/><ellipse cx="52" cy="28" rx="6" ry="10" fill="#FDBA74"/><ellipse cx="32" cy="29" rx="19" ry="20" fill="#F97316"/><path d="M32 33v15c0 6 3 9 8 9 3 0 5-2 5-4.5" fill="none" stroke="#F97316" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 47.5h8M28.5 52h7.5" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23" cy="36" r="3.4" fill="#FB923C"/><circle cx="41" cy="36" r="3.4" fill="#FB923C"/><circle cx="24.5" cy="27" r="3" fill="#1A1A1A"/><circle cx="39.5" cy="27" r="3" fill="#1A1A1A"/><circle cx="25.4" cy="26" r="1" fill="#fff"/><circle cx="40.4" cy="26" r="1" fill="#fff"/></svg></span><h1 class="wordmark">Recallio</h1></a>
+  <a id="home" class="brand" href="#home" aria-label="Recallio, go to the home page"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 51C21 40 20.5 26 22 12" stroke="#F97316" stroke-width="7.5"/><path d="M22.5 33C25 23 35 19 44 23C47 24.5 48.5 27 48 31" stroke="#F97316" stroke-width="7.5"/><path d="M26 49C25 38 25 27 25.5 15" style="stroke:var(--ol)" stroke-width="2" opacity=".8"/><path d="M26.5 35C29 28 36 25 43 27.5" style="stroke:var(--ol)" stroke-width="2" opacity=".8"/></g></svg></span><h1 class="wordmark">Recallio</h1></a>
   <div class="hnav hr"><a id="aboutLink" href="#about">About</a><a id="contactLink" href="#contact">Contact</a></div>
   <button id="burger" class="icon burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
@@ -575,7 +583,7 @@ html[lang=en] .land h2.big .mk{font-style:normal}
 </div>
 <footer>
   <div class="fcols">
-    <a class="fbrand brand" id="fHome" href="#home" aria-label="Recallio, go to the home page"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="11" cy="27" rx="10.5" ry="15" fill="#EA580C"/><ellipse cx="53" cy="27" rx="10.5" ry="15" fill="#EA580C"/><ellipse cx="12" cy="28" rx="6" ry="10" fill="#FDBA74"/><ellipse cx="52" cy="28" rx="6" ry="10" fill="#FDBA74"/><ellipse cx="32" cy="29" rx="19" ry="20" fill="#F97316"/><path d="M32 33v15c0 6 3 9 8 9 3 0 5-2 5-4.5" fill="none" stroke="#F97316" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 47.5h8M28.5 52h7.5" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23" cy="36" r="3.4" fill="#FB923C"/><circle cx="41" cy="36" r="3.4" fill="#FB923C"/><circle cx="24.5" cy="27" r="3" fill="#1A1A1A"/><circle cx="39.5" cy="27" r="3" fill="#1A1A1A"/><circle cx="25.4" cy="26" r="1" fill="#fff"/><circle cx="40.4" cy="26" r="1" fill="#fff"/></svg></span><span class="wordmark">Recallio</span></a>
+    <a class="fbrand brand" id="fHome" href="#home" aria-label="Recallio, go to the home page"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 51C21 40 20.5 26 22 12" stroke="#F97316" stroke-width="7.5"/><path d="M22.5 33C25 23 35 19 44 23C47 24.5 48.5 27 48 31" stroke="#F97316" stroke-width="7.5"/><path d="M26 49C25 38 25 27 25.5 15" style="stroke:var(--ol)" stroke-width="2" opacity=".8"/><path d="M26.5 35C29 28 36 25 43 27.5" style="stroke:var(--ol)" stroke-width="2" opacity=".8"/></g></svg></span><span class="wordmark">Recallio</span></a>
     <div class="fcol"><h4>Explore</h4><a href="#cards" id="fCards">Cards</a><a href="#revise" id="fRevise">Revise</a></div>
     <div class="fcol"><h4>Legal</h4><a href="#privacy">Privacy</a><a href="#terms">Terms &amp; Conditions</a></div>
     <div class="fcol"><h4>Connect</h4><div class="social stack" id="footLinks"></div></div>
@@ -1346,7 +1354,7 @@ function buildLanding(){
     ['paste','Paste your words','Type or paste Chinese words, one per line. Add the English if you like.'],
     ['pics','Pictures appear','Pinyin and a picture are added for every word. No hunting for images.'],
     ['swipe','Revise by swiping','Flip the card, then swipe right if you know it and left if you do not.']
-  ].map(([k,t,d],i)=>el('div',{className:'step',innerHTML:`<img class="shot" src="img/${SHOT[k]}.webp" alt="${T(SHOTALT[k])}" width="900" height="900" loading="lazy" decoding="async">`+`<div class="st"><span class="num" aria-hidden="true">${i+1}</span><h4>${T(t)}</h4><p>${T(d)}</p></div>`})));
+  ].map(([k,t,d],i)=>el('div',{className:'step',innerHTML:`<div class="shotbox s${i+1}"><img class="shot" src="img/${SHOT[k]}.webp" alt="${T(SHOTALT[k])}" width="900" height="900" loading="lazy" decoding="async"></div>`+`<div class="st"><span class="num" aria-hidden="true">${i+1}</span><h4>${T(t)}</h4><p>${T(d)}</p></div>`})));
   // "How it works": the step cards stack on top of each other as you scroll
   {const kids=[...$('steps').children],wrap=$('howwrap');
    const range=()=>wrap.offsetHeight-innerHeight;
