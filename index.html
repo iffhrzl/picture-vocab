@@ -219,26 +219,24 @@ footer a.fbrand:hover{text-decoration:none}
 @media(max-width:700px){.fcols{grid-template-columns:1fr;gap:22px}}
 /* landing */
 .land{max-width:1120px;margin:0 auto}
-.hero2{display:block;padding:28px 0 12px;position:relative}
-.herofx{position:absolute;top:-40px;bottom:0;left:50%;width:100vw;margin-left:-50vw;pointer-events:none;overflow:hidden;z-index:0}
-.herobg{position:absolute;inset:0;background:radial-gradient(55% 42% at 50% 22%,color-mix(in srgb,var(--p) 30%,transparent),transparent 72%),radial-gradient(38% 38% at 10% 48%,color-mix(in srgb,#f43f5e 16%,transparent),transparent 72%),radial-gradient(38% 38% at 92% 30%,color-mix(in srgb,#fbbf24 20%,transparent),transparent 72%),radial-gradient(45% 30% at 50% 78%,color-mix(in srgb,var(--p) 14%,transparent),transparent 75%);-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-.herocards{position:absolute;top:0;left:50%;width:100vw;margin-left:-50vw;height:0;z-index:1;pointer-events:none;user-select:none}
-.herotop{z-index:3}
-.herostage{position:relative;z-index:1}
-.herostage .demo{position:relative;z-index:2}
-.hcopy{text-align:center;margin-bottom:34px}
-.hcopy .lead{margin:0 auto 26px;max-width:540px}
-.hcopy .cta-row{justify-content:center}
-.herotop{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:80px 0 100px}
-.herotop .hcopy{margin:0;position:relative;z-index:1}
-.herostage{display:flex;justify-content:center;margin-top:10px}
-.mini{position:absolute;aspect-ratio:1/1.22;border-radius:20px;border:1px solid var(--line);background:linear-gradient(170deg,var(--panel2),var(--panel));box-shadow:0 12px 24px var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;animation:miniFloat 7s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.hero2{display:block;padding:0 0 12px;position:relative}
+.scene{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:260svh}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.herobg{position:absolute;inset:0;background:radial-gradient(55% 42% at 50% 30%,color-mix(in srgb,var(--p) 30%,transparent),transparent 72%),radial-gradient(38% 38% at 10% 55%,color-mix(in srgb,#f43f5e 16%,transparent),transparent 72%),radial-gradient(38% 38% at 92% 35%,color-mix(in srgb,#fbbf24 20%,transparent),transparent 72%),radial-gradient(45% 30% at 50% 85%,color-mix(in srgb,var(--p) 14%,transparent),transparent 75%);-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.herocards{position:absolute;inset:0;pointer-events:none;user-select:none}
+.mpos{position:absolute;left:0;top:0;width:var(--gw,160px);will-change:transform}
+.mini{position:relative;width:100%;aspect-ratio:1/1.22;border-radius:20px;border:1px solid var(--line);background:linear-gradient(170deg,var(--panel2),var(--panel));box-shadow:0 12px 24px var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;animation:miniFloat 7s ease-in-out infinite;animation-delay:var(--dl,0s)}
 .mini.back{background:linear-gradient(170deg,var(--flip1),var(--flip2));border-color:var(--p)}
 .mini .big{width:52%;aspect-ratio:1;margin-bottom:6px}.mini .big svg{width:100%;height:100%}
 .mini b{font-size:clamp(15px,1.4vw,20px)}.mini .zh{font:700 clamp(30px,3.2vw,44px) 'Noto Sans SC',sans-serif}.mini .py{color:var(--py);font-size:clamp(14px,1.3vw,18px)}.mini b.lg{font-size:clamp(20px,2vw,28px)}
-@keyframes miniFloat{0%,100%{transform:translateY(0) rotate(var(--r,0deg)) scale(var(--s,1))}50%{transform:translateY(-12px) rotate(calc(var(--r,0deg) + 2deg)) scale(var(--s,1))}}
-@media(max-width:1100px){.herocards{display:none}.herotop{min-height:0}}
-@media(prefers-reduced-motion:reduce){.mini{animation:none;transform:rotate(var(--r,0deg)) scale(var(--s,1))}}
+@keyframes miniFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-12px*var(--f,1)))}}
+.pin .hcopy{position:absolute;left:50%;top:50%;margin:0;width:min(92%,700px);transform:translate(-50%,calc(-50% - var(--up,0px)));opacity:var(--o,1);z-index:3}
+.herostage{display:flex;justify-content:center;margin-top:10px;padding-top:30px}
+@media(max-width:1100px){.scene{height:auto;width:auto;margin-left:0}.pin{position:static;height:auto;overflow:visible;padding:70px 0 30px}.herobg{inset:-40px calc(50% - 50vw) 0}.herocards{display:none}.pin .hcopy{position:relative;left:auto;top:auto;transform:none;opacity:1;width:auto}}
+@media(prefers-reduced-motion:reduce){.mini{animation:none}}
+.hcopy{text-align:center;margin-bottom:34px}
+.hcopy .lead{margin:0 auto 26px;max-width:540px}
+.hcopy .cta-row{justify-content:center}
 .eyebrow{display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:99px;background:var(--hov);border:1px solid var(--line);color:var(--link);font-weight:700;font-size:13px}
 .land h2.big{font-size:clamp(40px,5.4vw,68px);line-height:1.02;letter-spacing:-.035em;margin:0 0 18px;text-align:center}
 .land h2.big .hl{color:var(--p);position:relative;white-space:nowrap}
@@ -382,13 +380,18 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;background-ima
 
 <section id="landing" class="land" hidden>
   <div class="hero2">
-    <div class="herofx" aria-hidden="true"><div class="herobg"></div></div>
-    <div class="herotop"><div class="hcopy">
-      <h2 class="big">Picture every <span class="hl">word</span></h2>
-      <p class="lead">Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.</p>
-      <div class="cta-row"><button class="main lg" id="lStart">Start learning</button><button class="lg" id="lHow">See how it works</button></div>
-    </div></div>
-    <div class="herostage"><div class="herocards" id="herocards" aria-hidden="true"></div><div class="demo" id="demo" aria-label="Try a sample flashcard"></div></div>
+    <div class="scene" id="scene">
+      <div class="pin" id="pin">
+        <div class="herobg" aria-hidden="true"></div>
+        <div class="herocards" id="herocards" aria-hidden="true"></div>
+        <div class="hcopy" id="hcopy">
+          <h2 class="big">Picture every <span class="hl">word</span></h2>
+          <p class="lead">Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.</p>
+          <div class="cta-row"><button class="main lg" id="lStart">Start learning</button><button class="lg" id="lHow">See how it works</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="herostage"><div class="demo" id="demo" aria-label="Try a sample flashcard"></div></div>
   </div>
   <section class="band" id="how" aria-labelledby="howT">
     <div class="howwrap" id="howwrap"><div class="howstick"><div class="howhead"><h3 id="howT">From a plain list of words to a deck you can revise in seconds.</h3></div><div class="howbody"><div class="steps" id="steps"></div></div></div></div>
@@ -1054,6 +1057,7 @@ function route(){
   const h=location.hash.slice(1),stat=pages[h],app=h==='cards'||h==='revise';
   for(const k in pages)$(pages[k]).hidden=k!==h;
   $('landing').hidden=!!stat||app;
+  if(!$('landing').hidden&&window._heroUpdate)requestAnimationFrame(window._heroUpdate);
   $('appView').hidden=!app;
   for(const k of ['about','contact']){const l=$(k+'Link');if(h===k)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')}
   if(app)tab(h==='revise');
@@ -1131,16 +1135,36 @@ const demoPic=d=>`<svg viewBox="0 0 200 140" aria-hidden="true">${d.art}</svg>`;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 function buildSide(){
-  // two curves of overlapping cards that sweep down towards the card stack, growing as they get closer
-  const n=7,out=[];
-  for(const side of ['L','R'])for(let i=0;i<n;i++){
-    const t=i/(n-1),k=side==='R'?1:0,c=DEMO[(i*2+k)%DEMO.length],face=(i+k)%2?'back':'front';
-    const x=-1.5+23.4*Math.pow(t,1.35),y=-282+250*Math.pow(t,1.25),w=11.1+7.8*t,rot=(side==='L'?1:-1)*13*Math.pow(1-t,1.2);
-    const big=el('div',{className:'big',innerHTML:demoPic(c)});
-    const fs=faceSet(c,big),m=el('div',{className:'mini '+face});
-    m.setAttribute('style',`${side==='L'?'left':'right'}:${x.toFixed(2)}%;top:${y.toFixed(0)}px;width:clamp(90px,${w.toFixed(2)}vw,${(1.5*(140+98*t)).toFixed(0)}px);--r:${rot.toFixed(1)}deg;--dl:-${(i*.6).toFixed(2)}s;z-index:${i+1}`);
-    m.append(...(face==='back'?fs.back:fs.front));out.push(m)}
+  // 10 cards scattered around the title; on scroll they gather into 2 rows of 5
+  const spec=[[2.5,8,6,.8],[13,34,-6,1],[-3,52,-15,1],[13,66,14,1],[3,82,8,1],
+              [79.5,12,-5,.8],[73,34,6,1],[69,63,-11,1],[89.5,48,-16,1],[80,82,8,1]];
+  const out=spec.map(([x,y,r,sc],i)=>{
+    const c=DEMO[(i*2+(i>4?1:0))%DEMO.length],face=i%2?'back':'front';
+    const big=el('div',{className:'big',innerHTML:demoPic(c)}),fs=faceSet(c,big);
+    const m=el('div',{className:'mini '+face});m.style.setProperty('--dl',`-${(i*.9).toFixed(1)}s`);m.append(...(face==='back'?fs.back:fs.front));
+    const pos=el('div',{className:'mpos'},m);pos._s={x,y,r,sc};return pos});
+  // columns by horizontal position, two cards per column (upper card goes to the top row)
+  const order=out.slice().sort((a,b)=>a._s.x-b._s.x);
+  for(let col=0;col<5;col++){const pair=[order[col*2],order[col*2+1]].sort((a,b)=>a._s.y-b._s.y);pair[0]._t={col,row:0};pair[1]._t={col,row:1}}
   $('herocards').replaceChildren(...out);
+  const scene=$('scene'),pin=$('pin'),hc=$('hcopy'),box=$('herocards');
+  const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,cl=k=>Math.max(0,Math.min(1,k));
+  const update=()=>{
+    if($('landing').hidden||innerWidth<=1100)return;
+    const W=pin.clientWidth,H=pin.clientHeight,gw=Math.min(200,Math.max(110,W*.14)),gh=gw*1.22,gap=gw*.1;
+    const total=5*gw+4*gap,x0=(W-total)/2,y0=(H-(2*gh+gap))/2;
+    const p=cl(-scene.getBoundingClientRect().top/Math.max(1,scene.offsetHeight-innerHeight));
+    box.style.setProperty('--gw',gw+'px');pin.style.setProperty('--f',(1-p).toFixed(2));
+    hc.style.setProperty('--o',(1-cl(p/.3)).toFixed(3));hc.style.setProperty('--up',(cl(p/.3)*40)+'px');hc.style.pointerEvents=p>.2?'none':'';
+    out.forEach((c,i)=>{
+      const q=ease(cl((p-.06-i*.025)/.55)),S=c._s,T=c._t;
+      const sx=S.x/100*W,sy=S.y/100*H,tx=x0+T.col*(gw+gap),ty=y0+T.row*(gh+gap);
+      const sc=S.sc+(1-S.sc)*q;
+      c.style.transform=`translate(${(sx+(tx-sx)*q).toFixed(1)}px,${(sy+(ty-sy)*q).toFixed(1)}px) rotate(${(S.r*(1-q)).toFixed(2)}deg) scale(${sc.toFixed(3)})`});
+  };
+  if(window._heroScroll){removeEventListener('scroll',window._heroScroll);removeEventListener('resize',window._heroScroll)}
+  window._heroScroll=update;addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+  window._heroUpdate=update;
 }
 function buildDemo(){
   const box=$('demo');const order=shuf(DEMO);let n=0,shown=false,busy=false,yes=0,no=0,nodes=[];
