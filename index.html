@@ -457,6 +457,8 @@ html .land h2.big .hl.cjk{font-style:normal;font-family:'Noto Sans SC','Bricolag
 .cta .ctaT{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;white-space:nowrap}
 .pix{display:block;width:min(100%,1400px);height:auto;margin:8px auto 14px;cursor:crosshair}
 
+/* paper-textured panels behind the how-it-works screenshots (smooth stock, not crumpled) */
+.step .shotbox{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23f)' opacity='.35'/%3E%3C/svg%3E");background-blend-mode:multiply,soft-light}
 </style>
 </head>
 <body>
@@ -543,7 +545,7 @@ html .land h2.big .hl.cjk{font-style:normal;font-family:'Noto Sans SC','Bricolag
     <h3 id="featT" class="bigt">Browse your deck, <span class="mk">flip to revise</span>, and download cards to keep.</h3>
     <div class="feats" id="feats"></div>
   </section>
-  <section class="numbers" aria-label="Recallio in numbers"><svg class="pclip" viewBox="0 0 40 96" aria-hidden="true"><path d="M27 30 V68 a8 8 0 0 1 -16 0 V22 a12 12 0 0 1 24 0 V70 a16 16 0 0 1 -32 0 V34" fill="none" stroke="#181C24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 30 V68 a8 8 0 0 1 -16 0 V22 a12 12 0 0 1 24 0 V70 a16 16 0 0 1 -32 0 V34" fill="none" stroke="#C9CFDA" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <section class="numbers" aria-label="Recallio in numbers">
     <div><b id="nWords" data-n="0">0</b><span>starter words</span></div>
     <div><b id="nTopics" data-n="0">0</b><span>topics</span></div>
   </section>
