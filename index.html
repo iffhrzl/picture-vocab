@@ -655,6 +655,9 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
  .ctatxt{flex:1 1 auto;max-width:880px;align-self:center;padding-bottom:40px}
  .ctafig{flex:none;margin:0 0 -50px}
 }
+
+.swg{margin:0 0 6px}.swg h3{margin:22px 0 10px}.swg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.swg h3{grid-column:1/-1}.swg .srow{margin:0}
+@media(max-width:700px){.swg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1460,7 +1463,8 @@ SENT.forEach(t=>t.s.forEach(x=>x.t=t));
 const SS={cur:'all',tab:'list',open:null};let QZ=null;
 const sentPool=()=>SS.cur==='all'?SENT.flatMap(t=>t.s):(SENT.find(t=>t.id===SS.cur)||SENT[0]).s;
 const everyCard=()=>S.decks.flatMap(d=>d.cards);
-const sentencesFor=c=>{const z=c.zh;return SENT.flatMap(t=>t.s).filter(x=>x.k.some(k=>k[0]===z)||(z.length>=2&&x.z.includes(z)))};
+const sentencesFor=c=>{const z=c.zh;return SENT.flatMap(t=>t.s).filter(x=>x.k.some(k=>k[0]===z)||(z.length>=2&&x.z.includes(z))||(x.sw||[]).some(g=>g.i.some(i=>i[0]===z)))};
+const swapRows=x=>(x.sw||[]).map(g=>{const rows=g.i.map(([z,p,e])=>({z:g.t[0].replace('{z}',z),p:g.t[1].replace('{p}',p),e:g.t[2].replace('{e}',e)})).filter(r=>r.z!==x.z);return rows.length?el('div',{className:'swg'},el('h3',{textContent:g.h}),...rows.map(r=>sentRow(r))):null}).filter(Boolean);
 // swap-in sentence frames, by topic. [Chinese, pinyin, English]; {w} = word, {p} = pinyin, {P} = pinyin capitalised, {e} = English
 const FR=[
  {d:['d1','landmarks'],f:[['{w}在哪里？','{P} zài nǎlǐ?','Where is [{e}]?'],['我想去{w}。','Wǒ xiǎng qù {p}.','I want to go to [{e}].']]},
@@ -1518,7 +1522,7 @@ function sentDetail(x){
     n.setAttribute('role','button');n.onclick=()=>openWord(c);n.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();openWord(c)}};return n});
   const big=el('div',{className:'sbig'},raw('div','sz',x.z),raw('div','sp',x.p),el('div',{className:'se',textContent:x.e}),el('div',{className:'sn',textContent:x.n}));
   if('speechSynthesis' in window)big.append(el('button',{className:'listen',textContent:'🔊 Listen',onclick:()=>speak(x.z)}));
-  $('sDetail').replaceChildren(el('div',{className:'sdet'},el('button',{className:'back',textContent:'← Back to list',onclick:()=>{SS.open=null;renderSent()}}),big,el('h3',{textContent:'Words in this sentence'}),el('div',{className:'wcards'},...wc)));
+  $('sDetail').replaceChildren(el('div',{className:'sdet'},el('button',{className:'back',textContent:'← Back to list',onclick:()=>{SS.open=null;renderSent()}}),big,...swapRows(x),el('h3',{textContent:'Words in this sentence'}),el('div',{className:'wcards'},...wc)));
 }
 function quizStart(){
   const pool=sentPool(),all=SENT.flatMap(t=>t.s);
