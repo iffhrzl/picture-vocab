@@ -513,10 +513,12 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
 .phohero .brush{padding-top:6px;margin-bottom:2px}
 .info3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:34px 0 18px;font:700 clamp(12px,1.3vw,17px)/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--ol)}
 .info3 span:first-child{text-align:left}.info3 span:last-child{text-align:right}
-.info2{display:grid;grid-template-columns:1fr 1fr;gap:24px 60px;align-items:start;text-align:left;margin-bottom:8px}
-.info2 .lead{margin:0;max-width:520px;font-size:clamp(14px,1.2vw,16px);line-height:1.55;color:var(--ol)}
+.info2{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;margin:34px 0 8px}
+.info2 .lead{margin:0 auto;max-width:560px;font-size:clamp(14px,1.2vw,16px);line-height:1.55;color:var(--ol)}
 .info2 .meta p{margin:0 0 4px;font:700 clamp(12px,1.1vw,14px)/1.4 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--ol)}
-.info2 .cta-row{margin:14px 0 0;justify-content:flex-start}
+.info2 .cta-row{margin:0;justify-content:center;gap:12px;flex-wrap:wrap}
+.outl{font:700 13px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--btn);background:transparent;border:2px solid var(--btn);border-radius:999px;padding:0 26px;height:48px;cursor:pointer;transition:background .15s,color .15s}
+.outl:hover{background:var(--btn);color:var(--btnink)}
 .castwrap{position:relative;width:calc(100vw - var(--sbw,0px));margin-left:calc(50% - 50vw + var(--sbw,0px)/2);padding-top:10px;background:linear-gradient(to bottom,transparent 0,var(--tw) 62%,var(--rose) 100%)}
 .cast{display:flex;justify-content:space-between;align-items:flex-end;padding:0 clamp(16px,6vw,110px);max-width:1500px;margin:0 auto}
 .cast{--u:clamp(.5px,.052vw,.86px)}
@@ -600,12 +602,11 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
         <div class="hcopy" id="hcopy">
           <h2 class="big">Picture every <span class="hl">word</span></h2>
         </div>
-        <div class="info3"><span>Mandarin</span><span>Picture flashcards</span><span>Free · in your browser</span></div>
         <div class="info2">
           <p class="lead">Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.</p>
-          <div class="meta"><p>Paste words, pictures appear</p><p>Your cards stay on your device</p><div class="cta-row"><button class="main lg" id="lStart">Start learning</button></div></div>
+          <div class="cta-row"><button class="main lg" id="lStart">Start learning</button><button class="outl lg" id="lRev">Do revision</button></div>
         </div>
-        <div class="castwrap" aria-hidden="true"><div class="cast"><i class="fig a" style="--w:263;--h:450;--g:139;--m:url(img/cast1.webp)"></i><i class="fig b" style="--w:315;--h:355;--g:11;--m:url(img/cast2.webp)"></i><i class="fig c" style="--w:285;--h:389;--g:193;--m:url(img/cast3.webp)"></i><i class="fig d" style="--w:255;--h:359;--g:0;--m:url(img/cast4.webp)"></i><i class="fig e" style="--w:276;--h:227;--g:30;--m:url(img/cast5.webp)"></i></div></div>
+        <div class="castwrap" aria-hidden="true"><div class="cast"><i class="fig a" style="--w:263;--h:450;--g:139;--m:url(img/cast1.webp)"></i><i class="fig b" style="--w:315;--h:355;--g:11;--m:url(img/cast2.webp)"></i><i class="fig c" style="--w:285;--h:389;--g:193;--m:url(img/cast3.webp)"></i><i class="fig d" style="--w:255;--h:359;--g:0;--m:url(img/cast4.webp)"></i><i class="fig e" style="--w:386;--h:318;--g:30;--m:url(img/cast5.webp)"></i></div></div>
       </div>
     </div>
   </div>
@@ -774,7 +775,7 @@ const ZH={
 'Recallio, go to the home page':'Recallio，返回首页',
 'Mandarin picture flashcards':'中文图片闪卡',
 'Mandarin':'中文','Picture flashcards':'图片闪卡','Free · in your browser':'免费 · 浏览器即用','Paste words, pictures appear':'粘贴词语，图片自动出现','Your cards stay on your device':'卡片只保存在你的设备上',
-'Picture every word':'为每个词配上<span class="hl">图片</span>',
+'Do revision':'去复习','Picture every word':'为每个词配上<span class="hl">图片</span>',
 'Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.':'短小精悍的闪卡，把汉字、读音和词义整合在一个清爽的画面里。没有多余的花哨，只有更聪明的记忆。',
 'Start learning':'开始学习','See how it works':'了解使用方法','How it works':'使用方法',
 'From a plain list of words to a deck you can revise in seconds.':'从一份简单的单词清单，到<span class="mk">几秒就能复习</span>的卡组。',
@@ -1521,7 +1522,7 @@ function buildLanding(){
     counters.forEach(c=>setN(c,0));
     new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting)run();else{cancelAnimationFrame(raf);counters.forEach(c=>setN(c,0))}}},{threshold:.5}).observe(box)}
   const start=()=>{openDeck('all');go('cards')};
-  $('lStart').onclick=$('lStart2').onclick=start;
+  $('lStart').onclick=$('lStart2').onclick=start;$('lRev').onclick=()=>go('revise');
   buildSide();
 }
 buildLanding();
@@ -1628,14 +1629,14 @@ const unfocusHome=()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.id=
   const m=sp.cloneNode(false);m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;width:auto;left:0;top:0';sp.parentNode.append(m);
   let w=0;for(const t of cands(sp)){m.textContent=t;m.className='hl'+(han(t)?' cjk':'');w=Math.max(w,m.getBoundingClientRect().width)}
   m.remove();sp.style.width=Math.ceil(w)+2+'px';sp.style.textAlign='left'};
- const ensure=()=>{const sp=find();if(sp&&!$('landing').hidden)fix(sp)};
+ const ensure=()=>{};
  window._hwReset=()=>{const sp=find();if(sp&&sp.dataset.base){sp.textContent=sp.dataset.base;delete sp.dataset.base;sp.classList.remove('cjk');sp.style.width=''}i=0;setTimeout(ensure,120)};
  const tick=()=>{const sp=find();if(!sp||$('landing').hidden||document.hidden)return;
   if(!sp.dataset.base||!sp.style.width)fix(sp);
   const L=cands(sp);i=(i+1)%L.length;const t=L[i],f=(a,b)=>[{transform:`perspective(500px) rotateX(${a}deg)`,opacity:a?0:1},{transform:`perspective(500px) rotateX(${b}deg)`,opacity:b?0:1}];
   sp.animate(f(0,-90),{duration:240,easing:'ease-in'}).onfinish=()=>{sp.textContent=t;sp.classList.toggle('cjk',han(t));sp.animate(f(90,0),{duration:320,easing:'ease-out'})}};
  setTimeout(ensure,300);if(document.fonts)document.fonts.ready.then(ensure);addEventListener('resize',()=>{if(!i)ensure()});addEventListener('hashchange',()=>setTimeout(ensure,50));
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(tick,2400);}
+ }
 </script>
 </body>
 </html>
