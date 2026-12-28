@@ -529,6 +529,22 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
   .info2{grid-template-columns:1fr;text-align:center;gap:14px}.info2 .lead{margin:0 auto}.info2 .cta-row{justify-content:center}
   .cast{--u:clamp(.3px,.085vw,.5px)}.fig.d,.fig.e{display:none}
 }
+
+/* gentle sway for the hero characters, like the inspiration site */
+@keyframes swing{0%{transform:rotate(calc(var(--tilt,0deg) - 1.4deg))}100%{transform:rotate(calc(var(--tilt,0deg) + 1.4deg))}}
+.fig{transform-origin:50% 100%;animation:swing 3.2s ease-in-out infinite alternate}
+.fig.b{animation-duration:3.9s;animation-delay:-1s}.fig.c{animation-duration:4.6s;animation-delay:-2s}.fig.d{animation-duration:5.3s;animation-delay:-.5s}.fig.e{animation-duration:4.2s;animation-delay:-3s}
+@media(prefers-reduced-motion:reduce){.fig{animation:none}}
+/* card preview between features and numbers */
+.prev{padding-top:0}
+.prevgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px);max-width:1040px;margin:8px auto 0}
+.prevgrid .mini{animation:none;position:relative;width:100%;aspect-ratio:1/1.22;cursor:pointer}
+.prevgrid .mini:hover .mflip,.prevgrid .mini.fl .mflip{transform:rotateY(180deg)}
+.prevgrid .mini .zh{font-size:clamp(24px,3.2vw,44px)}
+.prevgrid .mini .pic{font-size:clamp(22px,2.6vw,36px)}
+.prevgrid .mf{padding:8px}
+.prevcta{display:flex;justify-content:center;margin-top:28px}
+@media(max-width:700px){.prevgrid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -616,6 +632,10 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
   <section class="band" aria-labelledby="featT">
     <div class="brush sm" aria-hidden="true">功能</div><h3 id="featT" class="bigt">Browse your deck, <span class="mk">flip to revise</span>, and download cards to keep.</h3>
     <div class="feats" id="feats"></div>
+  </section>
+  <section class="band prev" aria-label="Sample cards">
+    <div class="prevgrid" id="prevgrid"></div>
+    <div class="prevcta"><button class="main lg" id="lAll">View all cards →</button></div>
   </section>
   <section class="numbers" aria-label="Recallio in numbers">
     <div><b id="nWords" data-n="0">0</b><span>starter words</span></div>
@@ -775,7 +795,7 @@ const ZH={
 'Recallio, go to the home page':'Recallio，返回首页',
 'Mandarin picture flashcards':'中文图片闪卡',
 'Mandarin':'中文','Picture flashcards':'图片闪卡','Free · in your browser':'免费 · 浏览器即用','Paste words, pictures appear':'粘贴词语，图片自动出现','Your cards stay on your device':'卡片只保存在你的设备上',
-'Do revision':'去复习','Picture every word':'为每个词配上<span class="hl">图片</span>',
+'Do revision':'去复习','View all cards →':'查看全部卡片 →','Picture every word':'为每个词配上<span class="hl">图片</span>',
 'Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.':'短小精悍的闪卡，把汉字、读音和词义整合在一个清爽的画面里。没有多余的花哨，只有更聪明的记忆。',
 'Start learning':'开始学习','See how it works':'了解使用方法','How it works':'使用方法',
 'From a plain list of words to a deck you can revise in seconds.':'从一份简单的单词清单，到<span class="mk">几秒就能复习</span>的卡组。',
@@ -877,7 +897,7 @@ function applyStatic(){
   document.title='Recallio';
   if(LANG!=='zh')return;
   const SKIP=new Set(['SCRIPT','STYLE','svg','SVG','TEXTAREA']);
-  const SKIPID=['grid','study','topics','reviewList','demo','steps','feats','story','status','contactStatus','dlgHead','dlgText','dlgOk','title','pickCount','pickGo','langwrap'];
+  const SKIPID=['prevgrid','grid','study','topics','reviewList','demo','steps','feats','story','status','contactStatus','dlgHead','dlgText','dlgOk','title','pickCount','pickGo','langwrap'];
   const walk=e=>{
     if(SKIP.has(e.tagName)||SKIPID.includes(e.id))return;
     for(const a of ['aria-label','title','placeholder']){const v=e.getAttribute&&e.getAttribute(a);if(v&&ZH[v]!==undefined&&!e.closest('#grid,#study')){e.setAttribute(a,ZH[v]);I18N_UNDO.push(()=>e.setAttribute(a,v))}}
@@ -1427,6 +1447,21 @@ function buildSide(){
   window._heroScroll=update;addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
   window._heroUpdate=update;
 }
+function buildPreview(){
+  const box=$('prevgrid');if(!box)return;
+  const WORDS=[['酒店','jiǔ diàn','hotel'],['飞机场','fēi jī chǎng','airport'],['咖啡','kā fēi','coffee'],['苹果','píng guǒ','apple'],
+    ['面包','miàn bāo','bread'],['火车站','huǒ chē zhàn','train station'],['公共汽车','gōnggòng qìchē','bus'],['香蕉','xiāng jiāo','banana'],
+    ['熊猫','xióngmāo','panda'],['博物馆','bówùguǎn','museum'],['自行车','zìxíngchē','bicycle'],['西瓜','xīguā','watermelon']].map(([zh,py,en])=>({zh,py,en}));
+  const picNode=c=>{const d=el('div',{className:'pic'});d.dataset.w=c.en;d.textContent=c.zh;return d};
+  box.replaceChildren(...WORDS.map(c=>{
+    let ff,bf;
+    if(LANG==='zh'){const fs=faceSet(c,null);ff=[picNode(c),el('div',{className:'mzh'},...fs.front)];bf=fs.back}
+    else{ff=[picNode(c),raw('b','',c.en)];bf=[raw('div','zh',c.zh),raw('div','py',c.py)]}
+    const m=el('div',{className:'mini'},el('div',{className:'mflip'},el('div',{className:'mf front pf'},...ff),el('div',{className:'mf back'},...bf)));
+    m.onclick=()=>m.classList.toggle('fl');return m}));
+  if(!inClaude)WORDS.forEach(async c=>{try{const u=await search(c);if(!u.length)return;
+    box.querySelectorAll('.pic[data-w="'+c.en+'"]').forEach(d=>{const im=el('img',{src:u[0],alt:''});im.onerror=()=>{d.textContent=c.zh};d.replaceChildren(im)})}catch(e){}});
+}
 function buildDemo(){
   const box=$('demo');const order=shuf(DEMO);let n=0,shown=false,busy=false,yes=0,no=0,nodes=[];
   const hint=el('div',{className:'hint'},el('span',{className:'mark',innerHTML:alloSvg('wink')}),el('span',{className:'bubble',textContent:'Try me! Tap the card, then swipe it.'}));
@@ -1523,7 +1558,7 @@ function buildLanding(){
     new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting)run();else{cancelAnimationFrame(raf);counters.forEach(c=>setN(c,0))}}},{threshold:.5}).observe(box)}
   const start=()=>{openDeck('all');go('cards')};
   $('lStart').onclick=$('lStart2').onclick=start;$('lRev').onclick=()=>go('revise');
-  buildSide();
+  buildSide();buildPreview();$('lAll').onclick=start;
 }
 buildLanding();
 
