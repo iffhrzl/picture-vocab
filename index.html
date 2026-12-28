@@ -31,9 +31,9 @@ input,textarea,select{border:1px solid var(--line);border-radius:10px;padding:9p
 ::placeholder{color:var(--ph)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 28px;padding:6px 0 14px;margin-bottom:20px;border-bottom:1px solid var(--div)}
-header .brand{justify-self:center}
-.hnav{display:flex;gap:4px}
+header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 28px;padding:6px 0 14px;margin-bottom:20px;border-bottom:1px solid var(--div)}
+header .brand{justify-self:start}
+.hnav{display:flex;gap:4px;justify-content:flex-end}
 .hnav.hl{justify-content:flex-end}
 .hnav.hr{justify-content:flex-start}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
@@ -611,13 +611,12 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
 <body>
 <main>
 <header>
-  <div class="hnav hl"><a id="navCards" href="#cards">Cards</a><a id="navRevise" href="#revise">Revise</a><a id="navSent" href="#sentences">Sentences</a></div>
   <a id="home" class="brand" href="#home" aria-label="Recallio, go to the home page"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 51C21 40 20.5 26 22 12" stroke="#F97316" stroke-width="7.5"/><path d="M22.5 33C25 23 35 19 44 23C47 24.5 48.5 27 48 31" stroke="#F97316" stroke-width="7.5"/><path d="M26 49C25 38 25 27 25.5 15" style="stroke:var(--ink)" stroke-width="2" opacity=".8"/><path d="M26.5 35C29 28 36 25 43 27.5" style="stroke:var(--ink)" stroke-width="2" opacity=".8"/></g></svg></span><h1 class="wordmark">Recallio</h1></a>
-  <div class="hnav hr"><a id="aboutLink" href="#about">About</a><a id="contactLink" href="#contact">Contact</a></div>
+  <div class="hnav"><a id="navCards" href="#cards">Learn</a><a id="navRevise" href="#revise">Revise</a><a id="aboutLink" href="#about">About</a><a id="contactLink" href="#contact">Contact</a></div>
   <button id="burger" class="icon burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
     <div class="mtop"><a class="brand" id="mHome" href="#home" aria-label="Recallio, go to the home page"><span class="mark" id="mMark"></span><span class="wordmark">Recallio</span></a><button id="mclose" class="icon" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <nav class="mlinks" aria-label="Menu"><a href="#cards" data-t="navCards">Cards</a><a href="#revise" data-t="navRevise">Revise</a><a href="#sentences" data-t="navSent">Sentences</a><a href="#about" data-t="about">About</a><a href="#contact" data-t="contact">Contact</a></nav>
+    <nav class="mlinks" aria-label="Menu"><a href="#cards" data-t="navCards">Learn</a><a href="#revise" data-t="navRevise">Revise</a><a href="#about" data-t="about">About</a><a href="#contact" data-t="contact">Contact</a></nav>
   </div>
 </header>
 
@@ -717,11 +716,12 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
 <h2 id="stitle"></h2>
 <nav>
   <div class="tabs" role="tablist">
-    <button class="tab" id="stList" role="tab" aria-selected="true">Sentences</button>
-    <button class="tab" id="stQuiz" role="tab" aria-selected="false">Quiz</button>
+    <button class="tab" id="stList" role="tab" aria-selected="false">Words</button>
+    <button class="tab" id="stQuiz" role="tab" aria-selected="true">Sentences</button>
   </div>
 </nav>
 <section id="sListView">
+  <div class="row" style="justify-content:flex-end;margin:0 0 6px"><button class="main" id="sPractise">Revise sentences →</button></div>
   <input id="ssearch" type="search" placeholder="Search Chinese, pinyin or English" aria-label="Search sentences">
   <div id="slist"></div>
 </section>
@@ -739,8 +739,8 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
 <h2 id="title"></h2>
 <nav>
   <div class="tabs" role="tablist">
-    <button class="tab" id="tabCards" role="tab" aria-selected="true">Cards</button>
-    <button class="tab" id="tabRevise" role="tab" aria-selected="false">Revise</button>
+    <button class="tab" id="tabCards" role="tab" aria-selected="true">Words</button>
+    <button class="tab" id="tabRevise" role="tab" aria-selected="false">Sentences</button>
   </div>
 </nav>
 
@@ -799,7 +799,7 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
 <footer>
   <div class="fcols">
     <a class="fbrand brand" id="fHome" href="#home" aria-label="Recallio, go to the home page"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 51C21 40 20.5 26 22 12" stroke="#F97316" stroke-width="7.5"/><path d="M22.5 33C25 23 35 19 44 23C47 24.5 48.5 27 48 31" stroke="#F97316" stroke-width="7.5"/><path d="M26 49C25 38 25 27 25.5 15" style="stroke:var(--ink)" stroke-width="2" opacity=".8"/><path d="M26.5 35C29 28 36 25 43 27.5" style="stroke:var(--ink)" stroke-width="2" opacity=".8"/></g></svg></span><span class="wordmark">Recallio</span></a>
-    <div class="fcol"><h4>Explore</h4><a href="#cards" id="fCards">Cards</a><a href="#revise" id="fRevise">Revise</a><a href="#sentences" id="fSent">Sentences</a></div>
+    <div class="fcol"><h4>Explore</h4><a href="#cards" id="fCards">Learn</a><a href="#revise" id="fRevise">Revise</a></div>
     <div class="fcol"><h4>Legal</h4><a href="#privacy">Privacy</a><a href="#terms">Terms &amp; Conditions</a></div>
     <div class="fcol"><h4>Connect</h4><div class="social stack" id="footLinks"></div></div>
   </div>
@@ -880,7 +880,7 @@ const ZH={
 'Recallio, go to the home page':'Recallio，返回首页',
 'Mandarin picture flashcards':'中文图片闪卡',
 'Mandarin':'中文','Picture flashcards':'图片闪卡','Free · in your browser':'免费 · 浏览器即用','Paste words, pictures appear':'粘贴词语，图片自动出现','Your cards stay on your device':'卡片只保存在你的设备上',
-'Sentences':'句子','All sentences':'全部句子','Quiz':'测验','← Back to list':'← 返回列表','Words in this sentence':'这句话里的词','Sentences you can use':'可以使用的句子','Swap-in sentences':'套用句型','🔊 Listen':'🔊 听发音','Next →':'下一题 →','See results':'查看结果','Correct!':'答对了！','Not quite.':'不太对。','Try again':'再来一次','How do you say this in Mandarin?':'用中文怎么说？','What does this mean?':'这是什么意思？','Search sentences':'搜索句子','Perfect! Every sentence was right.':'太棒了！全部答对。','Review these and try again.':'复习这些句子，再试一次。','No sample sentences for this word yet.':'这个词暂时还没有例句。','No sentences match your search.':'没有匹配的句子。','Close':'关闭','Do revision':'去复习','View all cards →':'查看全部卡片 →','Picture every word':'为每个词配上<span class="hl">图片</span>',
+'Sentences':'句子','Learn':'学习','Words':'单词','Revise sentences →':'复习句子 →','All sentences':'全部句子','Quiz':'测验','← Back to list':'← 返回列表','Words in this sentence':'这句话里的词','Sentences you can use':'可以使用的句子','Swap-in sentences':'套用句型','🔊 Listen':'🔊 听发音','Next →':'下一题 →','See results':'查看结果','Correct!':'答对了！','Not quite.':'不太对。','Try again':'再来一次','How do you say this in Mandarin?':'用中文怎么说？','What does this mean?':'这是什么意思？','Search sentences':'搜索句子','Perfect! Every sentence was right.':'太棒了！全部答对。','Review these and try again.':'复习这些句子，再试一次。','No sample sentences for this word yet.':'这个词暂时还没有例句。','No sentences match your search.':'没有匹配的句子。','Close':'关闭','Do revision':'去复习','View all cards →':'查看全部卡片 →','Picture every word':'为每个词配上<span class="hl">图片</span>',
 'Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.':'短小精悍的闪卡，把汉字、读音和词义整合在一个清爽的画面里。没有多余的花哨，只有更聪明的记忆。',
 'Start learning':'开始学习','See how it works':'了解使用方法','How it works':'使用方法',
 'From a plain list of words to a deck you can revise in seconds.':'从一份简单的单词清单，到<span class="mk">几秒就能复习</span>的卡组。',
@@ -1477,7 +1477,7 @@ function quizRender(){
   if(Q.i>=Q.qs.length){
     box.replaceChildren(el('div',{className:'qsum'},raw('div','qs',Q.score+' / '+Q.qs.length),el('p',{textContent:Q.score===Q.qs.length?'Perfect! Every sentence was right.':'Review these and try again.'})),
       ...Q.missed.map(x=>sentRow(x,openSentence)),
-      el('div',{className:'row',style:'justify-content:center'},el('button',{className:'main',textContent:'Try again',onclick:()=>{quizStart();quizRender()}}),el('button',{textContent:'← Back to list',onclick:()=>{SS.tab='list';renderSent()}})));
+      el('div',{className:'row',style:'justify-content:center'},el('button',{className:'main',textContent:'Try again',onclick:()=>{quizStart();quizRender()}}),el('button',{textContent:'← Back to list',onclick:()=>go('sentences')})));
     return}
   const q=Q.qs[Q.i],a=Q.picked,done=a!==null;
   const prompt=el('div',{className:'qprompt'},el('small',{textContent:q.say?'How do you say this in Mandarin?':'What does this mean?'}),
@@ -1510,7 +1510,7 @@ function renderSent(){
   const mk=(id,title,n)=>{const li=el('li',{className:SS.cur===id?'on':''});const b=el('button',{},raw('span','',title),raw('span','n',String(n)));b.onclick=()=>{SS.cur=id;SS.open=null;QZ=null;renderSent()};li.append(b);return li};
   $('stopics').replaceChildren(mk('all',T('All sentences'),SENT.reduce((n,t)=>n+t.s.length,0)),...SENT.map(t=>mk(t.id,t.title,t.s.length)));
   $('stitle').textContent=sentTitle;
-  $('stList').setAttribute('aria-selected',SS.tab==='list');$('stQuiz').setAttribute('aria-selected',SS.tab==='quiz');
+  
   $('sListView').hidden=SS.tab!=='list'||!!SS.open;$('sDetail').hidden=!(SS.tab==='list'&&SS.open);$('sQuizView').hidden=SS.tab!=='quiz';
   if(SS.tab==='quiz')quizRender();
   else if(SS.open){sentDetail(SS.open)}
@@ -1520,18 +1520,19 @@ function renderSent(){
   }
   navState();
 }
-$('stList').onclick=()=>{SS.tab='list';SS.open=null;renderSent()};
-$('stQuiz').onclick=()=>{SS.tab='quiz';SS.open=null;QZ=null;renderSent()};
+$('stList').onclick=()=>go(SS.tab==='quiz'?'revise':'cards');
+$('stQuiz').onclick=()=>{};
+$('sPractise').onclick=()=>go('revise-sentences');
 $('ssearch').oninput=()=>renderSent();
-const tab=revise=>{$('cardsView').hidden=revise;$('reviseView').hidden=!revise;$('tabCards').setAttribute('aria-selected',!revise);$('tabRevise').setAttribute('aria-selected',revise);navState();render()};
+const tab=revise=>{$('cardsView').hidden=revise;$('reviseView').hidden=!revise;$('tabCards').setAttribute('aria-selected',true);$('tabRevise').setAttribute('aria-selected',false);navState();render()};
 function navState(){const app=!$('appView').hidden,rev=!$('reviseView').hidden;
   const set=(id,on)=>on?$(id).setAttribute('aria-current','page'):$(id).removeAttribute('aria-current');
-  set('navCards',app&&!rev);set('navRevise',app&&rev);set('navSent',!$('sentView').hidden)}
+  const sv=!$('sentView').hidden;set('navCards',(app&&!rev)||(sv&&SS.tab==='list'));set('navRevise',(app&&rev)||(sv&&SS.tab==='quiz'))}
 const pages={about:'aboutView',contact:'contactView',privacy:'privacyView',terms:'termsView'};
 function route(){
-  const h=location.hash.slice(1),stat=pages[h],app=h==='cards'||h==='revise',sent=h==='sentences';
+  const h=location.hash.slice(1),stat=pages[h],app=h==='cards'||h==='revise',sent=h==='sentences'||h==='revise-sentences';
   for(const k in pages)$(pages[k]).hidden=k!==h;
-  $('landing').hidden=!!stat||app||sent;$('sentView').hidden=!sent;if(sent){if(SS.tab==='quiz'&&!QZ)quizStart();renderSent()}
+  $('landing').hidden=!!stat||app||sent;$('sentView').hidden=!sent;if(sent){const t=h==='revise-sentences'?'quiz':'list';if(SS.tab!==t){SS.tab=t;SS.open=null;QZ=null}if(t==='quiz'&&!QZ)quizStart();renderSent()}
   if(!$('landing').hidden&&window._heroUpdate)requestAnimationFrame(window._heroUpdate);
   $('appView').hidden=!app;
   for(const k of ['about','contact']){const l=$(k+'Link');if(h===k)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')}
@@ -1552,7 +1553,6 @@ const ICON={
 const LINKS=[['GitHub','https://github.com/iffhrzl'],['LinkedIn','https://linkedin.com/in/iffahrezali'],['Behance','https://behance.net/iffahrezali'],['Email','mailto:iffahrezali841@gmail.com']];
 const buildLinks=()=>{for(const id of ['aboutLinks','footLinks'])$(id).replaceChildren(...LINKS.map(([t,h])=>el('a',{innerHTML:(id==='aboutLinks'?ICON[t]:'')+'<span>'+t+'</span>',href:h,...(h.startsWith('http')?{target:'_blank',rel:'noopener'}:{}),ariaLabel:t==='Email'?'Email Iffah':t+' (opens in a new tab)'})));};buildLinks();
 for(const id of ['fCards','navCards'])$(id).onclick=e=>{e.preventDefault();openDeck('all');go('cards')};
-$('fSent').onclick=$('navSent').onclick=e=>{e.preventDefault();go('sentences')};
 for(const id of ['fRevise','navRevise'])$(id).onclick=e=>{e.preventDefault();go('revise')};
 const MAIL='iffahrezali841@gmail.com';
 $('contactForm').onsubmit=async e=>{
@@ -1778,8 +1778,8 @@ $('shuffle').onclick=()=>{const w=new WeakMap();deck().cards.forEach(c=>w.set(c,
 $('unshuffle').onclick=()=>{rank=null;render()};
 $('home').onclick=$('fHome').onclick=e=>{e.preventDefault();go('home')};
 $('goRevise').onclick=()=>go('revise');
-$('tabCards').onclick=()=>go('cards');
-$('tabRevise').onclick=()=>go('revise');
+$('tabCards').onclick=()=>{};
+$('tabRevise').onclick=()=>go(location.hash==='#revise'?'revise-sentences':'sentences');
 render();
 fill();
 
