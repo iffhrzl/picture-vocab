@@ -1428,6 +1428,7 @@ function study(){
   if(!current){box.replaceChildren(el('p',{textContent:'This topic has no words yet.'}));return}
   const c=current,card=flashCard(faceSet(c,c.img?el('div',{className:'big'},picture(c)):null),{});
   turned=false;
+  {const dk=S.decks.find(x=>x.cards.includes(c));if(!c.img&&c.en&&!inClaude&&!(dk&&dk.nopic)&&!tried.has(c.id+c.en)){tried.add(c.id+c.en);search(c).then(u=>{if(u.length&&!c.img){c.img=u[0];c.own=false;save();if(current===c&&!shown&&$('study').isConnected)study()}}).catch(()=>{})}}
   swipeable(card);
   const extra=[];
   if(undo&&deck().cards.includes(undo.c))extra.push(el('button',{textContent:'Undo',onclick:()=>{undo.c.review=undo.review;bag=undo.bag;current=last=undo.c;undo=null;shown=false;$('only').checked=false;save();study()}}));
