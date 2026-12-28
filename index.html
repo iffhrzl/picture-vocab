@@ -322,9 +322,9 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;background-ima
 :root{--bg:#0F1218;--panel:#171B23;--panel2:#1F2430;--line:#2C3340;--ol:#E9E6DF;--tw:#2A1A0E;--ts:#222836;--tc:#26221A;--inset:#12151C;--hov:#1F2430;--hov2:#2A3140;--div:#E9E6DF33;--tagbg:var(--ts);--tagink:var(--ink);--tagline:var(--ol)}
 :root[data-theme=light]{--bg:#F3F5F8;--panel:#FFFFFF;--panel2:#EEF1F5;--line:#D5DAE2;--ink:#181C24;--mute:#566072;--soft:#2A303B;--ol:#181C24;--tw:#FFF1E4;--ts:#E9EDF3;--tc:#FBF5E6;--inset:#F8F9FB;--hov:#EAEEF3;--hov2:#DFE4EB;--div:#181C2422;--focus:#181C24;--sh:#181C2420;--sh2:#181C2440;--tile:#EEF1F5;--flip1:#FFF1E4;--flip2:#FFE9D3;--tagbg:var(--ts);--tagink:var(--ink);--tagline:var(--ol)}
 /* buttons: ink border, hard shadow, press down */
-button:where(:not(.ddb,.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)){border:2px solid var(--ol);border-radius:12px;background:var(--panel);box-shadow:3px 3px 0 var(--rose);transition:transform .08s,box-shadow .08s,background .15s}
-button:where(:not(.ddb,.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)):hover:not(:disabled){border-color:var(--ol);background:var(--hov)}
-button:where(:not(.ddb,.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)):active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--ol)}
+button:where(:not(.mgb,.ddb,.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)){border:2px solid var(--ol);border-radius:12px;background:var(--panel);box-shadow:3px 3px 0 var(--rose);transition:transform .08s,box-shadow .08s,background .15s}
+button:where(:not(.mgb,.ddb,.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)):hover:not(:disabled){border-color:var(--ol);background:var(--hov)}
+button:where(:not(.mgb,.ddb,.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)):active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--ol)}
 button.main{background:var(--p);color:var(--onp)}
 button.main:hover:not(:disabled){background:var(--phover)}
 button.no{background:var(--nobg);color:var(--amber);border-color:var(--ol)}
@@ -468,9 +468,9 @@ html .land h2.big .hl.cjk{font-style:normal;font-family:'Noto Sans SC','Bricolag
   --tw:#FFF1E6;--ts:#FFF1E6;--tc:#FFF1E6;--inset:#FFF8F2;--hov:#FFEBDD;--hov2:#FFDDC4;--div:#F7D2B5;--btn:#DD560B;--btnink:#FFFFFF;--focus:#42200C;--tile:#FFF6EE;--flip1:#FFF1E6;--flip2:#FFE5D0;--sh:#7A2E0A1f;--sh2:#7A2E0A38}
 body{font-family:var(--text);background:var(--bg);color:var(--ink)}
 /* buttons: pills */
-button:where(:not(.ddb,.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)){border-radius:999px;border:2px solid var(--ol);background:var(--panel);color:var(--link,var(--ink));font:700 13px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;padding:12px 22px;box-shadow:none}
-button:where(:not(.ddb,.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)):hover:not(:disabled){background:var(--tw);border-color:var(--ol)}
-button:where(:not(.ddb,.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)):active:not(:disabled){transform:translateY(2px);box-shadow:none}
+button:where(:not(.mgb,.ddb,.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)){border-radius:999px;border:2px solid var(--ol);background:var(--panel);color:var(--link,var(--ink));font:700 13px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;padding:12px 22px;box-shadow:none}
+button:where(:not(.mgb,.ddb,.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)):hover:not(:disabled){background:var(--tw);border-color:var(--ol)}
+button:where(:not(.mgb,.ddb,.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)):active:not(:disabled){transform:translateY(2px);box-shadow:none}
 button.main{background:var(--btn)!important;border-color:var(--btn)!important;color:var(--btnink)!important}
 button.main:hover:not(:disabled){background:var(--ink)!important;border-color:var(--ink)!important;color:var(--paper)!important}
 button.lg{border-radius:999px;padding:15px 28px;font-size:14px}
@@ -621,6 +621,16 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
 .ddm a[aria-current=page]{background:var(--tw);box-shadow:inset 0 0 0 2px var(--ol);color:var(--ink)}
 @media(hover:hover){.dd:hover>.ddm{display:flex}.dd:hover>.ddb svg{transform:rotate(180deg)}.dd:hover>.ddb{color:var(--ink)}}
 .dd.shut:hover>.ddm{display:none}.dd.shut:hover>.ddb svg{transform:none}
+
+/* mobile menu groups */
+.mnav .mgb{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;border-bottom:1px solid var(--div);border-radius:0;box-shadow:none;font:700 38px/1.1 'Bricolage Grotesque',sans-serif;color:var(--ink);padding:18px 0;text-align:left;cursor:pointer;text-transform:none;letter-spacing:0}
+.mnav .mgb svg{width:26px;height:26px;transition:transform .15s;flex:none}
+.mnav .mgb[aria-expanded=true] svg{transform:rotate(180deg)}
+.mnav .mgb.cur{color:var(--p)}
+.mnav .msub{display:flex;flex-direction:column;padding-left:18px}
+.mnav .msub[hidden]{display:none}
+.mnav .msub a{font-size:28px;color:var(--soft)}
+.mnav .msub a[aria-current=page]{color:var(--p)}
 </style>
 </head>
 <body>
@@ -631,7 +641,7 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
   <button id="burger" class="icon burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
     <div class="mtop"><a class="brand" id="mHome" href="#home" aria-label="Recallio, go to the home page"><span class="mark" id="mMark"></span><span class="wordmark">Recallio</span></a><button id="mclose" class="icon" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <nav class="mlinks" aria-label="Menu"><a href="#cards" data-t="navCards">Learn: Words</a><a href="#sentences" data-t="navLS">Learn: Sentences</a><a href="#revise" data-t="navRevise">Revise: Words</a><a href="#revise-sentences" data-t="navRS">Revise: Sentences</a><a href="#about" data-t="about">About</a><a href="#contact" data-t="contact">Contact</a></nav>
+    <nav class="mlinks" aria-label="Menu"><div class="mgrp"><button class="mgb" aria-expanded="false">Learn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="msub" hidden><a href="#cards" data-t="navCards">Words</a><a href="#sentences" data-t="navLS">Sentences</a></div></div><div class="mgrp"><button class="mgb" aria-expanded="false">Revise <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="msub" hidden><a href="#revise" data-t="navRevise">Words</a><a href="#revise-sentences" data-t="navRS">Sentences</a></div></div><a href="#about" data-t="about">About</a><a href="#contact" data-t="contact">Contact</a></nav>
   </div>
 </header>
 
@@ -944,7 +954,7 @@ const ZH={
 'Could not load a picture. Check your connection and tap "Next".':'无法加载图片。请检查网络连接后重试。',
 'That image could not be read. Try a JPG or PNG.':'无法读取这张图片。请试试 JPG 或 PNG。',
 'Finding meanings…':'正在查找释义…','Done. Check the meanings.':'完成。请检查释义。','Could not fill in the meanings. Type them on the cards.':'无法自动填写释义，请在卡片上手动输入。','Added.':'已添加。',
-'All cards':'全部卡片','All words':'全部单词','Learn: Words':'学习：单词','Learn: Sentences':'学习：句子','Revise: Words':'复习：单词','Revise: Sentences':'复习：句子','New topic':'新建主题','Add topic':'添加主题','Edit topic':'编辑主题','Delete topic?':'删除主题？',
+'All cards':'全部卡片','All words':'全部单词','Learn: Sentences':'学习：句子','Revise: Words':'复习：单词','Revise: Sentences':'复习：句子','New topic':'新建主题','Add topic':'添加主题','Edit topic':'编辑主题','Delete topic?':'删除主题？',
 'This topic is mostly abstract words, so pictures are not added automatically. Press Edit, then tap a picture box to upload your own.':'此主题多为抽象词汇，因此不会自动添加图片。点“编辑”，再点图片框即可上传自己的图片。',
 'Pictures are added from the English word. Press Edit to change words or upload your own picture.':'图片根据英文单词自动添加。点“编辑”可修改单词或上传自己的图片。',
 'Picture':'图片','Chinese':'中文','Pinyin':'拼音','English':'英文','Topic':'主题','No picture yet':'暂无图片',
@@ -1884,9 +1894,10 @@ if(LANG==='zh')setLang('zh',true);
 {const m=$('mnav'),bu=$('burger');
  $('mMark').innerHTML=$('home').querySelector('.mark').innerHTML;
  const set=v=>{m.hidden=!v;bu.setAttribute('aria-expanded',String(v));document.body.style.overflow=v?'hidden':'';
-   if(v){const h=location.hash.slice(1);m.querySelectorAll('.mlinks a').forEach(a=>{const on=a.getAttribute('href').slice(1)===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$('mclose').focus()}else if(document.activeElement&&m.contains(document.activeElement))bu.focus()};
+   if(v){const h=location.hash.slice(1);m.querySelectorAll('.mlinks a').forEach(a=>{const on=a.getAttribute('href').slice(1)===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});m.querySelectorAll('.mgrp').forEach(g=>{const on=!!g.querySelector('a[aria-current=page]'),b=g.querySelector('.mgb');b.classList.toggle('cur',on);b.setAttribute('aria-expanded',String(on));g.querySelector('.msub').hidden=!on});$('mclose').focus()}else if(document.activeElement&&m.contains(document.activeElement))bu.focus()};
  bu.onclick=()=>set(true);$('mclose').onclick=()=>set(false);
  $('mHome').onclick=e=>{e.preventDefault();set(false);go('home')};
+ m.querySelectorAll('.mgb').forEach(b=>b.onclick=()=>{const sub=b.nextElementSibling,open=sub.hidden;sub.hidden=!open;b.setAttribute('aria-expanded',String(open))});
  m.querySelectorAll('.mlinks a').forEach(a=>a.onclick=e=>{e.preventDefault();set(false);const t=a.dataset.t;if(t==='navCards'||t==='navRevise')$(t).click();else go(a.getAttribute('href').slice(1))});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)set(false)});
  matchMedia('(min-width:701px)').addEventListener('change',e=>{if(e.matches&&!m.hidden)set(false)});}
