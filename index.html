@@ -648,6 +648,13 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
 .cta{padding-bottom:0}
 @media(max-width:700px){.ctafig{--cu:.6px}}
 @media(prefers-reduced-motion:reduce){.ctafig{animation:none}}
+
+.ctatxt{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;min-width:0}
+@media(min-width:901px){
+ .cta{flex-direction:row;align-items:flex-end;justify-content:center;gap:clamp(16px,3vw,56px);padding:36px clamp(20px,5vw,80px) 0}
+ .ctatxt{flex:1 1 auto;max-width:880px;align-self:center;padding-bottom:40px}
+ .ctafig{flex:none;margin:0 0 -50px}
+}
 </style>
 </head>
 <body>
@@ -746,8 +753,8 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
   </section>
   <p class="small">The starter words come from my own Mandarin pocket vocabulary slides.</p>
   <section class="cta">
-    <div class="brush sm" aria-hidden="true">准备好了吗</div><h3 class="ctaT">Ready to recall?</h3><canvas class="pix" id="pix" aria-hidden="true"></canvas>
-    <button class="main lg" id="lStart2">Start learning</button>
+    <div class="ctatxt"><div class="brush sm" aria-hidden="true">准备好了吗</div><h3 class="ctaT">Ready to recall?</h3><canvas class="pix" id="pix" aria-hidden="true"></canvas>
+    <button class="main lg" id="lStart2">Start learning</button></div>
     <i class="ctafig" aria-hidden="true"></i>
   </section>
 </section>
