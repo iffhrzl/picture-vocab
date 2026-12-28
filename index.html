@@ -643,6 +643,11 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
 .numbers+.small{margin-top:14px}
 .prevmore{margin:14px 0 0;text-align:center;color:var(--mute);font-weight:600}
 @media(max-width:700px){.feats{grid-template-columns:1fr}.feat{padding:18px 4px}.feat+.feat{border-left:0!important;border-top:1.5px solid var(--line)!important}.numbers>div+div{border-left:0}.numbers{grid-template-columns:1fr 1fr}}
+
+.ctafig{display:block;margin:34px auto -50px;width:calc(285*var(--cu,.9px));height:calc(389*var(--cu,.9px));background:var(--ol);-webkit-mask:url(img/cast3.webp) center/contain no-repeat;mask:url(img/cast3.webp) center/contain no-repeat;transform-origin:50% 100%;animation:swing 4.4s ease-in-out infinite alternate}
+.cta{padding-bottom:0}
+@media(max-width:700px){.ctafig{--cu:.6px}}
+@media(prefers-reduced-motion:reduce){.ctafig{animation:none}}
 </style>
 </head>
 <body>
@@ -743,6 +748,7 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
   <section class="cta">
     <div class="brush sm" aria-hidden="true">准备好了吗</div><h3 class="ctaT">Ready to recall?</h3><canvas class="pix" id="pix" aria-hidden="true"></canvas>
     <button class="main lg" id="lStart2">Start learning</button>
+    <i class="ctafig" aria-hidden="true"></i>
   </section>
 </section>
 
