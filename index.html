@@ -658,6 +658,13 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
 
 .swg{margin:0 0 6px}.swg h3{margin:22px 0 10px}.swg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.swg h3{grid-column:1/-1}.swg .srow{margin:0}
 @media(max-width:700px){.swg{grid-template-columns:1fr}}
+
+#exDlg{width:min(480px,94vw)}.exf{border:0;padding:0;margin:0 0 14px}.exf legend{font-weight:700;margin:0 0 8px;padding:0}
+.exf label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;margin:0 0 6px;border:1.5px solid var(--div);border-radius:12px;cursor:pointer}
+#exDlg input[type=radio]{width:auto;margin:3px 0 0;accent-color:var(--ol);flex:none}
+.exf label:has(input:checked){border-color:var(--ol);background:var(--hov)}#exMsg{min-height:1.4em;margin:6px 0 0;color:var(--mute);font-size:14px}
+.sbar{display:flex;gap:10px;align-items:center;margin:0 0 14px}.sbar input{flex:1}.sbar button{white-space:nowrap}
+.dlbtn{margin-left:8px}
 </style>
 </head>
 <body>
@@ -775,7 +782,7 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
   </div>
 </nav>
 <section id="sListView">
-  <input id="ssearch" type="search" placeholder="Search Chinese, pinyin or English" aria-label="Search sentences">
+  <div class="sbar"><input id="ssearch" type="search" placeholder="Search Chinese, pinyin or English" aria-label="Search sentences"><button id="sExport">Download…</button></div>
   <div id="slist"></div>
 </section>
 <section id="sDetail" hidden></section>
@@ -815,6 +822,7 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
       <div class="pop" id="moreMenu" role="menu" aria-label="More actions" hidden>
         <button role="menuitem" id="edit">Edit</button>
         <button role="menuitem" id="png">Download cards (PNG)</button>
+        <button role="menuitem" id="export">Download all… (photos, spreadsheet, slides)</button>
         <button role="menuitem" id="backup">Back up my words</button>
         <button role="menuitem" id="restore">Restore backup</button>
       </div>
@@ -864,6 +872,17 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
 </main>
 
 <dialog id="wordDlg" aria-label="Word details"><div id="wordBody"></div><div class="row" style="justify-content:flex-end;margin:14px 0 0"><button id="wdClose">Close</button></div></dialog>
+
+<dialog id="exDlg" aria-labelledby="exHead"><h3 id="exHead">Download</h3>
+  <fieldset class="exf"><legend>What to download</legend>
+    <label id="exTopicRow"><input type="radio" name="exScope" value="topic" checked><span id="exTopic"></span></label>
+    <label><input type="radio" name="exScope" value="all"><span id="exAllT"></span></label></fieldset>
+  <fieldset class="exf"><legend>Format</legend>
+    <label><input type="radio" name="exFmt" value="zip" checked><span><b>Photos</b> · one ZIP with a PNG card for each item</span></label>
+    <label><input type="radio" name="exFmt" value="xlsx"><span><b>Spreadsheet</b> · .xlsx for Excel or Google Sheets</span></label>
+    <label><input type="radio" name="exFmt" value="pptx"><span><b>Slides</b> · .pptx for PowerPoint, Keynote or Google Slides</span></label></fieldset>
+  <p id="exMsg" role="status"></p>
+  <div class="row" style="justify-content:flex-end;margin:14px 0 0"><button id="exPick" hidden>Pick cards to save one by one</button><button id="exClose">Close</button><button class="main" id="exGo">Download</button></div></dialog>
 
 <dialog id="addDlg" aria-labelledby="addHead">
   <form id="addForm">
@@ -980,6 +999,10 @@ const ZH={
 'Elephants never forget.':'大象从不忘事。','But Allo forgot how to say airport in Mandarin.':'但 Allo 忘了“机场”用中文怎么说。',
 'So Allo paired every word with a picture.':'于是 Allo 给每个单词配了一张图。','Now Allo remembers it all. Your turn!':'现在 Allo 全都记得了。轮到你啦！',
 'Add some words first.':'请先添加一些单词。','Backup restored.':'备份已恢复。','That file is not a Recallio backup.':'这个文件不是 Recallio 备份。',
+'Download words':'下载单词','Download sentences':'下载句子','What to download':'下载内容','Format':'格式','Download all… (photos, spreadsheet, slides)':'全部下载…（图片、表格、幻灯片）','Download…':'下载…',
+'Photos · one ZIP with a PNG card for each item':'图片 · 一个 ZIP，每项一张 PNG 卡片','Spreadsheet · .xlsx for Excel or Google Sheets':'表格 · .xlsx，适用于 Excel 或 Google 表格','Slides · .pptx for PowerPoint, Keynote or Google Slides':'幻灯片 · .pptx，适用于 PowerPoint、Keynote 或 Google 幻灯片',
+'Pick cards to save one by one':'挑选卡片逐张保存','Making picture':'正在制作图片','Building slides':'正在制作幻灯片','Building slides…':'正在制作幻灯片…','There is nothing to download here yet.':'这里还没有可下载的内容。',
+'Photos: please choose one topic (up to 200 cards at a time).':'图片：请选择一个主题（一次最多 200 张）。','Done. Your download should start now.':'完成，下载即将开始。','Something went wrong. Please try again.':'出错了，请再试一次。','⬇ Save as picture':'⬇ 保存为图片','⬇ Save card as picture':'⬇ 将卡片保存为图片',
 'Download was cancelled or blocked.':'下载已取消或被阻止。','Could not save here. Use "Back up my words".':'无法在此保存。请使用“备份我的单词”。',
 'Pictures cannot load on this Claude page. They appear on your own website.':'此 Claude 页面无法加载图片，图片会在你自己的网站上显示。',
 'Could not load a picture. Check your connection and tap "Next".':'无法加载图片。请检查网络连接后重试。',
@@ -1333,6 +1356,154 @@ $('pickGo').onclick=async()=>{
   say(`Saved ${cs.length} card${cs.length>1?'s':''}.`);$('pickGo').disabled=false;
 };
 
+// ===== Downloads: photos (ZIP), spreadsheet (.xlsx), slides (.pptx) =====
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=-1;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0};
+function zipBlob(files){ // stored (no compression), UTF-8 names
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  for(const f of files){
+    const nm=enc.encode(f.name),d=typeof f.data==='string'?enc.encode(f.data):f.data,crc=crc32(d),sz=d.length;
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);
+    h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);
+    c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    parts.push(h.buffer,nm,d);cen.push(c.buffer,nm);off+=30+nm.length+sz;
+  }
+  const cl=cen.reduce((n,b)=>n+(b.byteLength??b.length),0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cl,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,e.buffer],{type:'application/zip'});
+}
+const xesc=s=>String(s??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+function xlsxBlob(head,rows,widths){
+  const L=i=>String.fromCharCode(65+i),cell=(v,r,i,s)=>`<c r="${L(i)}${r}" t="inlineStr"${s?` s="${s}"`:''}><is><t xml:space="preserve">${xesc(v)}</t></is></c>`;
+  const sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+
+    widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')+'</cols><sheetData>'+
+    [head,...rows].map((r,j)=>`<row r="${j+1}">`+r.map((v,i)=>cell(v,j+1,i,j?0:1)).join('')+'</row>').join('')+'</sheetData></worksheet>';
+  const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  return zipBlob([
+    {name:'[Content_Types].xml',data:X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+    {name:'_rels/.rels',data:X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:'xl/workbook.xml',data:X+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Recallio" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+    {name:'xl/_rels/workbook.xml.rels',data:X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {name:'xl/styles.xml',data:X+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="12"/><name val="Arial"/></font><font><b/><sz val="12"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>'},
+    {name:'xl/worksheets/sheet1.xml',data:sheet}
+  ]);
+}
+// one sentence as a picture card, same look as the word cards
+const wrapText=(x,text,w)=>{const sp=/ /.test(text),tk=sp?text.split(' '):[...text],out=[];let line='';
+  for(const t of tk){const tryL=line?(sp?line+' '+t:line+t):t;if(line&&x.measureText(tryL).width>w){out.push(line);line=t}else line=tryL}
+  if(line)out.push(line);return out};
+async function sentPng(s){
+  const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();
+  await Promise.all([document.fonts.load("700 80px 'Noto Sans SC'",s.z),document.fonts.load("700 40px 'Nunito Sans'",s.p+s.e)]).catch(()=>{});
+  const W=800,H=1000,k=1.5,cv=el('canvas',{width:W*k,height:H*k}),x=cv.getContext('2d');x.scale(k,k);
+  const rr=(l,t,w,h,r)=>{x.beginPath();x.roundRect(l,t,w,h,r)};
+  const g=x.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,v('--panel2'));g.addColorStop(1,v('--panel'));
+  x.fillStyle=g;rr(0,0,W,H,56);x.fill();x.strokeStyle=v('--line');x.lineWidth=4;rr(2,2,W-4,H-4,54);x.stroke();
+  x.textAlign='center';x.textBaseline='alphabetic';
+  const zf=s.z.length>14?60:s.z.length>9?72:88,F=(w,sz,f)=>`${w} ${sz}px '${f}', sans-serif`;
+  x.font=F(700,zf,'Noto Sans SC');const zl=wrapText(x,s.z,680);
+  x.font=F(700,38,'Nunito Sans');const pl=wrapText(x,s.p,680);
+  x.font=F(700,46,'Nunito Sans');const el_=wrapText(x,s.e,680);
+  const zh=zl.length*(zf*1.25),ph=pl.length*52,eh=el_.length*60,tot=zh+30+ph+34+eh;
+  let y=Math.max(110,500-tot/2+30);
+  if(s.t){x.fillStyle=v('--mute');x.font=F(700,26,'Nunito Sans');x.fillText(s.t.title.replace(/^[^\x00-\x7F]+\s*/,'')||s.t.title,400,92)}
+  x.fillStyle=v('--ink');x.font=F(700,zf,'Noto Sans SC');for(const l of zl){y+=zf*1.1;x.fillText(l,400,y);y+=zf*.15}
+  y+=18;x.fillStyle=v('--py');x.font=F(700,38,'Nunito Sans');for(const l of pl){y+=38;x.fillText(l,400,y);y+=14}
+  y+=26;x.fillStyle=v('--ink');x.font=F(700,46,'Nunito Sans');for(const l of el_){y+=46;x.fillText(l,400,y);y+=14}
+  x.font="700 34px 'Bricolage Grotesque', sans-serif";const tw=x.measureText('Recallio').width,lx=400-(tw+52)/2;
+  try{const lg=new Image();lg.src='data:image/svg+xml;utf8,'+encodeURIComponent(ALLO);await lg.decode();x.drawImage(lg,lx,908,42,42)}catch(e){}
+  x.textAlign='left';x.fillStyle=v('--mute');x.fillText('Recallio',lx+52,942);
+  return new Promise(r=>cv.toBlob(r,'image/png'));
+}
+const dataUrl=async u=>{if(!u)return null;if(u.startsWith('data:'))return /^data:image\/(png|jpe?g|gif)/.test(u)?u:null;
+  try{const b=await (await fetch(u)).blob();if(!/^image\/(png|jpe?g|gif)$/.test(b.type))return null;
+    return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(b)})}catch(e){return null}};
+let pptxP=null;
+const loadPptx=()=>window.PptxGenJS?Promise.resolve():pptxP||(pptxP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='lib/pptxgen.bundle.js';s.onload=ok;s.onerror=()=>{pptxP=null;no(new Error('slides library'))};document.head.append(s)}));
+async function buildPptx(kind,list,title,prog){
+  await loadPptx();
+  const P=new PptxGenJS();P.layout='LAYOUT_WIDE';P.title='Recallio – '+title;P.author='Recallio';
+  const O='E05A0B',BG='FFF6EC',INK='2A1A0E',MU='7A5A44',F='Microsoft YaHei',E='Arial';
+  let s=P.addSlide();s.background={color:BG};
+  s.addText('Recallio',{x:.8,y:2.3,w:11.7,h:1.1,fontSize:60,bold:true,color:O,fontFace:E});
+  s.addText(title,{x:.8,y:3.5,w:11.7,h:.9,fontSize:30,color:INK,fontFace:F});
+  s.addText(`${list.length} ${kind==='words'?'words':'sentences'}`,{x:.8,y:4.4,w:11.7,h:.6,fontSize:20,color:MU,fontFace:E});
+  for(let i=0;i<list.length;i++){
+    const c=list[i];prog&&prog(i+1,list.length);
+    s=P.addSlide();s.background={color:BG};
+    const tl=(c.t?.title||c.dk||'');
+    if(tl)s.addText(tl,{x:.6,y:.3,w:12,h:.4,fontSize:14,color:MU,fontFace:F});
+    s.addShape(P.ShapeType.rect,{x:0,y:7.3,w:13.33,h:.2,fill:{color:O},line:{color:O}});
+    if(kind==='words'){
+      const img=await dataUrl(c.img);
+      if(img)s.addImage({data:img,x:.7,y:1,w:5.6,h:5.6,sizing:{type:'contain',w:5.6,h:5.6}});
+      const x0=img?6.8:.9,w=img?5.9:11.5,al=img?'left':'center';
+      s.addText(c.zh,{x:x0,y:1.6,w,h:1.9,fontSize:c.zh.length>5?60:90,bold:true,color:INK,fontFace:F,align:al,valign:'middle',fit:'shrink'});
+      s.addText(c.py||'',{x:x0,y:3.6,w,h:.9,fontSize:34,bold:true,color:O,fontFace:E,align:al,fit:'shrink'});
+      s.addText(c.en||'',{x:x0,y:4.6,w,h:1.4,fontSize:38,color:INK,fontFace:E,align:al,valign:'top',fit:'shrink'});
+    }else{
+      s.addText(c.z,{x:.9,y:1.2,w:11.5,h:2,fontSize:c.z.length>14?44:58,bold:true,color:INK,fontFace:F,align:'center',valign:'middle',fit:'shrink'});
+      s.addText(c.p,{x:.9,y:3.3,w:11.5,h:.9,fontSize:28,bold:true,color:O,fontFace:E,align:'center',fit:'shrink'});
+      s.addText(c.e,{x:.9,y:4.3,w:11.5,h:1,fontSize:34,color:INK,fontFace:E,align:'center',fit:'shrink'});
+      if(c.n)s.addText(c.n,{x:1.2,y:5.7,w:10.9,h:1.1,fontSize:16,color:MU,fontFace:E,align:'center',valign:'top',fit:'shrink'});
+    }
+  }
+  return P.write({outputType:'blob'});
+}
+// the download dialog (words or sentences)
+let EXK='words';
+const fileSlug=t=>(t.replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'-')||'recallio').slice(0,40);
+function exItems(){
+  const all=$('exDlg').querySelector('[name=exScope]:checked').value==='all';
+  if(EXK==='words'){const ds=all||S.cur==='all'?S.decks:[S.decks.find(d=>d.id===S.cur)||S.decks[0]];
+    return{title:all||S.cur==='all'?'All words':ds[0].title,list:ds.flatMap(d=>d.cards.map(c=>Object.assign(c,{dk:d.title})))}}
+  const ts=all||SS.cur==='all'?SENT:[SENT.find(t=>t.id===SS.cur)||SENT[0]];
+  return{title:all||SS.cur==='all'?'All sentences':ts[0].title,list:ts.flatMap(t=>t.s)}}
+function exOpen(kind){
+  EXK=kind;const w=kind==='words',one=w?S.cur==='all':SS.cur==='all';
+  const nAll=w?S.decks.reduce((n,d)=>n+d.cards.length,0):SENT.reduce((n,t)=>n+t.s.length,0);
+  const cur=w?deck():SS.cur==='all'?null:SENT.find(t=>t.id===SS.cur),nCur=cur?(w?cur.cards.length:cur.s.length):nAll;
+  $('exHead').textContent=T(w?'Download words':'Download sentences');
+  $('exTopic').textContent=cur?(w?cur.title:cur.title)+' ('+nCur+')':'';
+  $('exAllT').textContent=T(w?'All words':'All sentences')+' ('+nAll+')';
+  $('exTopicRow').hidden=!cur;$('exDlg').querySelector('[name=exScope][value=all]').checked=!cur;$('exDlg').querySelector('[name=exScope][value=topic]').checked=!!cur;
+  $('exPick').hidden=!w||!cur;$('exMsg').textContent='';$('exGo').disabled=false;$('exDlg').showModal();
+}
+$('export').onclick=()=>exOpen('words');$('sExport').onclick=()=>exOpen('sent');
+$('exClose').onclick=()=>$('exDlg').close();
+$('exDlg').addEventListener('click',e=>{if(e.target===$('exDlg'))$('exDlg').close()});
+$('exPick').onclick=()=>{$('exDlg').close();$('png').click()};
+$('exGo').onclick=async()=>{
+  const fmt=$('exDlg').querySelector('[name=exFmt]:checked').value,{title,list}=exItems(),msg=t=>$('exMsg').textContent=T(t),words=EXK==='words';
+  if(!list.length){msg('There is nothing to download here yet.');return}
+  if(fmt==='zip'&&list.length>200){msg('Photos: please choose one topic (up to 200 cards at a time).');return}
+  const base='recallio-'+(words?'words':'sentences')+'-'+fileSlug(title);
+  $('exGo').disabled=true;
+  try{
+    if(fmt==='zip'){
+      const files=[];
+      for(let i=0;i<list.length;i++){
+        $('exMsg').textContent=T('Making picture')+` ${i+1} / ${list.length}…`;
+        const c=list[i],b=await (words?cardPng(c):sentPng(c));
+        files.push({name:String(i+1).padStart(3,'0')+'-'+fileSlug(words?`${c.zh}-${c.en||''}`:c.e)+'.png',data:new Uint8Array(await b.arrayBuffer())});
+        if(i%5===4)await new Promise(r=>setTimeout(r));
+      }
+      await offer(base+'.zip',zipBlob(files));
+    }else if(fmt==='xlsx'){
+      const rows=words?list.map(c=>[c.dk||'',c.zh,c.py||'',c.en||'']):list.map(s=>[s.t.title,s.z,s.p,s.e,s.n||'']);
+      await offer(base+'.xlsx',xlsxBlob(words?['Topic','Chinese','Pinyin','English']:['Topic','Chinese','Pinyin','English','How it works'],rows,words?[30,18,22,34]:[34,34,40,44,70]));
+    }else{
+      msg('Building slides…');
+      await offer(base+'.pptx',await buildPptx(EXK,list,title,(i,n)=>{if(i%10===0||i===n)$('exMsg').textContent=T('Building slides')+` ${i} / ${n}…`}));
+    }
+    msg('Done. Your download should start now.');
+  }catch(e){msg('Something went wrong. Please try again.')}
+  $('exGo').disabled=false;
+};
+
 let current=null,shown=false,bag=[],last=null;
 // shuffled rounds: every word comes up once per round, never twice in a row
 function draw(){
@@ -1508,6 +1679,7 @@ function openWord(c){
   const pic=el('div',{className:'wpic'});if(c.img){const im=el('img',{src:c.img,alt:''});im.onerror=()=>{pic.textContent=c.zh};pic.append(im)}else pic.textContent=c.zh;
   if(c.zh.length>2)pic.style.fontSize=c.zh.length>4?'15px':'20px';
   b.replaceChildren(el('div',{className:'wh'},pic,el('div',{},raw('div','wzh',c.zh),raw('div','wpy',c.py||''),el('div',{textContent:c.en||''}))));
+  if(c.zh&&c.en)b.append(el('button',{className:'dlbtn',textContent:'⬇ Save card as picture',onclick:async()=>offer(fileSlug(c.zh+'-'+c.en)+'.png',await cardPng(c))}));
   if(sn.length){b.append(el('h4',{textContent:'Sentences you can use'}),...sn.map(x=>sentRow(x,openSentence,true)))}
   if(fr.length)b.append(el('h4',{textContent:'Swap-in sentences'}),...fr.map(x=>sentRow(x,null)));
   if(!sn.length&&!fr.length)b.append(el('p',{className:'none',textContent:'No sample sentences for this word yet.'}));
@@ -1522,6 +1694,7 @@ function sentDetail(x){
     n.setAttribute('role','button');n.onclick=()=>openWord(c);n.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();openWord(c)}};return n});
   const big=el('div',{className:'sbig'},raw('div','sz',x.z),raw('div','sp',x.p),el('div',{className:'se',textContent:x.e}),el('div',{className:'sn',textContent:x.n}));
   if('speechSynthesis' in window)big.append(el('button',{className:'listen',textContent:'🔊 Listen',onclick:()=>speak(x.z)}));
+  big.append(el('button',{className:'listen dlbtn',textContent:'⬇ Save as picture',onclick:async()=>offer(fileSlug(x.e)+'.png',await sentPng(x))}));
   $('sDetail').replaceChildren(el('div',{className:'sdet'},el('button',{className:'back',textContent:'← Back to list',onclick:()=>{SS.open=null;renderSent()}}),big,...swapRows(x),el('h3',{textContent:'Words in this sentence'}),el('div',{className:'wcards'},...wc)));
 }
 function quizStart(){
