@@ -631,6 +631,18 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
 .mnav .msub[hidden]{display:none}
 .mnav .msub a{font-size:28px;color:var(--soft)}
 .mnav .msub a[aria-current=page]{color:var(--p)}
+
+/* flatter, non-button look for features and counters */
+.feats{gap:0;max-width:1040px;margin:0 auto}
+.feat{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:8px 28px;text-align:left}
+.feat+.feat{border-left:1.5px solid var(--line)!important}
+.feat .fi{border:0;background:var(--tw);border-radius:50%;width:48px;height:48px}
+.numbers{background:none!important;border:0!important;border-top:1.5px solid var(--line)!important;border-bottom:1.5px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;max-width:760px;padding:36px 12px}
+.numbers>div+div{border-left:1.5px solid var(--line)}
+.numbers b{font-size:clamp(56px,9vw,112px)}
+.numbers+.small{margin-top:14px}
+.prevmore{margin:14px 0 0;text-align:center;color:var(--mute);font-weight:600}
+@media(max-width:700px){.feats{grid-template-columns:1fr}.feat{padding:18px 4px}.feat+.feat{border-left:0!important;border-top:1.5px solid var(--line)!important}.numbers>div+div{border-left:0}.numbers{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -721,6 +733,7 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
   <section class="band prev" aria-label="Sample cards">
     <div class="prevgrid" id="prevgrid"></div>
     <div class="prevcta"><button class="main lg" id="lAll">View all cards →</button></div>
+    <p class="prevmore" id="prevMore"></p>
   </section>
   <section class="numbers" aria-label="Recallio in numbers">
     <div><b id="nWords" data-n="0">0</b><span>starter words</span></div>
@@ -1701,6 +1714,7 @@ function buildPreview(){
     ['面包','miàn bāo','bread'],['火车站','huǒ chē zhàn','train station'],['公共汽车','gōnggòng qìchē','bus'],['香蕉','xiāng jiāo','banana'],
     ['熊猫','xióngmāo','panda'],['博物馆','bówùguǎn','museum'],['自行车','zìxíngchē','bicycle'],['西瓜','xīguā','watermelon']].map(([zh,py,en])=>({zh,py,en}));
   const picNode=c=>{const d=el('div',{className:'pic'});d.dataset.w=c.en;d.textContent=c.zh;return d};
+  {const tot=(window.VOCAB||[]).reduce((n,t)=>n+t.words.length,0),pm=$('prevMore');if(pm)pm.textContent=LANG==='zh'?`显示 ${WORDS.length} / ${tot} 个词`:`Showing ${WORDS.length} of ${tot} words`}
   box.replaceChildren(...WORDS.map(c=>{
     let ff,bf;
     if(LANG==='zh'){const fs=faceSet(c,null);ff=[picNode(c),el('div',{className:'mzh'},...fs.front)];bf=fs.back}
