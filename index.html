@@ -911,6 +911,8 @@ if(window.VOCAB&&S.seed!==SEED){
   S.seed=SEED;
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 }
+// the countries topic now has pictures (flags), also for decks saved before this change
+S.decks.forEach(d=>{if(d.id==='countries')d.nopic=false});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){say('Could not save here. Use "Back up my words".')}};
 const everything=()=>({id:'all',title:'All cards',all:true,nopic:true,cards:S.decks.flatMap(d=>d.cards)});
 const deck=()=>S.cur==='all'?everything():S.decks.find(d=>d.id===S.cur)||S.decks[0];
@@ -1059,6 +1061,8 @@ const raw=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.classNam
 const picture=c=>c.img?el('img',{src:c.img,alt:'',loading:'lazy'}):'No picture yet';
 const inClaude=!!window.claude?.use;
 const found={};
+// countries and peoples: the Wikipedia article whose lead picture is the flag (or the people)
+const PICQ={Malaysia:'Flag of Malaysia',Singapore:'Flag of Singapore',Indonesia:'Flag of Indonesia',Philippines:'Flag of the Philippines',Brunei:'Flag of Brunei',Thailand:'Flag of Thailand',Vietnam:'Flag of Vietnam','Hong Kong':'Flag of Hong Kong',Taiwan:'Flag of the Republic of China',Japan:'Flag of Japan',Malay:'Malay Malaysians',Chinese:'Chinese Malaysians',Indian:'Malaysian Indians','Indigenous/Native':'Orang Asli',Eurasian:'Eurasians in Malaysia',Iban:'Iban people',Bajau:'Bajau people',Bidayuh:'Bidayuh people',Dusun:'Dusun people',Kadazan:'Kadazan-Dusun people'};
 async function wiki(lang,params){
   const u='https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages%7Cpageprops&piprop=thumbnail&pithumbsize=500&pilimit=20&ppprop=disambiguation&'+new URLSearchParams(params);
   const r=await fetch(u);if(!r.ok)throw new Error(r.status);
@@ -1068,6 +1072,7 @@ async function wiki(lang,params){
 // exact English article first, then the Chinese one (settles words like "subway"), then a search
 async function search(c,all){
   const words=c.en.split(/[\/;,]/).map(w=>w.replace(/\(.*?\)/g,'').trim()).filter(Boolean);
+  if(PICQ[c.en])words.unshift(PICQ[c.en]);
   const id=(all?'all|':'')+c.zh+'|'+words.join('|');
   if(found[id])return found[id];
   const urls=[];
