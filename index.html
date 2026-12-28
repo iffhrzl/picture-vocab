@@ -322,9 +322,9 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;background-ima
 :root{--bg:#0F1218;--panel:#171B23;--panel2:#1F2430;--line:#2C3340;--ol:#E9E6DF;--tw:#2A1A0E;--ts:#222836;--tc:#26221A;--inset:#12151C;--hov:#1F2430;--hov2:#2A3140;--div:#E9E6DF33;--tagbg:var(--ts);--tagink:var(--ink);--tagline:var(--ol)}
 :root[data-theme=light]{--bg:#F3F5F8;--panel:#FFFFFF;--panel2:#EEF1F5;--line:#D5DAE2;--ink:#181C24;--mute:#566072;--soft:#2A303B;--ol:#181C24;--tw:#FFF1E4;--ts:#E9EDF3;--tc:#FBF5E6;--inset:#F8F9FB;--hov:#EAEEF3;--hov2:#DFE4EB;--div:#181C2422;--focus:#181C24;--sh:#181C2420;--sh2:#181C2440;--tile:#EEF1F5;--flip1:#FFF1E4;--flip2:#FFE9D3;--tagbg:var(--ts);--tagink:var(--ink);--tagline:var(--ol)}
 /* buttons: ink border, hard shadow, press down */
-button:where(:not(.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,.tools *,.menu *,#langMenu *)){border:2px solid var(--ol);border-radius:12px;background:var(--panel);box-shadow:3px 3px 0 var(--rose);transition:transform .08s,box-shadow .08s,background .15s}
-button:where(:not(.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,.tools *,.menu *,#langMenu *)):hover:not(:disabled){border-color:var(--ol);background:var(--hov)}
-button:where(:not(.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,.tools *,.menu *,#langMenu *)):active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--ol)}
+button:where(:not(.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)){border:2px solid var(--ol);border-radius:12px;background:var(--panel);box-shadow:3px 3px 0 var(--rose);transition:transform .08s,box-shadow .08s,background .15s}
+button:where(:not(.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)):hover:not(:disabled){border-color:var(--ol);background:var(--hov)}
+button:where(:not(.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)):active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--ol)}
 button.main{background:var(--p);color:var(--onp)}
 button.main:hover:not(:disabled){background:var(--phover)}
 button.no{background:var(--nobg);color:var(--amber);border-color:var(--ol)}
@@ -468,9 +468,9 @@ html .land h2.big .hl.cjk{font-style:normal;font-family:'Noto Sans SC','Bricolag
   --tw:#FFF1E6;--ts:#FFF1E6;--tc:#FFF1E6;--inset:#FFF8F2;--hov:#FFEBDD;--hov2:#FFDDC4;--div:#F7D2B5;--btn:#DD560B;--btnink:#FFFFFF;--focus:#42200C;--tile:#FFF6EE;--flip1:#FFF1E6;--flip2:#FFE5D0;--sh:#7A2E0A1f;--sh2:#7A2E0A38}
 body{font-family:var(--text);background:var(--bg);color:var(--ink)}
 /* buttons: pills */
-button:where(:not(.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,.tools *,.menu *,#langMenu *)){border-radius:999px;border:2px solid var(--ol);background:var(--panel);color:var(--link,var(--ink));font:700 13px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;padding:12px 22px;box-shadow:none}
-button:where(:not(.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,.tools *,.menu *,#langMenu *)):hover:not(:disabled){background:var(--tw);border-color:var(--ol)}
-button:where(:not(.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,.tools *,.menu *,#langMenu *)):active:not(:disabled){transform:translateY(2px);box-shadow:none}
+button:where(:not(.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)){border-radius:999px;border:2px solid var(--ol);background:var(--panel);color:var(--link,var(--ink));font:700 13px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;padding:12px 22px;box-shadow:none}
+button:where(:not(.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)):hover:not(:disabled){background:var(--tw);border-color:var(--ol)}
+button:where(:not(.icon,.tab,.ghost,.switch,.seg,.pic,.langbtn,.pop *,#topics *,#stopics *,.tools *,.menu *,#langMenu *)):active:not(:disabled){transform:translateY(2px);box-shadow:none}
 button.main{background:var(--btn)!important;border-color:var(--btn)!important;color:var(--btnink)!important}
 button.main:hover:not(:disabled){background:var(--ink)!important;border-color:var(--ink)!important;color:var(--paper)!important}
 button.lg{border-radius:999px;padding:15px 28px;font-size:14px}
@@ -545,18 +545,79 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
 .prevgrid .mf{padding:8px}
 .prevcta{display:flex;justify-content:center;margin-top:28px}
 @media(max-width:700px){.prevgrid{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== Sentences ===== */
+#stopics{list-style:none;margin:0;padding:0;overflow-y:auto;min-height:0}
+#stopics li{border-radius:10px}
+#stopics li:hover{background:var(--hov)}
+#stopics li.on{background:var(--panel2);box-shadow:inset 3px 0 var(--p)}
+#stopics button{width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px 12px;color:var(--soft);font-weight:600;cursor:pointer;display:flex;justify-content:space-between;gap:8px;overflow-wrap:anywhere}
+#stopics li.on button{color:var(--ink)}
+#stopics .n{color:var(--mute);font-weight:600;flex:none}
+#ssearch{width:100%;margin:6px 0 16px}
+.srow{display:grid;gap:2px;padding:14px 18px;border:2px solid var(--ol);border-radius:16px;background:var(--panel);box-shadow:3px 3px 0 var(--rose);cursor:pointer;margin:0 0 12px;transition:transform .12s,background .12s}
+.srow:hover{transform:translateY(-2px);background:var(--tw)}
+.srow.static{cursor:default}.srow.static:hover{transform:none;background:var(--panel)}
+.srow .sz{font:700 clamp(20px,2.4vw,26px)/1.3 'Noto Sans SC',sans-serif;color:var(--ink)}
+.srow .sp{color:var(--py);font-weight:700}
+.srow .se{color:var(--mute)}
+.srow .st{font-size:12px;color:var(--mute);margin-top:4px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.sdet .back{margin:0 0 14px}
+.sbig{border:2px solid var(--ol);border-radius:20px;background:var(--panel);box-shadow:4px 4px 0 var(--rose);padding:22px clamp(16px,3vw,32px);margin-bottom:22px}
+.sbig .sz{font:700 clamp(28px,4.4vw,44px)/1.25 'Noto Sans SC',sans-serif}
+.sbig .sp{color:var(--py);font-weight:700;font-size:clamp(16px,2vw,20px);margin-top:4px}
+.sbig .se{font-size:clamp(16px,2vw,20px);margin-top:6px}
+.sbig .sn{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--tw);color:var(--soft);line-height:1.5}
+.sbig .listen{margin-top:14px}
+.sdet h3,#wordBody h4{margin:6px 0 12px}
+.wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.wcards .card{cursor:pointer}
+.wcards .card .pic{height:100px;pointer-events:none}
+.wcards .card{padding-top:10px}.wcards .card .zh{font-size:24px;margin-top:8px;font-family:'Noto Sans SC',sans-serif;font-weight:700}
+.wcards .card .py{color:var(--py);font-weight:700}
+.card.openable{cursor:pointer}
+.card .pic:disabled{pointer-events:none}
+#wordDlg{width:min(560px,94vw);max-height:88vh;overflow:auto}
+#wordBody .wh{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+#wordBody .wpic{flex:none;width:96px;height:96px;border-radius:14px;border:2px solid var(--ol);overflow:hidden;background:var(--panel2);display:grid;place-items:center;font:700 28px 'Noto Sans SC',sans-serif;color:var(--mute)}
+#wordBody .wpic img{width:100%;height:100%;object-fit:cover}
+#wordBody .wzh{font:700 36px/1.1 'Noto Sans SC',sans-serif}
+#wordBody .wpy{color:var(--py);font-weight:700}
+#wordBody .none{color:var(--mute)}
+.qhead{display:flex;justify-content:space-between;color:var(--mute);font-weight:700;margin-bottom:12px}
+.qprompt{border:2px solid var(--ol);border-radius:18px;background:var(--panel);box-shadow:4px 4px 0 var(--rose);padding:20px;margin-bottom:16px}
+.qprompt small{display:block;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.qprompt .qbig{font:700 clamp(22px,3.4vw,32px)/1.3 'Noto Sans SC',var(--text),sans-serif}
+.qprompt .qpy{color:var(--py);font-weight:700;margin-top:4px}
+.qopt{text-transform:none;letter-spacing:0;display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 16px;margin:0 0 10px;border:2px solid var(--ol);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:none;font:inherit;cursor:pointer}
+.qopt:hover:not(:disabled){background:var(--tw);border-color:var(--ol)}
+.qopt:active:not(:disabled){transform:none;box-shadow:none}
+.qopt:disabled{opacity:1;cursor:default;color:var(--ink)}
+.qopt .ql{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ol);display:grid;place-items:center;font:700 13px var(--display)}
+.qopt .qo b{display:block;font:700 18px/1.35 'Noto Sans SC',sans-serif}
+.qopt .qo i{display:block;font-style:normal;color:var(--py);font-weight:700}
+.qopt.ok{background:color-mix(in srgb,#22C55E 22%,var(--panel));border-color:#22A559}
+.qopt.no{background:color-mix(in srgb,#EF4444 20%,var(--panel));border-color:#D23B3B}
+.qopt.ok .ql{background:#22A559;color:#fff;border-color:#22A559}.qopt.no .ql{background:#D23B3B;color:#fff;border-color:#D23B3B}
+.qfb{border:2px solid var(--ol);border-radius:16px;background:var(--tw);padding:16px 18px;margin:16px 0}
+.qfb h4{margin:0 0 8px;font-size:18px}
+.qfb p{margin:6px 0;line-height:1.5;color:var(--soft)}
+.qfb .qa{color:var(--ink);font-weight:700}
+.qfb.ok h4{color:#1E9E52}.qfb.no h4{color:#D23B3B}
+.qsum{text-align:center;padding:24px 0}.qsum .qs{font:800 clamp(40px,8vw,64px)/1 var(--display);color:var(--btn)}
+@media(max-width:700px){#stopics{max-height:210px}}
 </style>
 </head>
 <body>
 <main>
 <header>
-  <div class="hnav hl"><a id="navCards" href="#cards">Cards</a><a id="navRevise" href="#revise">Revise</a></div>
+  <div class="hnav hl"><a id="navCards" href="#cards">Cards</a><a id="navRevise" href="#revise">Revise</a><a id="navSent" href="#sentences">Sentences</a></div>
   <a id="home" class="brand" href="#home" aria-label="Recallio, go to the home page"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 51C21 40 20.5 26 22 12" stroke="#F97316" stroke-width="7.5"/><path d="M22.5 33C25 23 35 19 44 23C47 24.5 48.5 27 48 31" stroke="#F97316" stroke-width="7.5"/><path d="M26 49C25 38 25 27 25.5 15" style="stroke:var(--ink)" stroke-width="2" opacity=".8"/><path d="M26.5 35C29 28 36 25 43 27.5" style="stroke:var(--ink)" stroke-width="2" opacity=".8"/></g></svg></span><h1 class="wordmark">Recallio</h1></a>
   <div class="hnav hr"><a id="aboutLink" href="#about">About</a><a id="contactLink" href="#contact">Contact</a></div>
   <button id="burger" class="icon burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden>
     <div class="mtop"><a class="brand" id="mHome" href="#home" aria-label="Recallio, go to the home page"><span class="mark" id="mMark"></span><span class="wordmark">Recallio</span></a><button id="mclose" class="icon" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <nav class="mlinks" aria-label="Menu"><a href="#cards" data-t="navCards">Cards</a><a href="#revise" data-t="navRevise">Revise</a><a href="#about" data-t="about">About</a><a href="#contact" data-t="contact">Contact</a></nav>
+    <nav class="mlinks" aria-label="Menu"><a href="#cards" data-t="navCards">Cards</a><a href="#revise" data-t="navRevise">Revise</a><a href="#sentences" data-t="navSent">Sentences</a><a href="#about" data-t="about">About</a><a href="#contact" data-t="contact">Contact</a></nav>
   </div>
 </header>
 
@@ -648,6 +709,27 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
   </section>
 </section>
 
+<div class="layout" id="sentView" hidden>
+<aside aria-label="Sentence topics">
+  <ul id="stopics"></ul>
+</aside>
+<div class="content">
+<h2 id="stitle"></h2>
+<nav>
+  <div class="tabs" role="tablist">
+    <button class="tab" id="stList" role="tab" aria-selected="true">Sentences</button>
+    <button class="tab" id="stQuiz" role="tab" aria-selected="false">Quiz</button>
+  </div>
+</nav>
+<section id="sListView">
+  <input id="ssearch" type="search" placeholder="Search Chinese, pinyin or English" aria-label="Search sentences">
+  <div id="slist"></div>
+</section>
+<section id="sDetail" hidden></section>
+<section id="sQuizView" hidden><div id="quiz"></div></section>
+</div>
+</div>
+
 <div class="layout" id="appView" hidden>
 <aside aria-label="Topics">
   <button class="main" id="newDeck">+ New topic</button>
@@ -717,7 +799,7 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
 <footer>
   <div class="fcols">
     <a class="fbrand brand" id="fHome" href="#home" aria-label="Recallio, go to the home page"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 51C21 40 20.5 26 22 12" stroke="#F97316" stroke-width="7.5"/><path d="M22.5 33C25 23 35 19 44 23C47 24.5 48.5 27 48 31" stroke="#F97316" stroke-width="7.5"/><path d="M26 49C25 38 25 27 25.5 15" style="stroke:var(--ink)" stroke-width="2" opacity=".8"/><path d="M26.5 35C29 28 36 25 43 27.5" style="stroke:var(--ink)" stroke-width="2" opacity=".8"/></g></svg></span><span class="wordmark">Recallio</span></a>
-    <div class="fcol"><h4>Explore</h4><a href="#cards" id="fCards">Cards</a><a href="#revise" id="fRevise">Revise</a></div>
+    <div class="fcol"><h4>Explore</h4><a href="#cards" id="fCards">Cards</a><a href="#revise" id="fRevise">Revise</a><a href="#sentences" id="fSent">Sentences</a></div>
     <div class="fcol"><h4>Legal</h4><a href="#privacy">Privacy</a><a href="#terms">Terms &amp; Conditions</a></div>
     <div class="fcol"><h4>Connect</h4><div class="social stack" id="footLinks"></div></div>
   </div>
@@ -727,6 +809,8 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
   </div>
 </footer>
 </main>
+
+<dialog id="wordDlg" aria-label="Word details"><div id="wordBody"></div><div class="row" style="justify-content:flex-end;margin:14px 0 0"><button id="wdClose">Close</button></div></dialog>
 
 <dialog id="addDlg" aria-labelledby="addHead">
   <form id="addForm">
@@ -748,6 +832,7 @@ html[lang] .land .phohero h2.big .hl.cjk{font-family:'LXGW WenKai TC','Noto Sans
 
 <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
 <script src="vocab.js"></script>
+<script src="sentences.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const KEY='picture-words-v1';
@@ -795,7 +880,7 @@ const ZH={
 'Recallio, go to the home page':'Recallio，返回首页',
 'Mandarin picture flashcards':'中文图片闪卡',
 'Mandarin':'中文','Picture flashcards':'图片闪卡','Free · in your browser':'免费 · 浏览器即用','Paste words, pictures appear':'粘贴词语，图片自动出现','Your cards stay on your device':'卡片只保存在你的设备上',
-'Do revision':'去复习','View all cards →':'查看全部卡片 →','Picture every word':'为每个词配上<span class="hl">图片</span>',
+'Sentences':'句子','All sentences':'全部句子','Quiz':'测验','← Back to list':'← 返回列表','Words in this sentence':'这句话里的词','Sentences you can use':'可以使用的句子','Swap-in sentences':'套用句型','🔊 Listen':'🔊 听发音','Next →':'下一题 →','See results':'查看结果','Correct!':'答对了！','Not quite.':'不太对。','Try again':'再来一次','How do you say this in Mandarin?':'用中文怎么说？','What does this mean?':'这是什么意思？','Search sentences':'搜索句子','Perfect! Every sentence was right.':'太棒了！全部答对。','Review these and try again.':'复习这些句子，再试一次。','No sample sentences for this word yet.':'这个词暂时还没有例句。','No sentences match your search.':'没有匹配的句子。','Close':'关闭','Do revision':'去复习','View all cards →':'查看全部卡片 →','Picture every word':'为每个词配上<span class="hl">图片</span>',
 'Bite-sized flashcards combining characters, pronunciation, and meaning in one clean view. No fluff—just smarter recall.':'短小精悍的闪卡，把汉字、读音和词义整合在一个清爽的画面里。没有多余的花哨，只有更聪明的记忆。',
 'Start learning':'开始学习','See how it works':'了解使用方法','How it works':'使用方法',
 'From a plain list of words to a deck you can revise in seconds.':'从一份简单的单词清单，到<span class="mk">几秒就能复习</span>的卡组。',
@@ -897,7 +982,7 @@ function applyStatic(){
   document.title='Recallio';
   if(LANG!=='zh')return;
   const SKIP=new Set(['SCRIPT','STYLE','svg','SVG','TEXTAREA']);
-  const SKIPID=['prevgrid','grid','study','topics','reviewList','demo','steps','feats','story','status','contactStatus','dlgHead','dlgText','dlgOk','title','pickCount','pickGo','langwrap'];
+  const SKIPID=['stopics','slist','sDetail','quiz','wordBody','prevgrid','grid','study','topics','reviewList','demo','steps','feats','story','status','contactStatus','dlgHead','dlgText','dlgOk','title','pickCount','pickGo','langwrap'];
   const walk=e=>{
     if(SKIP.has(e.tagName)||SKIPID.includes(e.id))return;
     for(const a of ['aria-label','title','placeholder']){const v=e.getAttribute&&e.getAttribute(a);if(v&&ZH[v]!==undefined&&!e.closest('#grid,#study')){e.setAttribute(a,ZH[v]);I18N_UNDO.push(()=>e.setAttribute(a,v))}}
@@ -1040,7 +1125,7 @@ function render(){
       el('thead',{},el('tr',{},...[...(selecting?['']:[]),'Picture','Chinese','Pinyin','English',...(d.all?['Topic']:[]),''].map(h=>el('th',{textContent:h})))),
       el('tbody',{},...list.map(c=>{const p=parts(c);return drop(el('tr',{},...[...(selecting?[el('span',{className:'pk'},tick())]:[]),p.pic,...p.fields,...(d.all?[topicOf(c)?.title||'']:[]),p.tools].map(x=>el('td',{className:x.className==='pk'?'pk':''},x))),c)}))));
   }else{
-    $('grid').replaceChildren(...list.map(c=>{const p=parts(c);const n=drop(el('div',{className:'card'},tick(),p.pic,...p.fields,...(d.all?[el('div',{className:'small',textContent:topicOf(c)?.title||''})]:[]),p.tools),c);n._c=c;return n}));
+    $('grid').replaceChildren(...list.map(c=>{const p=parts(c);const n=drop(el('div',{className:'card'},tick(),p.pic,...p.fields,...(d.all?[el('div',{className:'small',textContent:topicOf(c)?.title||''})]:[]),p.tools),c);n._c=c;if(!selecting){n.classList.add('openable');n.tabIndex=0;n.addEventListener('click',e=>{if(editing||e.target.closest('button:not(.pic),input,a,.tools'))return;openWord(c)});n.addEventListener('keydown',e=>{if(e.target===n&&e.key==='Enter'&&!editing){openWord(c)}})}return n}));
     if(d.all)lazyPics();
   }
   pickBar();
@@ -1312,15 +1397,141 @@ document.addEventListener('keydown',e=>{
     e.preventDefault();if(!e.repeat&&current)flip();
   }else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(!e.repeat)mark(e.key==='ArrowRight')}
 });
+
+// ===== Sentences =====
+const SENT=window.SENT||[];
+SENT.forEach(t=>t.s.forEach(x=>x.t=t));
+const SS={cur:'all',tab:'list',open:null};let QZ=null;
+const sentPool=()=>SS.cur==='all'?SENT.flatMap(t=>t.s):(SENT.find(t=>t.id===SS.cur)||SENT[0]).s;
+const everyCard=()=>S.decks.flatMap(d=>d.cards);
+const sentencesFor=c=>{const z=c.zh;return SENT.flatMap(t=>t.s).filter(x=>x.k.some(k=>k[0]===z)||(z.length>=2&&x.z.includes(z)))};
+// swap-in sentence frames, by topic. [Chinese, pinyin, English]; {w} = word, {p} = pinyin, {P} = pinyin capitalised, {e} = English
+const FR=[
+ {d:['d1','landmarks'],f:[['{w}在哪里？','{P} zài nǎlǐ?','Where is [{e}]?'],['我想去{w}。','Wǒ xiǎng qù {p}.','I want to go to [{e}].']]},
+ {d:['transport'],f:[['我要坐{w}。','Wǒ yào zuò {p}.','I want to take the [{e}].'],['{w}在哪里？','{P} zài nǎlǐ?','Where is the [{e}]?']]},
+ {d:['food','fruits','vegetables','meat','snacks','beverages'],f:[['我要{w}。','Wǒ yào {p}.','I want [{e}].'],['{w}多少钱？','{P} duōshao qián?','How much is [{e}]?'],['我喜欢{w}。','Wǒ xǐhuan {p}.','I like [{e}].']]},
+ {d:['seasoning'],f:[['请给我{w}。','Qǐng gěi wǒ {p}.','Please give me [{e}].'],['我不要{w}。','Wǒ bú yào {p}.',"I don't want [{e}]."]]},
+ {d:['dining'],skip:['打包','外卖','堂食'],f:[['请给我{w}。','Qǐng gěi wǒ {p}.','Please give me [{e}].']]},
+ {d:['animals'],f:[['我喜欢{w}。','Wǒ xǐhuan {p}.','I like [{e}].'],['这是{w}。','Zhè shì {p}.','This is [{e}].']]},
+ {d:['colours'],f:[['我要{w}色的。','Wǒ yào {p} sè de.','I want the [{e}] one.']]},
+ {d:['electronics','clothes'],f:[['我想买{w}。','Wǒ xiǎng mǎi {p}.','I want to buy [{e}].'],['{w}多少钱？','{P} duōshao qián?','How much is [{e}]?']]},
+ {d:['emotions'],skip:['饱了','渴了','饿了','困了'],f:[['我很{w}。','Wǒ hěn {p}.',"I'm [{e}]."]]},
+ {d:['emotions'],only:['饱了','渴了','饿了','困了'],f:[['我{w}。','Wǒ {p}.',"I'm [{e}]."]]},
+ {d:['personality'],skip:['笨蛋','萌翻'],f:[['他很{w}。','Tā hěn {p}.','He is [{e}].'],['她很{w}。','Tā hěn {p}.','She is [{e}].']]},
+ {d:['taste'],only:['甜','酸','咸','苦','辣','腻','大','小'],f:[['这个很{w}。','Zhège hěn {p}.','This is [{e}].']]},
+ {d:['jobs'],f:[['我是{w}。','Wǒ shì {p}.','I am a [{e}].'],['他是{w}。','Tā shì {p}.','He is a [{e}].']]},
+ {d:['family'],skip:['堂'],f:[['这是我的{w}。','Zhè shì wǒ de {p}.','This is my [{e}].']]},
+ {d:['hobbies'],f:[['我喜欢{w}。','Wǒ xǐhuan {p}.','I like [{e}].']]},
+ {d:['verbs'],f:[['我想{w}。','Wǒ xiǎng {p}.','I want to [{e}].']]},
+ {d:['chores'],skip:['洗澡','淋浴'],f:[['我要{w}。','Wǒ yào {p}.','I need to [{e}].']]},
+ {d:['health'],skip:['生病'],f:[['我{w}了。','Wǒ {p} le.','I have [{e}].']]},
+ {d:['health'],only:['生病'],f:[['我{w}了。','Wǒ {p} le.',"I'm [sick]."]]},
+ {d:['airport'],skip:['延误','出发'],f:[['{w}在哪里？','{P} zài nǎlǐ?','Where is [{e}]?']]},
+ {d:['directions'],only:['前面','后面','左边','右边','上面','下面','楼上','楼下'],f:[['洗手间在{w}。','Xǐshǒujiān zài {p}.','The toilet is [{e}].']]},
+ {d:['countries'],only:['马来西亚','新加坡','印尼','菲律宾','文莱','泰国','越南','香港','台湾','日本'],f:[['我想去{w}。','Wǒ xiǎng qù {p}.','I want to go to [{e}].'],['我爱{w}。','Wǒ ài {p}.','I love [{e}].']]},
+ {d:['time'],only:['星期一','星期二','星期三','星期四','星期五','星期六','星期天','星期日','周末'],f:[['{w}见！','{P} jiàn!','See you on [{e}]!']]},
+ {d:['weather'],only:['晴天','多云','阴天','下雨'],f:[['今天{w}。','Jīntiān {p}.','Today it is [{e}].']]},
+ {d:['payment'],only:['现金','支付宝','微信','信用卡','借记卡'],f:[['可以用{w}吗？','Kěyǐ yòng {p} ma?','Can I pay with [{e}]?']]}
+];
+const framesFor=c=>{const d=S.decks.find(d=>d.cards.includes(c));if(!d||!c.zh||!c.en)return[];
+  const e=c.en.split('/')[0].replace(/\s*\(.*?\)/g,'').trim(),p=(c.py||'').trim(),P=p.charAt(0).toUpperCase()+p.slice(1);
+  const out=[];for(const r of FR){if(!r.d.includes(d.id)||(r.only&&!r.only.includes(c.zh))||(r.skip&&r.skip.includes(c.zh)))continue;
+    for(const [z,py,en] of r.f)out.push({z:z.replace('{w}',c.zh),p:py.replace('{P}',P).replace('{p}',p),e:en.replace('{e}',e)})}
+  return out};
+const speak=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const sentRow=(x,fn,showTopic)=>{const r=el('div',{className:'srow'+(fn?'':' static'),tabIndex:fn?0:-1},raw('div','sz',x.z),raw('div','sp',x.p),el('div',{className:'se',textContent:x.e}));
+  if(showTopic&&x.t)r.append(raw('div','st',x.t.title));
+  if(fn){r.setAttribute('role','button');r.onclick=()=>fn(x);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(x)}}}return r};
+function openSentence(x){SS.cur=x.t.id;SS.tab='list';SS.open=x;QZ=null;if($('wordDlg').open)$('wordDlg').close();if(location.hash==='#sentences'){renderSent();scrollTo(0,0)}else go('sentences')}
+function openWord(c){
+  const sn=sentencesFor(c),fr=framesFor(c),b=$('wordBody');
+  const pic=el('div',{className:'wpic'});if(c.img){const im=el('img',{src:c.img,alt:''});im.onerror=()=>{pic.textContent=c.zh};pic.append(im)}else pic.textContent=c.zh;
+  if(c.zh.length>2)pic.style.fontSize=c.zh.length>4?'15px':'20px';
+  b.replaceChildren(el('div',{className:'wh'},pic,el('div',{},raw('div','wzh',c.zh),raw('div','wpy',c.py||''),el('div',{textContent:c.en||''}))));
+  if(sn.length){b.append(el('h4',{textContent:'Sentences you can use'}),...sn.map(x=>sentRow(x,openSentence,true)))}
+  if(fr.length)b.append(el('h4',{textContent:'Swap-in sentences'}),...fr.map(x=>sentRow(x,null)));
+  if(!sn.length&&!fr.length)b.append(el('p',{className:'none',textContent:'No sample sentences for this word yet.'}));
+  $('wordDlg').showModal();
+}
+$('wdClose').onclick=()=>$('wordDlg').close();
+$('wordDlg').addEventListener('click',e=>{if(e.target===$('wordDlg'))$('wordDlg').close()});
+function sentDetail(x){
+  const cards=x.k.map(k=>everyCard().find(c=>c.zh===k[0])||{zh:k[0],py:k[1],en:k[2]});
+  const wc=cards.map(c=>{const pic=c.img?el('div',{className:'pic has'}):null;if(pic){const im=el('img',{src:c.img,alt:''});im.onerror=()=>pic.remove();pic.append(im)}
+    const n=el('div',{className:'card',tabIndex:0},...(pic?[pic]:[]),raw('div','zh',c.zh),raw('div','py',c.py||''),el('div',{className:'en',textContent:(c.en||'').split('/')[0]}));
+    n.setAttribute('role','button');n.onclick=()=>openWord(c);n.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();openWord(c)}};return n});
+  const big=el('div',{className:'sbig'},raw('div','sz',x.z),raw('div','sp',x.p),el('div',{className:'se',textContent:x.e}),el('div',{className:'sn',textContent:x.n}));
+  if('speechSynthesis' in window)big.append(el('button',{className:'listen',textContent:'🔊 Listen',onclick:()=>speak(x.z)}));
+  $('sDetail').replaceChildren(el('div',{className:'sdet'},el('button',{className:'back',textContent:'← Back to list',onclick:()=>{SS.open=null;renderSent()}}),big,el('h3',{textContent:'Words in this sentence'}),el('div',{className:'wcards'},...wc)));
+}
+function quizStart(){
+  const pool=sentPool(),all=SENT.flatMap(t=>t.s);
+  QZ={i:0,score:0,missed:[],picked:null,qs:shuf(pool).slice(0,10).map((x,i)=>{
+    let d=shuf(pool.filter(y=>y!==x)).slice(0,3);
+    if(d.length<3)d=d.concat(shuf(all.filter(y=>y!==x&&!d.includes(y))).slice(0,3-d.length));
+    return{x,say:i%2===0,opts:shuf([x,...d])}})};
+}
+function quizRender(){
+  if(!QZ)quizStart();
+  const box=$('quiz'),Q=QZ;
+  if(Q.i>=Q.qs.length){
+    box.replaceChildren(el('div',{className:'qsum'},raw('div','qs',Q.score+' / '+Q.qs.length),el('p',{textContent:Q.score===Q.qs.length?'Perfect! Every sentence was right.':'Review these and try again.'})),
+      ...Q.missed.map(x=>sentRow(x,openSentence)),
+      el('div',{className:'row',style:'justify-content:center'},el('button',{className:'main',textContent:'Try again',onclick:()=>{quizStart();quizRender()}}),el('button',{textContent:'← Back to list',onclick:()=>{SS.tab='list';renderSent()}})));
+    return}
+  const q=Q.qs[Q.i],a=Q.picked,done=a!==null;
+  const prompt=el('div',{className:'qprompt'},el('small',{textContent:q.say?'How do you say this in Mandarin?':'What does this mean?'}),
+    q.say?el('div',{className:'qbig',textContent:q.x.e}):raw('div','qbig',q.x.z));
+  if(!q.say)prompt.append(raw('div','qpy',q.x.p));
+  const opts=q.opts.map((o,j)=>{
+    const b=el('button',{className:'qopt'+(done?(o===q.x?' ok':(j===a?' no':'')):''),disabled:done,onclick:()=>quizPick(j)},raw('span','ql','ABCD'[j]),
+      q.say?el('span',{className:'qo'},raw('b','',o.z),raw('i','',o.p)):el('span',{className:'qo'},el('b',{textContent:o.e})));return b});
+  box.replaceChildren(el('div',{className:'qhead'},raw('span','',(Q.i+1)+' / '+Q.qs.length),raw('span','','✓ '+Q.score)),prompt,...opts);
+  if(done){
+    const ok=q.opts[a]===q.x,o=q.opts[a];
+    const fb=el('div',{className:'qfb '+(ok?'ok':'no')},el('h4',{textContent:ok?'Correct!':'Not quite.'}),
+      el('p',{className:'qa',textContent:q.x.z+'  ·  '+q.x.p+'  ·  '+q.x.e}),
+      el('p',{textContent:q.x.n}),
+      el('p',{textContent:q.x.k.map(k=>k[0]+' = '+k[2]).join('   ·   ')}));
+    if(!ok)fb.append(el('p',{textContent:'You chose: '+o.z+' ('+o.p+') means “'+o.e+'”.'}));
+    box.append(fb,el('div',{className:'row',style:'justify-content:flex-end'},el('button',{className:'main',id:'qnext',textContent:Q.i+1<Q.qs.length?'Next →':'See results',onclick:()=>{Q.i++;Q.picked=null;quizRender();scrollTo(0,0)}})));
+    $('qnext').focus({preventScroll:true});
+  }
+}
+function quizPick(j){const Q=QZ,q=Q.qs[Q.i];if(Q.picked!==null)return;Q.picked=j;if(q.opts[j]===q.x)Q.score++;else Q.missed.push(q.x);quizRender()}
+document.addEventListener('keydown',e=>{
+  if($('sentView').hidden||SS.tab!=='quiz'||!QZ||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea'))return;
+  const q=QZ.qs[QZ.i];if(!q)return;
+  const k=e.key.toLowerCase(),j='abcd'.indexOf(k)>=0?'abcd'.indexOf(k):'1234'.indexOf(k);
+  if(j>=0&&QZ.picked===null&&j<q.opts.length){e.preventDefault();quizPick(j)}
+});
+function renderSent(){
+  const sentTitle=SS.cur==='all'?T('All sentences'):SENT.find(t=>t.id===SS.cur).title;
+  const mk=(id,title,n)=>{const li=el('li',{className:SS.cur===id?'on':''});const b=el('button',{},raw('span','',title),raw('span','n',String(n)));b.onclick=()=>{SS.cur=id;SS.open=null;QZ=null;renderSent()};li.append(b);return li};
+  $('stopics').replaceChildren(mk('all',T('All sentences'),SENT.reduce((n,t)=>n+t.s.length,0)),...SENT.map(t=>mk(t.id,t.title,t.s.length)));
+  $('stitle').textContent=sentTitle;
+  $('stList').setAttribute('aria-selected',SS.tab==='list');$('stQuiz').setAttribute('aria-selected',SS.tab==='quiz');
+  $('sListView').hidden=SS.tab!=='list'||!!SS.open;$('sDetail').hidden=!(SS.tab==='list'&&SS.open);$('sQuizView').hidden=SS.tab!=='quiz';
+  if(SS.tab==='quiz')quizRender();
+  else if(SS.open){sentDetail(SS.open)}
+  else{
+    const q=plain($('ssearch').value),list=sentPool().filter(x=>!q||[x.z,x.p,x.e].some(v=>plain(v).includes(q)));
+    $('slist').replaceChildren(...(list.length?list.map(x=>sentRow(x,y=>{SS.open=y;renderSent();scrollTo(0,0)},SS.cur==='all')):[el('p',{className:'none',textContent:'No sentences match your search.'})]));
+  }
+  navState();
+}
+$('stList').onclick=()=>{SS.tab='list';SS.open=null;renderSent()};
+$('stQuiz').onclick=()=>{SS.tab='quiz';SS.open=null;QZ=null;renderSent()};
+$('ssearch').oninput=()=>renderSent();
 const tab=revise=>{$('cardsView').hidden=revise;$('reviseView').hidden=!revise;$('tabCards').setAttribute('aria-selected',!revise);$('tabRevise').setAttribute('aria-selected',revise);navState();render()};
 function navState(){const app=!$('appView').hidden,rev=!$('reviseView').hidden;
   const set=(id,on)=>on?$(id).setAttribute('aria-current','page'):$(id).removeAttribute('aria-current');
-  set('navCards',app&&!rev);set('navRevise',app&&rev)}
+  set('navCards',app&&!rev);set('navRevise',app&&rev);set('navSent',!$('sentView').hidden)}
 const pages={about:'aboutView',contact:'contactView',privacy:'privacyView',terms:'termsView'};
 function route(){
-  const h=location.hash.slice(1),stat=pages[h],app=h==='cards'||h==='revise';
+  const h=location.hash.slice(1),stat=pages[h],app=h==='cards'||h==='revise',sent=h==='sentences';
   for(const k in pages)$(pages[k]).hidden=k!==h;
-  $('landing').hidden=!!stat||app;
+  $('landing').hidden=!!stat||app||sent;$('sentView').hidden=!sent;if(sent){if(SS.tab==='quiz'&&!QZ)quizStart();renderSent()}
   if(!$('landing').hidden&&window._heroUpdate)requestAnimationFrame(window._heroUpdate);
   $('appView').hidden=!app;
   for(const k of ['about','contact']){const l=$(k+'Link');if(h===k)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current')}
@@ -1341,6 +1552,7 @@ const ICON={
 const LINKS=[['GitHub','https://github.com/iffhrzl'],['LinkedIn','https://linkedin.com/in/iffahrezali'],['Behance','https://behance.net/iffahrezali'],['Email','mailto:iffahrezali841@gmail.com']];
 const buildLinks=()=>{for(const id of ['aboutLinks','footLinks'])$(id).replaceChildren(...LINKS.map(([t,h])=>el('a',{innerHTML:(id==='aboutLinks'?ICON[t]:'')+'<span>'+t+'</span>',href:h,...(h.startsWith('http')?{target:'_blank',rel:'noopener'}:{}),ariaLabel:t==='Email'?'Email Iffah':t+' (opens in a new tab)'})));};buildLinks();
 for(const id of ['fCards','navCards'])$(id).onclick=e=>{e.preventDefault();openDeck('all');go('cards')};
+$('fSent').onclick=$('navSent').onclick=e=>{e.preventDefault();go('sentences')};
 for(const id of ['fRevise','navRevise'])$(id).onclick=e=>{e.preventDefault();go('revise')};
 const MAIL='iffahrezali841@gmail.com';
 $('contactForm').onsubmit=async e=>{
@@ -1579,7 +1791,7 @@ function setLang(l,keep){
   document.querySelectorAll('#langMenu [data-lang]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.lang===LANG)));
   applyStatic();buildLinks();buildLanding();window._pixBuild&&window._pixBuild();setTheme(document.documentElement.dataset.theme,true);
   $('contactStatus').textContent='';
-  render();
+  render();if(!$('sentView').hidden)renderSent();
 }
 
 
